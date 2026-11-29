@@ -280,6 +280,29 @@ class Pins(unittest.TestCase):
         tagged = pin("8.3-unstable-2021-12-11", tag="9.5")
         self.assertIsNone(releases_digest.release_since(tagged))
 
+    def test_a_release_before(self):
+        cases = {
+            # Published on or before the pin's date, on the default branch.
+            ("0-unstable-2026-06-25", "5.5", "2024-05-19", "identical"): "5.5",
+            ("0-unstable-2024-10-16", "0.3.0", "2024-10-16", "behind"): "0.3.0",
+            # After it, or the pin on another branch.
+            ("0-unstable-2024-10-16", "0.4.0", "2025-04-08", "behind"): None,
+            ("0-unstable-2024-10-16", "0.3.0", "2024-01-02", "diverged"): None,
+        }
+        for (version, release, at, status), expected in cases.items():
+            found = {**pin(version, status, release=release), "releasedAt": at}
+            self.assertEqual(releases_digest.release_before(found), expected, version)
+        # A tag alone has no date.
+        self.assertIsNone(
+            releases_digest.release_before(pin("0-unstable-2021-12-11", tag="9.5"))
+        )
+        mrboom = {
+            **pin("0-unstable-2026-06-25", "identical", 0, "2026-06-25", release="5.5")
+        }
+        mrboom["releasedAt"] = "2024-05-19"
+        found = releases_digest.pin_result(mrboom, "0-unstable-2026-06-25")
+        self.assertEqual((found["newer"], found["hasRelease"]), (False, "5.5"))
+
     def test_outdated_on_a_release_since_only(self):
         released = {**pin("0-unstable-2024-10-16", release="0.4.0")}
         released["releasedAt"] = "2025-04-08"

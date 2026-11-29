@@ -295,6 +295,13 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
 
 ### Fixed
 
+- **Packages pinned to a commit that already has the release Repology
+  calls newer** are newest, not outdated: libretro.mrboom's
+  0-unstable-2026-06-25, the default branch's newest commit, against
+  mrboom 5.5 from 2024-05-19, which Repology ranks above it. That's the
+  repository's latest release, published on or before the pin's date, with
+  the pin on the default branch. 26 rows on 2026-11-28.
+
 - A patch named after several CVEs of one year in a run
   (`plus-cve-2026-131873-131874.patch`) counts for each of them, not only
   the first.

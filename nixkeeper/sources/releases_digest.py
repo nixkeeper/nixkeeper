@@ -166,12 +166,36 @@ def release_since(entry):
     return release
 
 
+def release_before(entry):
+    """Return the release a pinned package's commit already has, or None.
+
+    That's the repository's latest release when it was published on or
+    before the pin's date, the pin being on the default branch: Repology
+    calling that release newer (libretro.mrboom 0-unstable-2026-06-25,
+    against mrboom 5.5 from 2024-05-19) isn't an update to make.
+
+    Args:
+        entry: A pin's entry in the digest.
+
+    Returns:
+        The release, or None.
+    """
+    m = inferred.UNSTABLE.match(entry.get("version") or "")
+    release, at = entry.get("release"), entry.get("releasedAt")
+    if not m or not release or not at:
+        return None
+    if (entry.get("branch") or {}).get("status") not in ("identical", "behind"):
+        return None
+    return release if at <= m.group(2) else None
+
+
 def pin_result(entry, nix):
     """Return the worked-out check result a pinned package's entry gives, or None.
 
     A release since the pin (release_since) is a newer version. Otherwise
     the commits on the default branch since are only shown: "behind", with
-    nixpkgs' version moved to the newest commit's date, not newer.
+    nixpkgs' version moved to the newest commit's date, not newer; and
+    "hasRelease" is the latest release when the pin has it (release_before).
 
     Args:
         entry: A pin's entry in the digest.
@@ -179,7 +203,8 @@ def pin_result(entry, nix):
 
     Returns:
         {"version", "newer", "repo", "label", "url", "inferred", "digest",
-        "checkedAt"?, "behind"?}, or None when the commit isn't on the
+        "checkedAt"?, "behind"?, "hasRelease"?}, or None when the commit
+        isn't on the
         default branch (another branch's, "ahead" or "diverged") or GitHub
         couldn't compare it.
     """
@@ -200,7 +225,7 @@ def pin_result(entry, nix):
         }
     last = branch.get("lastCommit")
     moved = last and upstream.unstable_version(nix, f"{last}T00:00:00Z")
-    return {
+    found = {
         **found,
         "version": moved or nix,
         "newer": False,
@@ -208,6 +233,9 @@ def pin_result(entry, nix):
         "label": f"{repo} default branch",
         "url": f"https://github.com/{repo}/commits",
     }
+    if has := release_before(entry):
+        found["hasRelease"] = has
+    return found
 
 
 def mark_repos(rows: list[Row], digest):

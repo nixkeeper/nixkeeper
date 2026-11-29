@@ -162,7 +162,9 @@ def _update_check(row, verdict):
     because the check failed this time, and a kept version don't decide,
     except a worked-out check where the verdict is outdated without a
     version (outdated_unnamed): it's the one thing that says what upstream
-    has.
+    has, and one on a pinned commit that already has the release the
+    verdict calls newer ("hasRelease": libretro.mrboom 0-unstable-2026-06-25,
+    against mrboom 5.5 from 2024).
     """
     found = row.get("upstream")
     if not found:
@@ -174,6 +176,19 @@ def _update_check(row, verdict):
     if newer and not is_newer(verdict.ref or "", found["version"]):
         verdict.ref = found["version"]
     decides = "upstream" not in (row.get("notRefreshed") or {})
+    has = found.get("hasRelease")
+    if (
+        decides
+        and has
+        and not newer
+        and not kept
+        and verdict.status == "outdated"
+        and verdict.ref
+        and version_key(verdict.ref) == version_key(has)
+    ):
+        verdict.said = said
+        verdict.status, verdict.ref = "newest", None
+        return
     if (
         decides
         and (not found.get("inferred") or unnamed)
