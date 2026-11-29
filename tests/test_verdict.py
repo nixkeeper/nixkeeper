@@ -129,6 +129,22 @@ class Rules(unittest.TestCase):
         decide(r)
         self.assertEqual(outcome(r), ("outdated", "1.5", None, None, None))
 
+    def test_pin_with_the_release_repology_names(self):
+        """libretro.mrboom, 2026-11-28: pinned to the default branch's newest
+        commit, from after mrboom 5.5; Repology ranks 5.5 above it."""
+        found = {"version": "0-unstable-2026-06-25", "newer": False}
+        found.update(inferred=True, hasRelease="5.5")
+        r = row("outdated", "5.5", upstream=found)
+        decide(r)
+        self.assertEqual(
+            outcome(r),
+            ("newest", None, None, None, {"status": "outdated", "newest": "5.5"}),
+        )
+        # Another version than the release the pin has: Repology's stays.
+        r = row("outdated", "5.6", upstream=dict(found))
+        decide(r)
+        self.assertEqual(outcome(r), ("outdated", "5.6", None, None, None))
+
     def test_outdated_unnamed(self):
         self.assertTrue(verdict.outdated_unnamed(row("outdated")))
         self.assertFalse(verdict.outdated_unnamed(row("outdated", "2.0")))
