@@ -701,6 +701,7 @@
   "ninvaders"
   "njam"
   "nodtool"
+  "nomm"
   "noriskclient-launcher"
   "noriskclient-launcher-unwrapped"
   "np2kai"
