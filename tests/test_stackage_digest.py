@@ -68,6 +68,26 @@ class Apply(unittest.TestCase):
         self.assertEqual(kept["nixStatus"], "legacy")
         self.assertNotIn("feed", kept)
 
+    def test_nightly(self):
+        found = {
+            **FOUND,
+            "series": "nightly",
+            "nixpkgs": "nightly-2026-09-13",
+            "snapshot": "nightly-2026-12-01",
+        }
+        rows = [row("haskellPackages.aeson", "2.2.4.1", "2.2.5.1")]
+        stackage_digest.apply(rows, {}, found)
+        self.assertEqual(
+            rows[0]["feed"],
+            {
+                "name": "Stackage Nightly",
+                "version": "2.2.5.1",
+                "url": "https://www.stackage.org/nightly-2026-12-01/package/aeson",
+                "snapshot": "nightly-2026-12-01",
+                "followed": "nightly-2026-09-13",
+            },
+        )
+
     def test_not_held_back(self):
         rows = [row("haskellPackages.zot", "0.0.3", "0.0.3", "newest")]
         stackage_digest.apply(rows, {}, FOUND)

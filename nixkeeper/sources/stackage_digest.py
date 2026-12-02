@@ -1,10 +1,10 @@
-"""Compare the haskellPackages pinned to Stackage LTS with that series.
+"""Compare the haskellPackages pinned to Stackage with the series they follow.
 
-nixpkgs pins about 3,400 of its haskellPackages to a Stackage LTS series
-(configuration-hackage2nix/stackage.yaml). For those, the version to be at
-is the newest of that series, not Hackage's newest, which Stackage holds
-back until its next series. The series' versions come from the
-nixkeeper-versions digest's stackage.json.gz (feeds.py).
+nixpkgs pins about 3,400 of its haskellPackages to a Stackage series, an
+LTS or Nightly (configuration-hackage2nix/stackage.yaml). For those, the
+version to be at is the newest of that series, not Hackage's newest, which
+Stackage can hold back (an LTS until the next one). The series' versions
+come from the nixkeeper-versions digest's stackage.json.gz (feeds.py).
 
 The daily sync compares those rows with the series instead of Repology,
 which knows only Hackage's newest: outdated when behind the series' newest
@@ -24,14 +24,14 @@ PACKAGE_URL = "https://www.stackage.org/{snapshot}/package/{name}"
 
 
 def load(now):
-    """Read Stackage LTS's versions.
+    """Read Stackage's versions.
 
     Returns:
         stackage.json.gz's {"series", "nixpkgs", "snapshot", "versions"},
         or None when it can't be used (feeds.load says why); Repology's
         verdicts then stay.
     """
-    found = feeds.load(FILE, "stackage", "Stackage LTS", now)
+    found = feeds.load(FILE, "stackage", "Stackage", now)
     if found is None:
         return None
     log.info(
@@ -50,7 +50,12 @@ def load(now):
 
 
 def series_name(series):
-    """Name a Stackage series as the page shows it: lts-24 is "Stackage LTS 24"."""
+    """Name a Stackage series as the page shows it.
+
+    lts-24 is "Stackage LTS 24", and nightly is "Stackage Nightly".
+    """
+    if series == "nightly":
+        return "Stackage Nightly"
     return "Stackage " + series.replace("lts-", "LTS ")
 
 

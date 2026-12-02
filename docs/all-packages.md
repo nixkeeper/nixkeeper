@@ -55,10 +55,9 @@ ones (`typstPackages.cetz_0_3_0`) as older versions kept. Emacs packages
 likewise, with the archive nixpkgs takes each from (MELPA, whose versions
 are a build's date, MELPA Stable, NonGNU ELPA or GNU ELPA; nixpkgs'
 hand-written ones keep Repology's verdict). Haskell packages nixpkgs pins
-to Stackage LTS (`stackage.yaml`, about 3,400) are compared with that
-series' newest snapshot, not Hackage's newest, which Stackage holds back
-until its next series: those at it show a "Stackage LTS" badge instead of
-outdated. R packages are compared with CRAN, or the Bioconductor release
+to Stackage, an LTS series or Nightly (`stackage.yaml`, about 3,400), are
+compared with its newest snapshot, not Hackage's newest, which Stackage can
+hold back: those at it show a "Stackage" badge instead of outdated. R packages are compared with CRAN, or the Bioconductor release
 nixpkgs pins; those on neither any more show "archived" (nixpkgs marks
 most of them broken already; R's card counts those it doesn't). CHICKEN
 eggs, Akku packages, GNOME Shell extensions and Azure CLI extensions are

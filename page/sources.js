@@ -117,7 +117,7 @@ const SOURCES = [
   {
     key: 'stackage',
     digest: 'versions',
-    label: 'Stackage LTS',
+    label: 'Stackage',
     says: (s) =>
       `nixpkgs follows ${s.nixpkgs}, ${s.snapshot} is the newest (${s.packages?.toLocaleString()} packages), read ${timeAgo(s.at)}`,
     instead: "Repology's versions used",
