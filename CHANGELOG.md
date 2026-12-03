@@ -9,6 +9,14 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Haskell packages are compared with Stackage Nightly** when nixpkgs
+  follows it, as it does since 2026-11-23, instead of Stackage LTS alone:
+  their comparison had stopped (about 3,400 packages, back to
+  Hackage's newest). The badge on those Stackage holds back says
+  "Stackage".
+
 ## [0.23.0] - 2026-11-29
 
 Less reliance on Repology: packages are compared with their own upstream

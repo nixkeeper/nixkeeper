@@ -613,7 +613,7 @@ export function fillDetail(pkg, el, entries, page) {
               rule
                 ? ruleText
                 : feed && st === 'ok' && feed.heldBack
-                  ? html` Hackage has <span class="mono">${feed.heldBack}</span>, which Stackage holds back until its next series.`
+                  ? html` Hackage has <span class="mono">${feed.heldBack}</span>, which ${feed.name} doesn't have yet.`
                   : st === 'warn'
                     ? pkg.refFromPR && !fromMaster(pkg)
                       ? ' — Repology names no newer version: the newest comes from an update PR.'
