@@ -528,6 +528,7 @@
   "jumpy"
   "kabeljau"
   "katawa-shoujo-re-engineered"
+  "keen4"
   "keeperrl"
   "keyspersecond"
   "klystrack"
