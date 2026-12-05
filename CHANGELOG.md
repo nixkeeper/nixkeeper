@@ -25,6 +25,12 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
   kept there for 90 days, where Hydra's own logs go after a while: the
   panel's Log and "full log" links, and `failedLog` on each failed build
   in the data. Hydra's log is linked when the archive doesn't have it.
+- **Update checks for tags that write the version with another
+  separator**: expat's `R_2_11_0`, brlcad's `rel-7-46-0` for nixpkgs'
+  2.11.0 and 7.46.0. About 125 more packages are compared with their own
+  repository's tags (31 found outdated on 2026-12-05: expat, doxygen,
+  brlcad, davix...), the version found written as nixpkgs writes it. The
+  check says its tags' separator as `separator`.
 
 ### Fixed
 

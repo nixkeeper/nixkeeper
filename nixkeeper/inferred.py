@@ -125,7 +125,7 @@ def forge_check(src, attr=None):
     if not pattern:
         return None, why
     kind = "gitlab" if host in GITLAB_HOSTS else "forgejo"
-    return {kind: f"{host}/{m.group(2)}", "tags": pattern}, None
+    return {kind: f"{host}/{m.group(2)}", "tags": pattern, **separator(src)}, None
 
 
 def forge_of(check):
@@ -158,7 +158,61 @@ def github_check(src, attr=None):
     pattern, why = tags_pattern(src, attr)
     if not pattern:
         return None, why
-    return {"github": f"{m.group(1)}/{m.group(2)}", "tags": pattern}, None
+    return {
+        "github": f"{m.group(1)}/{m.group(2)}",
+        "tags": pattern,
+        **separator(src),
+    }, None
+
+
+def tag_form(version, tag):
+    """Return how a tag writes a version.
+
+    Most tags end with the version as nixpkgs writes it (v1.2.3). Some
+    write it with another separator between its numbers (R_2_11_0,
+    rel-7-46-0 for 2.11.0 and 7.46.0).
+
+    Args:
+        version: nixpkgs' version, a plain one.
+        tag: The tag.
+
+    Returns:
+        (the tag's prefix, the separator it writes instead of the
+        version's, or None when it writes the version as it is); or None
+        when the tag doesn't end with the version either way.
+    """
+    if tag.endswith(version):
+        return tag.removesuffix(version), None
+    seps = set(re.sub("[0-9]", "", version))
+    if len(seps) != 1:
+        return None
+    (sep,) = seps
+    for other in "._-":
+        written = version.replace(sep, other)
+        if other != sep and tag.endswith(written):
+            prefix = tag.removesuffix(written)
+            # Not inside a longer number (11_2_0 isn't 1_2_0's).
+            if not prefix[-1:].isdigit():
+                return prefix, other
+    return None
+
+
+def separator(src):
+    """Return the separator a check's tags write, when it isn't the version's.
+
+    Args:
+        src: The package's source, as nixpkgs evaluates it.
+
+    Returns:
+        {"separator": {"tag": "_", "version": "."}}, or {} when the tags
+        write the version as nixpkgs does.
+    """
+    version, tag = src.get("version") or "", tag_of(src) or ""
+    form = None if COMMIT.match(tag) else tag_form(version, tag)
+    if not form or not form[1]:
+        return {}
+    (sep,) = set(re.sub("[0-9]", "", version))
+    return {"separator": {"tag": form[1], "version": sep}}
 
 
 def tags_pattern(src, attr=None):
@@ -185,20 +239,25 @@ def tags_pattern(src, attr=None):
         return None, "a commit (unstable version)"
     if not PLAIN.fullmatch(version):
         return None, "not a plain version"
-    if not commit and not tag.endswith(version):
+    form = None if commit else tag_form(version, tag)
+    if not commit and form is None:
         return None, "tag doesn't end with the version"
     # The separators the version uses (dots, as a rule), so 1.2.3 doesn't
-    # match 1_2_3-style tags of another scheme.
+    # match 1_2_3-style tags of another scheme; or the one the tag writes
+    # instead (R_2_11_0 for 2.11.0: the check's "separator").
     seps = "".join(sorted(set(re.sub("[0-9]", "", version))))
+    other = form[1] if form else None
     if not seps:  # a single number (4065): a single number, or more parts
         number = r"[0-9]+(?:[.][0-9]+)*"
     elif kept := series(attr, version):
-        number = f"{re.escape(kept)}(?:[{re.escape(seps)}][0-9]+)+"
+        if other:
+            kept = kept.replace(seps, other)
+        number = f"{re.escape(kept)}(?:[{re.escape(other or seps)}][0-9]+)+"
     else:
-        number = f"[0-9]+(?:[{re.escape(seps)}][0-9]+)+"
+        number = f"[0-9]+(?:[{re.escape(other or seps)}][0-9]+)+"
     # A commit has no tag to take the prefix from: "v" or none, the most
     # common schemes.
-    prefix = "(?:v)?" if commit else re.escape(tag.removesuffix(version))
+    prefix = "(?:v)?" if commit else re.escape(form[0])
     return f"^{prefix}({number})$", None
 
 

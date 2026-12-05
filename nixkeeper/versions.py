@@ -176,6 +176,26 @@ def version_key(version):
     return Version(version)
 
 
+def as_nixpkgs_writes(version, check):
+    """Return a version a check found, written as nixpkgs writes its own.
+
+    A check whose tags write the version with another separator (R_2_11_0
+    for nixpkgs' 2.11.0: its "separator", from inferred.separator) finds
+    2_11_0; this gives 2.11.0. Versions compare the same either way.
+
+    Args:
+        version: The version found, or None.
+        check: The check.
+
+    Returns:
+        The version.
+    """
+    sep = (check or {}).get("separator")
+    if not version or not sep:
+        return version
+    return version.replace(sep["tag"], sep["version"])
+
+
 def is_newer(version, than):
     """Return whether version is newer than `than`.
 
