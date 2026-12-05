@@ -130,6 +130,11 @@ describe('buildLine', () => {
     assert.ok(
       shown.includes(`href="${kept}" title="The whole log, kept at build-logs.nixkeeper.com"`),
     );
+    // The title names the host the link is really on.
+    const elsewhere = String(
+      buildLine(tgrep, { ...failed, failedLog: 'https://logs.example.org/tgrep/1.log' }),
+    );
+    assert.ok(elsewhere.includes('title="The whole log, kept at logs.example.org"'));
     // Only http(s) addresses.
     assert.ok(
       String(buildLine(tgrep, { ...failed, failedLog: 'javascript:alert(1)' })).includes(hydra),

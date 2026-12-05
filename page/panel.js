@@ -324,8 +324,9 @@ export function buildLine(pkg, b, alike = { n: 1, shows: true }, pkgHref = () =>
   // own logs go after a while), else Hydra's.
   const kept = safeUrl(b.failedLog);
   const logHref = kept || `${HYDRA}/build/${b.build}/log`;
+  // Named by the host it's really on (safeUrl parsed it).
   const logTitle = kept
-    ? 'The whole log, kept at build-logs.nixkeeper.com'
+    ? `The whole log, kept at ${new URL(kept).host}`
     : 'The whole log, on Hydra';
   const acts = [
     // With the log's lines shown, their own link ("full log") instead.
