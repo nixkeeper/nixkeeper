@@ -18,6 +18,10 @@
     # General
     extra = import ./extra-packages.nix;
 
+    # Cryptographic libraries (NixOS/nixpkgs#598096, post-quantum
+    # cryptography): ?list=crypto
+    crypto = import ./crypto.nix;
+
     # NixOS/Gaming Team Packages: also the Gaming team's (?team=Gaming)
     gaming = import ./gaming.nix;
   };
