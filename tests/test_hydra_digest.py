@@ -295,6 +295,10 @@ class Load(unittest.TestCase):
         bad = [
             None,
             b"not gzip",
+            # Cut short (EOFError), and a gzip header over a corrupt stream
+            # (zlib.error).
+            gzip.compress(b"{}")[:-4],
+            gzip.compress(b"{}")[:10] + b"\xff" * 20,
             gzip.compress(json.dumps({"url": "javascript:x", "logs": {}}).encode()),
             gzip.compress(json.dumps({"logs": []}).encode()),
         ]

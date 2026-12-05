@@ -14,6 +14,7 @@ import io
 import json
 import re
 import urllib.error
+import zlib
 
 from .. import config, log
 from . import about, digests, http
@@ -103,7 +104,7 @@ def kept_logs(base):
             found = LOG_BUILD.search(path)
             if found:
                 kept[found[1]] = f"{url}/{path}"
-    except (*digests.FAILURES, AttributeError, TypeError) as e:
+    except (*digests.FAILURES, EOFError, zlib.error, AttributeError, TypeError) as e:
         log.warn(f"Hydra digest: the list of kept build logs unread ({e})")
         return {}
     return kept
