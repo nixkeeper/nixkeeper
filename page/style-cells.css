@@ -490,7 +490,7 @@ tr.detail.open {
 }
 
 /* The name's copy button: faint while the row is hovered or focused (always
-   on touch screens, which have no hover), solid on its own hover. */
+   with a touch screen), solid on its own hover. */
 .ncopy {
   position: relative;
   display: inline-grid;
@@ -523,7 +523,17 @@ tr.row:focus-within .ncopy,
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-@media (hover: none) {
+/* Beside the icon, not above it: on narrow screens a row clips what
+   sticks out of it (content-visibility, style-responsive.css). */
+.ncopy[data-copied]::after {
+  left: calc(100% + 6px);
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+/* Any touch input (a touch screen beside a trackpad too), not only a
+   main one with no hover. */
+@media (hover: none), (any-pointer: coarse) {
   .ncopy {
     opacity: 1;
   }
