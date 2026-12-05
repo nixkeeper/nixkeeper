@@ -15,6 +15,7 @@ import {
   buildFailedBecause,
   computeStatus,
   failedBecause,
+  heldBackBy,
   NEVER_BUILT,
   olderThan,
   onBranch,
@@ -290,12 +291,16 @@ export const KNOWN = { FILTERS, SORTS, PLATFORMS, REFINES, AGES };
 Object.assign(known, KNOWN);
 
 // kind: whose age counts (a FILTERS key): the list's, or a count's own.
-export const refined = (p, kind = state.activeFilter) =>
+// needs: false leaves the needs: filter out (heldBackCounts).
+export const refined = (p, kind = state.activeFilter, { needs = true } = {}) =>
   [...state.refines].every((key) => REFINES[key].test(p)) &&
   (!state.newerFilter || (state.newerFilter === 'yes') === (computeStatus(p) === 'warn')) &&
   (!state.becauseFilter || failedBecause(p) === state.becauseFilter) &&
   (!state.buildFailedFilter ||
     buildFailedBecause(p, state.platformFilter).includes(state.buildFailedFilter)) &&
+  (!needs ||
+    !state.needsFilter ||
+    heldBackBy(p, state.platformFilter).includes(state.needsFilter)) &&
   olderThan(p, state.ageFilter, kind, Date.now(), state.platformFilter);
 
 // The maintainer whose page this is (@handle in the search), or null.
@@ -304,14 +309,42 @@ export const shownHandle = () => searchHandle(searchText());
 export const notHidden = (pkg) => filtering.showHidden || !isHidden(pkg);
 
 // What every filter but the facets (set, maintainer, platform) keeps.
-export const passesOthers = (p, q) =>
+// opts: refined's ({ needs: false }).
+export const passesOthers = (p, q, opts) =>
   inList(p) &&
   inPeople(p) &&
   inSet(p) &&
   notHidden(p) &&
-  refined(p) &&
+  refined(p, state.activeFilter, opts) &&
   FILTERS[state.activeFilter].test(p) &&
   matchesSearch(p, q);
+
+// Whether the list shows p (q: the search's text), every filter applied, as
+// currentFiltered does. opts: refined's.
+export const listed = (p, q, opts) =>
+  passesOthers(p, q, opts) && inPlatform(p) && inNameSet(p) && byMaintainer(p);
+
+// The dependencies holding back the packages the list shows, every filter
+// applied but needs: itself (so each count is what picking it would show):
+// [[name, packages]], the most first, then by name.
+export function heldBackCounts() {
+  const q = searchText();
+  const held = {};
+  for (const p of store.packages)
+    if (listed(p, q, { needs: false }))
+      for (const d of heldBackBy(p, state.platformFilter)) held[d] = (held[d] || 0) + 1;
+  return Object.entries(held).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
+// The first shown of counts ([[name, packages]], the most first), and the
+// one picked after them when it isn't among them: with its own count, or 0
+// when it holds none of them back.
+export function heldBackShown(counts, picked, shown) {
+  const first = counts.slice(0, shown);
+  if (picked && !first.some(([dep]) => dep === picked))
+    first.push(counts.find(([dep]) => dep === picked) || [picked, 0]);
+  return first;
+}
 
 export function currentFiltered() {
   const q = searchText();

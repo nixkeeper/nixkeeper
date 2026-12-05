@@ -72,6 +72,7 @@ describe('writeQuery', () => {
       'team:gaming -team:"Security review" -maintainer:bob @alice',
       'is:updates update:patch build:compile by:carol sort:oldest order:reverse',
       'status:vulnerable ofteam:Python python3',
+      'is:builds build:haskellDeps needs:QuickCheck',
     ])
       assert.equal(writeQuery(stateOf(query), parseQuery(query, KNOWN).text, KNOWN), query);
   });
@@ -120,6 +121,18 @@ describe('ofteam:', () => {
   });
   test('before the data says its teams, as typed', () => {
     assert.equal(parseQuery('ofteam:python').fields.matchTeam, 'python');
+  });
+});
+
+describe('needs:', () => {
+  test("a dependency's name, as typed; anything else a problem", () => {
+    assert.equal(
+      parseQuery('needs:optparse-applicative').fields.needsFilter,
+      'optparse-applicative',
+    );
+    const { fields, problems } = parseQuery('needs:"a b"');
+    assert.equal(fields.needsFilter, undefined);
+    assert.deepEqual(problems, [{ token: 'needs:"a b"', message: 'no needs:a b' }]);
   });
 });
 

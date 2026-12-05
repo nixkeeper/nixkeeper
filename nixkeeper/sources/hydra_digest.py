@@ -172,12 +172,17 @@ def failed_because(row):
     Returns:
         {"failedBecause"?: the reason (such as "cmake4"), "failedExcerpt"?:
         the lines that say so, "failedLog"?: the whole log's URL at
-        build-logs.nixkeeper.com}, or {}.
+        build-logs.nixkeeper.com, "missingDeps"?: for a Haskell package,
+        the dependencies its version bounds rule out, as Cabal writes them
+        (["QuickCheck >=2.14.3 && <2.15"])}, or {}.
     """
     if row["status"] != "failed":
         return {}
     keys = ("failedBecause", "failedExcerpt", "failedLog")
-    return {k: row[k] for k in keys if row.get(k)}
+    found = {k: row[k] for k in keys if row.get(k)}
+    if row.get("missingDeps"):
+        found["missingDeps"] = [d for d in row["missingDeps"].split(", ") if d]
+    return found
 
 
 def with_blockers(results, digest):

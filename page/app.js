@@ -640,7 +640,11 @@ async function render(list, { keepPage = false, run = updateRun, took = timer('r
   }
   if (!list.length) {
     const narrowed =
-      state.refines.size || state.ageFilter || state.becauseFilter || state.buildFailedFilter;
+      state.refines.size ||
+      state.ageFilter ||
+      state.becauseFilter ||
+      state.buildFailedFilter ||
+      state.needsFilter;
     const handle = searchText().trim();
     if (store.community && /^@\S/.test(handle) && !narrowed && state.activeFilter === 'all') {
       // No such maintainer (yet: still typing): the ones whose handle matches.
@@ -800,6 +804,7 @@ function showView({ set = null, pkg = null, view = null, filter = null, cause = 
   state.ageFilter = null;
   state.becauseFilter = null;
   state.buildFailedFilter = null;
+  state.needsFilter = null;
   state.platformFilter = null;
   state.inFilter = null;
   state.byFilter = null;

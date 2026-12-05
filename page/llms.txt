@@ -12,7 +12,7 @@ The page keeps every view in its address, so these are links to share:
 - [A maintainer's packages](https://nixkeeper.com/?maintainer=handle): `?maintainer=<GitHub handle>`; `none` for packages without one
 - [A team's packages](https://nixkeeper.com/?team=gaming): `?team=<team shortName>`, any case
 - [What needs attention](https://nixkeeper.com/?view=attention): failing, outdated, vulnerable or with a fix to backport, worst first
-- Narrowing any list: `?buildFailed=<reason>`, `?updateFailed=<reason>`, `?age=1m|6m|1y|2y|3y|never`, `?platform=linux|x86_64-linux|aarch64-linux|darwin`, `?refine=unmaintained,notbroken,notonmaster,nobot,stagingnext` (stagingnext: builds on master, fails its own build on staging-next)
+- Narrowing any list: `?buildFailed=<reason>`, `?updateFailed=<reason>`, `?needs=<dependency>` (failing builds held back by its version, Haskell's), `?age=1m|6m|1y|2y|3y|never`, `?platform=linux|x86_64-linux|aarch64-linux|darwin`, `?refine=unmaintained,notbroken,notonmaster,nobot,stagingnext` (stagingnext: builds on master, fails its own build on staging-next)
 - [Reading the page](https://github.com/nixkeeper/nixkeeper/blob/main/docs/reading-the-page.md): what every dot, badge, panel and filter means
 
 ## Data for programs

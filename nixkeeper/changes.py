@@ -126,6 +126,26 @@ def failed_builds(row: Row):
     return [b for b in row.get("builds") or [] if b["status"] == "failed"]
 
 
+def missing_deps(build):
+    """Return the dependencies a failed build's version bounds rule out.
+
+    That's Cabal's list (nixkeeper-hydra's missingDeps), by name only.
+
+    Returns:
+        The names, in Cabal's order (["QuickCheck", "base"]).
+    """
+    return [d.split()[0] for d in build.get("missingDeps") or [] if d.split()]
+
+
+def held_back_by(row: Row):
+    """Return the dependencies whose versions hold the row's failed builds back.
+
+    Returns:
+        The names, each once, sorted.
+    """
+    return sorted({d for b in failed_builds(row) for d in missing_deps(b)})
+
+
 def broken_builds(row: Row):
     """Return the row's builds nixpkgs marks broken.
 

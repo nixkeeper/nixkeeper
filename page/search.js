@@ -38,6 +38,7 @@ export const QUERY_FIELDS = {
   ageFilter: null,
   becauseFilter: null,
   buildFailedFilter: null,
+  needsFilter: null,
   platformFilter: null,
   inFilter: null,
   byFilter: null,
@@ -56,6 +57,7 @@ const KEYS = [
   'age',
   'update',
   'build',
+  'needs',
   'on',
   'in',
   'by',
@@ -198,6 +200,9 @@ export function parseQuery(
       if (/^[A-Za-z]{1,30}$/.test(value))
         fields[key === 'update' ? 'becauseFilter' : 'buildFailedFilter'] = value;
       else problem(token, `no ${key}: reason ${value}`);
+    else if (key === 'needs')
+      if (/^[\w.+-]{1,80}$/.test(value)) fields.needsFilter = value;
+      else problem(token, `no needs:${value}`);
     else if (key === 'on') {
       const platform = Object.keys(PLATFORMS).find((k) =>
         [PLATFORMS[k].param, PLATFORMS[k].also].includes(value),
@@ -263,6 +268,7 @@ export function writeQuery(st, text, { FILTERS, PLATFORMS } = known) {
   if (st.ageFilter) words.push(`age:${st.ageFilter}`);
   if (st.becauseFilter) words.push(`update:${st.becauseFilter}`);
   if (st.buildFailedFilter) words.push(`build:${st.buildFailedFilter}`);
+  if (st.needsFilter) words.push(`needs:${st.needsFilter}`);
   if (st.platformFilter)
     words.push(`on:${PLATFORMS[st.platformFilter]?.param || st.platformFilter}`);
   if (st.inFilter) words.push(`in:${st.inFilter}`);
@@ -332,6 +338,7 @@ export const QUALIFIERS = [
   ['-team:', 'a team left out'],
   ['-maintainer:', 'a maintainer left out'],
   ['build:', 'why a build failed'],
+  ['needs:', 'a dependency whose version holds its builds back'],
   ['update:', 'why an update failed'],
   ['status:', 'in all of nixpkgs: their status'],
   ['ofteam:', 'in all of nixpkgs: their team'],

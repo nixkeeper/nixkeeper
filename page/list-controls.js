@@ -8,6 +8,8 @@ import {
   byMaintainer,
   FILTERS,
   filtering,
+  heldBackCounts,
+  heldBackShown,
   inList,
   inNameSet,
   inPeople,
@@ -397,12 +399,37 @@ export function listHeaderHtml(loadMerge) {
       ${path.startsWith('views/set/') ? html`<span class="scope-hint">${bulkText(state.setFilter)}${profileOf(state.setFilter) ? html` (<a class="files-link" href="${safeUrl(profileOf(state.setFilter).link)}" target="_blank" rel="noopener">in nixpkgs ↗</a>)` : ''}</span>` : ''}
       ${teamPicker('Any team')}${teamOutChips()}
     </div>
+    ${path.startsWith('views/set/') ? heldBackHtml(state.setFilter) : ''}
     ${mergeHtml(path, handle, loadMerge)}
     ${closeHtml(path, handle)}
     ${
       // One package: its row says it all, the tiles would only count to 1.
       path.startsWith('pkg:') ? '' : html`<div class="tiles">${tiles}</div>${refineHtml()}`
     }`;
+}
+
+// How many of a set's dependencies holding its packages back are shown.
+const HELD_BACK_SHOWN = 12;
+
+// A set's dependencies whose versions hold the most of its failing packages
+// back (Haskell's: Cabal's bounds rule out the version nixpkgs has), each
+// narrowing the list to them (needs:). Counted over the packages the list
+// shows, the platform and every other filter applied but needs: itself
+// (heldBackCounts); the manifest's (heldBackBy) until they're loaded. The
+// one picked shows even when it holds none of them back.
+export function heldBackHtml(set) {
+  const held = heldBackShown(
+    store.packages.length ? heldBackCounts() : store.manifest?.views?.sets?.[set]?.heldBackBy || [],
+    state.needsFilter,
+    HELD_BACK_SHOWN,
+  );
+  if (!held.length) return '';
+  return html`<div class="refine held-back" role="group" aria-label="Held back by a dependency's version">
+    <span class="held-back-label" title="Their failing builds' version bounds rule out the version of this dependency nixpkgs has: changing its bounds (or a jailbreak, or another version) removes that blocker for all of them, though some are held back by other dependencies too">Held back by</span>${held.map(
+      ([dep, n]) =>
+        html`<button type="button" class="refine-btn" data-needs="${dep}" aria-pressed="${state.needsFilter === dep}" title="${fmt(n)} failing ${n === 1 ? 'package' : 'packages'} here: their bounds rule out the ${dep} nixpkgs has${state.needsFilter === dep ? ' (on: click to remove)' : ''}">${dep} <span class="held-back-n">${fmt(n)}</span></button>`,
+    )}
+  </div>`;
 }
 
 // What the search box's menu offers after each qualifier (search.js's
