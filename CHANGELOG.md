@@ -16,8 +16,8 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
   "missing or private dependencies"): the set's list now says which
   dependencies hold back the most (`base`, `QuickCheck`,
   `optparse-applicative`...), with how many each, and each narrows the
-  list to them. One change to that dependency's bounds, or a jailbreak,
-  fixes them all. `needs:QuickCheck` in the search box (`?needs=`) does
+  list to them. Changing that dependency's bounds, or a jailbreak, removes
+  that blocker for all of them (some are held back by others too). `needs:QuickCheck` in the search box (`?needs=`) does
   the same in any list; the data has `missingDeps` on each failed build,
   from digest-builds' new column, and `heldBackBy` on the sets.
 

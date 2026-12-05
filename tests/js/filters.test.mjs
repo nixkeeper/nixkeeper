@@ -9,9 +9,16 @@ const search = { value: '' };
 globalThis.document = { getElementById: () => search };
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 
-const { currentFiltered, FILTERS, filtering, inList, inPlatform, sortedList } = await import(
-  '../../page/filters.js'
-);
+const {
+  currentFiltered,
+  FILTERS,
+  filtering,
+  heldBackCounts,
+  inList,
+  inPlatform,
+  listed,
+  sortedList,
+} = await import('../../page/filters.js');
 const { readState, state } = await import('../../page/state.js');
 const { KNOWN } = await import('../../page/filters.js');
 const { store } = await import('../../page/store.js');
@@ -77,5 +84,44 @@ describe('the list worked out', () => {
       sortedList(list, -1).map((p) => p.name),
       ['b', 'a'],
     );
+  });
+});
+
+describe('the dependencies holding the list back', () => {
+  // QuickCheck holds a back on Linux and b on Darwin; base holds a back too.
+  const held = (name, system, needs) =>
+    pkg(name, {
+      set: 'haskellPackages',
+      platforms: { linux: true, darwin: true },
+      builds: [{ system, status: 'failed', build: 1, needs }],
+    });
+  const packages = () => [
+    held('a', 'x86_64-linux', ['QuickCheck', 'base']),
+    held('b', 'aarch64-darwin', ['QuickCheck']),
+    pkg('c', { set: 'haskellPackages' }),
+  ];
+  test('counted over what the list shows, on the platform picked', () => {
+    store.packages = packages();
+    at('?set=haskellPackages');
+    assert.deepEqual(heldBackCounts(), [
+      ['QuickCheck', 2],
+      ['base', 1],
+    ]);
+    at('?set=haskellPackages&platform=darwin');
+    assert.deepEqual(heldBackCounts(), [['QuickCheck', 1]]);
+  });
+  test('needs: itself left out of the counts, not of the list', () => {
+    store.packages = packages();
+    at('?set=haskellPackages&needs=base');
+    assert.deepEqual(
+      currentFiltered().map((p) => p.name),
+      ['a'],
+    );
+    assert.deepEqual(heldBackCounts(), [
+      ['QuickCheck', 2],
+      ['base', 1],
+    ]);
+    assert.equal(listed(store.packages[1], ''), false);
+    assert.equal(listed(store.packages[1], '', { needs: false }), true);
   });
 });
