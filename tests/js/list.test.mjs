@@ -46,6 +46,12 @@ describe('a row', () => {
     assert.match(text(row), /tgrep/);
     assert.match(text(row), /1\.1\.0/);
   });
+  test('a button copying its attribute, beside the name, not in its link', () => {
+    const row = String(rowHtml({ ...tgrep, name: 'python313Packages.tgrep' }, 0));
+    assert.match(row, /<button type="button" class="ncopy" data-copy="python313Packages.tgrep"/);
+    // After the link closes: a click on it isn't the link's (the details).
+    assert.ok(row.indexOf('class="ncopy"') > row.indexOf('</a>'));
+  });
   test("the version cell: nixpkgs' and the newest", () => {
     const said = text(versionCell(tgrep, 'warn'));
     assert.match(said, /1\.1\.0/);
