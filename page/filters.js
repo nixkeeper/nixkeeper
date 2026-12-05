@@ -336,6 +336,16 @@ export function heldBackCounts() {
   return Object.entries(held).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 
+// The first shown of counts ([[name, packages]], the most first), and the
+// one picked after them when it isn't among them: with its own count, or 0
+// when it holds none of them back.
+export function heldBackShown(counts, picked, shown) {
+  const first = counts.slice(0, shown);
+  if (picked && !first.some(([dep]) => dep === picked))
+    first.push(counts.find(([dep]) => dep === picked) || [picked, 0]);
+  return first;
+}
+
 export function currentFiltered() {
   const q = searchText();
   filtering.facetBase = store.packages.filter((p) => passesOthers(p, q));

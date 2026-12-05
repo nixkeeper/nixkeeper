@@ -9,6 +9,7 @@ import {
   FILTERS,
   filtering,
   heldBackCounts,
+  heldBackShown,
   inList,
   inNameSet,
   inPeople,
@@ -417,11 +418,11 @@ const HELD_BACK_SHOWN = 12;
 // (heldBackCounts); the manifest's (heldBackBy) until they're loaded. The
 // one picked shows even when it holds none of them back.
 export function heldBackHtml(set) {
-  const held = (
-    store.packages.length ? heldBackCounts() : store.manifest?.views?.sets?.[set]?.heldBackBy || []
-  ).slice(0, HELD_BACK_SHOWN);
-  if (state.needsFilter && !held.some(([dep]) => dep === state.needsFilter))
-    held.push([state.needsFilter, 0]);
+  const held = heldBackShown(
+    store.packages.length ? heldBackCounts() : store.manifest?.views?.sets?.[set]?.heldBackBy || [],
+    state.needsFilter,
+    HELD_BACK_SHOWN,
+  );
   if (!held.length) return '';
   return html`<div class="refine held-back" role="group" aria-label="Held back by a dependency's version">
     <span class="held-back-label" title="Their failing builds' version bounds rule out the version of this dependency nixpkgs has: changing its bounds (or a jailbreak, or another version) removes that blocker for all of them, though some are held back by other dependencies too">Held back by</span>${held.map(

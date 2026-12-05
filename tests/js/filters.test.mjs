@@ -14,6 +14,7 @@ const {
   FILTERS,
   filtering,
   heldBackCounts,
+  heldBackShown,
   inList,
   inPlatform,
   listed,
@@ -123,5 +124,19 @@ describe('the dependencies holding the list back', () => {
     ]);
     assert.equal(listed(store.packages[1], ''), false);
     assert.equal(listed(store.packages[1], '', { needs: false }), true);
+  });
+});
+
+describe('the dependencies shown', () => {
+  const counts = [
+    ['base', 62],
+    ['QuickCheck', 37],
+    ['time', 22],
+  ];
+  test('the first ones, and the one picked after them with its own count', () => {
+    assert.deepEqual(heldBackShown(counts, null, 2), counts.slice(0, 2));
+    assert.deepEqual(heldBackShown(counts, 'QuickCheck', 2), counts.slice(0, 2));
+    assert.deepEqual(heldBackShown(counts, 'time', 2), [...counts.slice(0, 2), ['time', 22]]);
+    assert.deepEqual(heldBackShown(counts, 'zlib', 2), [...counts.slice(0, 2), ['zlib', 0]]);
   });
 });
