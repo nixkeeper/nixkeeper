@@ -192,7 +192,8 @@ export function wireList(page) {
       return;
     }
     if (!tr || e.target.closest('a')) return;
-    const copy = e.target.closest('.vcopy');
+    // The versions' update title, or the name's attribute.
+    const copy = e.target.closest('.vcopy, .ncopy');
     if (copy) {
       page.copyTitle(copy);
       return;

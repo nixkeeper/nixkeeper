@@ -36,6 +36,7 @@ import {
   GH_ICONS,
   hydraBuildsIt,
   hydraBuildUrl,
+  icon,
   LOOKUP_FAILED,
   longDate,
   notRefreshed,
@@ -338,10 +339,15 @@ const dotTitle = (pkg, st) =>
       ? `Not compared: ${ONLY_NIXPKGS_TEXT.charAt(0).toLowerCase()}${ONLY_NIXPKGS_TEXT.slice(1)}`
       : DOT_TITLE[st];
 
+// A button copying the row's attribute (python313Packages.requests), as
+// nix writes it: the name's own click opens the details, and it's a link.
+const nameCopy = (pkg) =>
+  html`<button type="button" class="ncopy" data-copy="${pkg.name}" title="Copy “${pkg.name}”" aria-label="Copy ${pkg.name}">${icon('copy')}</button>`;
+
 export function rowHtml(pkg, i) {
   const st = computeStatus(pkg);
   return html`<tr class="row${isHidden(pkg) ? ' is-hidden' : ''}${listView.inOpenFold.has(pkg.name) ? ' fold-member' : ''}" tabindex="0" data-i="${i}">
-      <td class="c-name"><div class="pkg-name"><span class="who"><span class="status-dot ${waitingForChannel(pkg) ? 'merged' : st}" role="img" aria-label="${dotTitle(pkg, st)}" title="${dotTitle(pkg, st)}"></span><a class="n pkg-link" href="${scopeHref({ pkg: pkg.name })}" tabindex="-1">${breakableName(pkg.name)} ${ageTag(pkg, st)}</a></span>${platformTags(pkg)}${foldButton(pkg)}</div></td>
+      <td class="c-name"><div class="pkg-name"><span class="who"><span class="status-dot ${waitingForChannel(pkg) ? 'merged' : st}" role="img" aria-label="${dotTitle(pkg, st)}" title="${dotTitle(pkg, st)}"></span><a class="n pkg-link" href="${scopeHref({ pkg: pkg.name })}" tabindex="-1">${breakableName(pkg.name)} ${ageTag(pkg, st)}</a>${nameCopy(pkg)}</span>${platformTags(pkg)}${foldButton(pkg)}</div></td>
       <td class="c-ver ver mono">${versionCell(pkg, st)}</td>
       <td class="c-gh${pkg.openPRs || pkg.openIssues ? '' : ' quiet'}">${githubLinks(pkg)}</td>
       <td class="c-build">${buildCell(pkg)}</td>

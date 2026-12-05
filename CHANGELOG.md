@@ -11,6 +11,11 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
 
 ### Added
 
+- **Copy a package's attribute** from the list: the icon after its name
+  (shown when you point at the row, always on touch screens) copies it as
+  nix writes it (`python313Packages.requests`), as the versions copy the
+  update's title. The name itself still opens the details.
+
 - **What holds Haskell packages back.** Most failing Haskell packages fail
   because their version bounds rule out a dependency nixpkgs has (Cabal's
   "missing or private dependencies"): the set's list now says which
