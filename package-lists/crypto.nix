@@ -1,9 +1,4 @@
-# Cryptographic libraries relevant to nixpkgs and NixOS, as inventoried in
-# https://github.com/NixOS/nixpkgs/issues/598096 (the move to post-quantum
-# cryptography), with the Sequoia tools from its comments: their versions,
-# update PRs, CVEs and builds, kept current here; the issue keeps what only
-# people can say (PQC support, EOL dates, maintenance state). Not in nixpkgs
-# yet, to add once they are: gnupg_2_5, leancrypto.
+# https://github.com/NixOS/nixpkgs/issues/598096
 [
   # keep-sorted start
   "age"
