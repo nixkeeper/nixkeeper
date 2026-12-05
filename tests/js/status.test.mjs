@@ -17,6 +17,7 @@ import {
   failedBecause,
   fromMaster,
   hasFailure,
+  heldBackBy,
   midway,
   nixkeeperEntry,
   olderThan,
@@ -455,6 +456,21 @@ describe('problemSince and olderThan', () => {
     assert.equal(olderThan({}, '1m', 'all', now), false);
     assert.equal(olderThan({}, null, 'all', now), true);
     assert.equal(olderThan({}, 'bogus', 'all', now), true);
+  });
+});
+
+describe('heldBackBy', () => {
+  const pkg = {
+    builds: [
+      { status: 'failed', system: 'x86_64-linux', needs: ['QuickCheck', 'base'] },
+      { status: 'failed', system: 'aarch64-darwin', needs: ['QuickCheck', 'time'] },
+      { status: 'ok', system: 'aarch64-linux', needs: ['zlib'] },
+    ],
+  };
+  test("each failed build's dependencies once, on the platform picked", () => {
+    assert.deepEqual(heldBackBy(pkg), ['QuickCheck', 'base', 'time']);
+    assert.deepEqual(heldBackBy(pkg, 'darwin'), ['QuickCheck', 'time']);
+    assert.deepEqual(heldBackBy({ builds: [] }), []);
   });
 });
 

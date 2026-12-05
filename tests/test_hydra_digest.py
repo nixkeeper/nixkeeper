@@ -94,6 +94,17 @@ class Answer(unittest.TestCase):
             (result["failedBecause"], result["failedExcerpt"]),
             ("compile", "error: could not compile `rustix`"),
         )
+        # A Haskell package's dependencies its bounds rule out, as a list.
+        cabal = {
+            **failed,
+            "failedBecause": "haskellDeps",
+            "missingDeps": "QuickCheck >=2.14.3 && <2.15, base >=4.14 && <4.20",
+        }
+        self.assertEqual(
+            hydra_digest.answer(cabal, False, None)["missingDeps"],
+            ["QuickCheck >=2.14.3 && <2.15", "base >=4.14 && <4.20"],
+        )
+        self.assertNotIn("missingDeps", result)
         # Not read yet: nothing said.
         unread = {**failed, "failedBecause": "", "failedExcerpt": ""}
         self.assertNotIn("failedBecause", hydra_digest.answer(unread, False, None))

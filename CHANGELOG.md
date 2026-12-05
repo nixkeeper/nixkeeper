@@ -11,6 +11,16 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
 
 ### Added
 
+- **What holds Haskell packages back.** Most failing Haskell packages fail
+  because their version bounds rule out a dependency nixpkgs has (Cabal's
+  "missing or private dependencies"): the set's list now says which
+  dependencies hold back the most (`base`, `QuickCheck`,
+  `optparse-applicative`...), with how many each, and each narrows the
+  list to them. One change to that dependency's bounds, or a jailbreak,
+  fixes them all. `needs:QuickCheck` in the search box (`?needs=`) does
+  the same in any list; the data has `missingDeps` on each failed build,
+  from digest-builds' new column, and `heldBackBy` on the sets.
+
 - **Failed builds link to their whole log at build-logs.nixkeeper.com**,
   kept there for 90 days, where Hydra's own logs go after a while: the
   panel's Log and "full log" links, and `failedLog` on each failed build

@@ -302,6 +302,11 @@ export function failedBecause(pkg) {
 export function buildFailedBecause(pkg, platform = null) {
   return [...new Set(buildsWith(pkg, 'failed', platform).map((b) => b.failedBecause || 'unread'))];
 }
+// The dependencies whose versions hold its failed builds back there (a
+// Haskell package's, from Cabal's bounds: the builds' "needs"), each once.
+export function heldBackBy(pkg, platform = null) {
+  return [...new Set(buildsWith(pkg, 'failed', platform).flatMap((b) => b.needs || []))];
+}
 export const NEVER_BUILT = 'never';
 
 // Since when a row has had the problem kind names (the list's filter):

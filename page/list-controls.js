@@ -397,12 +397,30 @@ export function listHeaderHtml(loadMerge) {
       ${path.startsWith('views/set/') ? html`<span class="scope-hint">${bulkText(state.setFilter)}${profileOf(state.setFilter) ? html` (<a class="files-link" href="${safeUrl(profileOf(state.setFilter).link)}" target="_blank" rel="noopener">in nixpkgs ↗</a>)` : ''}</span>` : ''}
       ${teamPicker('Any team')}${teamOutChips()}
     </div>
+    ${path.startsWith('views/set/') ? heldBackHtml(state.setFilter) : ''}
     ${mergeHtml(path, handle, loadMerge)}
     ${closeHtml(path, handle)}
     ${
       // One package: its row says it all, the tiles would only count to 1.
       path.startsWith('pkg:') ? '' : html`<div class="tiles">${tiles}</div>${refineHtml()}`
     }`;
+}
+
+// A set's dependencies whose versions hold the most of its failing packages
+// back (Haskell's: Cabal's bounds rule out the version nixpkgs has), from
+// the manifest's sets (heldBackBy), each narrowing the list to them
+// (needs:). The one picked shows even when the manifest has it no more.
+export function heldBackHtml(set) {
+  const held = [...(store.manifest?.views?.sets?.[set]?.heldBackBy || [])];
+  if (state.needsFilter && !held.some(([dep]) => dep === state.needsFilter))
+    held.push([state.needsFilter, null]);
+  if (!held.length) return '';
+  return html`<div class="refine held-back" role="group" aria-label="Held back by a dependency's version">
+    <span class="held-back-label" title="Their failing builds' version bounds rule out the version of this dependency nixpkgs has: one change (its bounds, a jailbreak, or another version) fixes them all">Held back by</span>${held.map(
+      ([dep, n]) =>
+        html`<button type="button" class="refine-btn" data-needs="${dep}" aria-pressed="${state.needsFilter === dep}" title="${n == null ? '' : `${fmt(n)} failing ${n === 1 ? 'package' : 'packages'}: `}its bounds rule out the ${dep} nixpkgs has${state.needsFilter === dep ? ' (on: click to remove)' : ''}">${dep}${n == null ? '' : html` <span class="held-back-n">${fmt(n)}</span>`}</button>`,
+    )}
+  </div>`;
 }
 
 // What the search box's menu offers after each qualifier (search.js's

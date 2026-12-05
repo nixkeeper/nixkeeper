@@ -15,6 +15,7 @@ import {
   buildFailedBecause,
   computeStatus,
   failedBecause,
+  heldBackBy,
   NEVER_BUILT,
   olderThan,
   onBranch,
@@ -296,6 +297,7 @@ export const refined = (p, kind = state.activeFilter) =>
   (!state.becauseFilter || failedBecause(p) === state.becauseFilter) &&
   (!state.buildFailedFilter ||
     buildFailedBecause(p, state.platformFilter).includes(state.buildFailedFilter)) &&
+  (!state.needsFilter || heldBackBy(p, state.platformFilter).includes(state.needsFilter)) &&
   olderThan(p, state.ageFilter, kind, Date.now(), state.platformFilter);
 
 // The maintainer whose page this is (@handle in the search), or null.

@@ -105,6 +105,12 @@ class Output(unittest.TestCase):
         self.assertEqual(
             entry["builds"], [{"status": "failed", "system": "x86_64-linux"}]
         )
+        held = full_row("cabal")
+        held["builds"][0]["missingDeps"] = ["QuickCheck >=2.14 && <2.15", "base <4.20"]
+        self.assertEqual(
+            datastore.shards.summary_entry(held)["builds"][0]["needs"],
+            ["QuickCheck", "base"],
+        )
         # Why it failed: the list says.
         self.assertEqual(
             entry["update"], {"outcome": "failed", "failedBecause": "tests"}
@@ -629,3 +635,22 @@ class Collectors(unittest.TestCase):
             (found["packages"], found["failed"], found["broken"]), (2, 1, 2)
         )
         self.assertEqual(found["bar"], {"failed": 1, "broken": 1, "outdated": 0})
+        self.assertNotIn("heldBackBy", found)
+
+    def test_a_sets_dependencies_holding_it_back(self):
+        """Each package once per dependency, however many of its builds
+        name it; the most first, then by name; builds that aren't failed
+        left out."""
+        sets = datastore.view_files._Sets()
+        cabal = ["QuickCheck >=2.14 && <2.15", "base >=4.14 && <4.20"]
+        for name, needs in (("a", cabal), ("b", cabal[:1]), ("c", ["time <1.13"])):
+            builds = [
+                build("failed", missingDeps=needs),
+                build("failed", "aarch64-linux", missingDeps=needs),
+                build("ok", "aarch64-darwin", missingDeps=["zlib <1"]),
+            ]
+            sets.add({"name": name, "set": "haskellPackages", "builds": builds}, "f")
+        self.assertEqual(
+            sets.result()["haskellPackages"]["heldBackBy"],
+            [["QuickCheck", 2], ["base", 1], ["time", 1]],
+        )

@@ -57,7 +57,7 @@ describe('readState', () => {
   });
   test('unknown values left out', () => {
     const { state: st } = read(
-      '?filter=nope&sort=nope&platform=nope&refine=nope&age=9y&per=7&page=-2&cause=xyz',
+      '?filter=nope&sort=nope&platform=nope&refine=nope&age=9y&per=7&page=-2&cause=xyz&needs=a%20b',
     );
     assert.deepEqual(st, state);
   });
@@ -78,6 +78,7 @@ describe('writeState', () => {
       '?maintainer=alice',
       '?q=wine&sort=oldest&order=reverse&refine=withpr,notbroken&page=3&per=50',
       '?filter=vuln&team=gaming&age=1y&buildFailed=compile&in=python313Packages&by=alice&newer=no&errors=1',
+      '?set=haskellPackages&buildFailed=haskellDeps&needs=QuickCheck',
     ])
       assert.equal(written(query), query);
   });

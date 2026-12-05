@@ -329,3 +329,16 @@ button.checked:focus-visible {
 .filterbar .checked.stale {
   color: var(--danger);
 }
+
+/* A set's dependencies holding its builds back (heldBackHtml). */
+.held-back {
+  margin: 8px 0 0;
+}
+.held-back-label {
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+.held-back-n {
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
