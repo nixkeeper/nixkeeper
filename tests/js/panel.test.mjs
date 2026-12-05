@@ -109,6 +109,37 @@ describe('buildLine', () => {
       /href="\/\?pkg=libfoo" data-scope-pkg="libfoo"/,
     );
   });
+  test('the whole log from build-logs.nixkeeper.com when it is kept there', () => {
+    const kept = 'https://build-logs.nixkeeper.com/tgrep/2026-10-23T1010-x86_64-linux-1.log';
+    const hydra = 'href="https://hydra.nixos.org/build/1/log"';
+    // The Log action, without the log's lines.
+    assert.ok(String(buildLine(tgrep, failed)).includes(hydra));
+    const linked = String(buildLine(tgrep, { ...failed, failedLog: kept }));
+    assert.ok(linked.includes(`href="${kept}"`));
+    assert.ok(!linked.includes(hydra));
+    // The "full log" link under its lines.
+    const shown = String(
+      buildLine(tgrep, {
+        ...failed,
+        failedBecause: 'tests',
+        failedExcerpt: 'error',
+        failedLog: kept,
+      }),
+    );
+    assert.match(shown, /full log ↗/);
+    assert.ok(
+      shown.includes(`href="${kept}" title="The whole log, kept at build-logs.nixkeeper.com"`),
+    );
+    // The title names the host the link is really on.
+    const elsewhere = String(
+      buildLine(tgrep, { ...failed, failedLog: 'https://logs.example.org/tgrep/1.log' }),
+    );
+    assert.ok(elsewhere.includes('title="The whole log, kept at logs.example.org"'));
+    // Only http(s) addresses.
+    assert.ok(
+      String(buildLine(tgrep, { ...failed, failedLog: 'javascript:alert(1)' })).includes(hydra),
+    );
+  });
   test('builds failing alike grouped, their lines shown once', () => {
     const other = {
       ...failed,

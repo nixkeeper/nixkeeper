@@ -9,6 +9,13 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
 
 ## [Unreleased]
 
+### Added
+
+- **Failed builds link to their whole log at build-logs.nixkeeper.com**,
+  kept there for 90 days, where Hydra's own logs go after a while: the
+  panel's Log and "full log" links, and `failedLog` on each failed build
+  in the data. Hydra's log is linked when the archive doesn't have it.
+
 ### Fixed
 
 - **Haskell packages are compared with Stackage Nightly** when nixpkgs

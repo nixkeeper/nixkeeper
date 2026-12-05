@@ -186,14 +186,17 @@ class Load(unittest.TestCase):
     def setUp(self):
         self.noted = self.enterContext(about.collecting())
 
-    def serve(self, meta, rows=(), evals=EVALS):
+    def serve(self, meta, rows=(), evals=EVALS, logs=None):
         """A fake http.get / get_bytes: the digest at config's URL, and
-        Hydra's list of evaluations (evals: its page, or an error)."""
+        Hydra's list of evaluations (evals: its page, or an error); logs,
+        the list of kept build logs (bytes), when there's one."""
         text = COLUMNS + "\n" + "".join(",".join(r.values()) + "\n" for r in rows)
         files = {
             "meta.json": json.dumps(meta),
             "builds.csv.gz": gzip.compress(text.encode()),
         }
+        if logs is not None:
+            files["build-logs.json.gz"] = logs
 
         def get(url, *args, **kwargs):
             if url.endswith("/evals"):
@@ -204,8 +207,8 @@ class Load(unittest.TestCase):
 
         return get, lambda url: files.get(url.rsplit("/", 1)[1])
 
-    def load(self, meta, rows=(), evals=EVALS):
-        get, get_bytes = self.serve(meta, rows, evals)
+    def load(self, meta, rows=(), evals=EVALS, logs=None):
+        get, get_bytes = self.serve(meta, rows, evals, logs)
         out = io.StringIO()
         with (
             mock.patch.object(config, "HYDRA_DIGEST_URL", "https://digest/"),
@@ -251,6 +254,62 @@ class Load(unittest.TestCase):
                 "eval": 1829803,
             },
         )
+
+    def test_kept_logs(self):
+        """A failed build the archive keeps the whole log of gets its URL;
+        other builds, and a failed one not kept yet, don't."""
+        index = {
+            "url": "https://build-logs.nixkeeper.com",
+            "logs": {
+                "a/2026-12-01T1010-x86_64-linux-10.log": {"reason": "compile"},
+                "c/2026-12-01T1010-x86_64-linux-30.log": {"reason": "tests"},
+            },
+            "gone": {},
+        }
+        digest_rows = [
+            row("a", "failed", "10"),
+            row("b", "failed", "20"),
+            row("c", "ok", "30"),
+        ]
+        rows, out = self.load(
+            self.meta(), digest_rows, logs=gzip.compress(json.dumps(index).encode())
+        )
+        self.assertEqual(
+            rows["a", "x86_64-linux"]["failedLog"],
+            "https://build-logs.nixkeeper.com/a/2026-12-01T1010-x86_64-linux-10.log",
+        )
+        self.assertNotIn("failedLog", rows["b", "x86_64-linux"])
+        self.assertNotIn("failedLog", rows["c", "x86_64-linux"])
+        self.assertIn("2 logs kept", out)
+        # In the answer, even before the log's reason is known.
+        self.assertEqual(
+            hydra_digest.answer(
+                {**rows["a", "x86_64-linux"], "lastSuccessAt": "never"}, False, None
+            )["failedLog"],
+            "https://build-logs.nixkeeper.com/a/2026-12-01T1010-x86_64-linux-10.log",
+        )
+
+    def test_kept_logs_unreadable(self):
+        """No list (an older digest), a broken one, or one with an address
+        that isn't https: the digest is used, without log links."""
+        bad = [
+            None,
+            b"not gzip",
+            # Cut short (EOFError), and a gzip header over a corrupt stream
+            # (zlib.error).
+            gzip.compress(b"{}")[:-4],
+            gzip.compress(b"{}")[:10] + b"\xff" * 20,
+            gzip.compress(json.dumps({"url": "javascript:x", "logs": {}}).encode()),
+            gzip.compress(json.dumps({"logs": []}).encode()),
+        ]
+        for logs in bad:
+            with self.subTest(logs=logs):
+                rows, out = self.load(
+                    self.meta(), [row("a", "failed", "10")], logs=logs
+                )
+                self.assertNotIn("failedLog", rows["a", "x86_64-linux"])
+                self.assertIn("0 logs kept", out)
+                self.assertEqual(logs is not None, "kept build logs unread" in out)
 
     def test_unreadable_or_off(self):
         rows, out = self.load({"format": 2, "eval": 1, "fetchedAt": NOW})

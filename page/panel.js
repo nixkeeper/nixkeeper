@@ -320,9 +320,17 @@ export function buildLine(pkg, b, alike = { n: 1, shows: true }, pkgHref = () =>
   const act = (href, name, label, title) =>
     html`<a class="pd-link" href="${href}" target="_blank" rel="noopener"${title ? html` title="${title}"` : ''}>${icon(name)}${label}</a>`;
   const excerpt = why && b.failedExcerpt && alike.shows;
+  // The whole log at build-logs.nixkeeper.com when it's kept there (Hydra's
+  // own logs go after a while), else Hydra's.
+  const kept = safeUrl(b.failedLog);
+  const logHref = kept || `${HYDRA}/build/${b.build}/log`;
+  // Named by the host it's really on (safeUrl parsed it).
+  const logTitle = kept
+    ? `The whole log, kept at ${new URL(kept).host}`
+    : 'The whole log, on Hydra';
   const acts = [
     // With the log's lines shown, their own link ("full log") instead.
-    b.status === 'failed' && !excerpt && act(`${HYDRA}/build/${b.build}/log`, 'file-text', 'Log'),
+    b.status === 'failed' && !excerpt && act(logHref, 'file-text', 'Log', logTitle),
     // A failed build's page too: every step, when the failure is in a
     // derivation built for it rather than the package's own step.
     ['failed', 'dependency', 'unfinished'].includes(b.status) &&
@@ -344,7 +352,7 @@ export function buildLine(pkg, b, alike = { n: 1, shows: true }, pkgHref = () =>
     <span class="br-st ${s.dot}" title="${why ? `${s.text}: ${why.text}` : s.text}">${why ? html`<span class="sr-only">${s.short}: </span>${why.short}` : s.short}</span>
     <span class="br-what">${what}</span>
     <span class="br-acts">${acts}</span>
-    ${excerpt ? html`<div class="br-log-wrap"><pre class="br-log" title="From the build's log on Hydra">${b.failedExcerpt}</pre><span class="br-log-foot"><a class="files-link br-full-log" href="${HYDRA}/build/${b.build}/log" target="_blank" rel="noopener">full log ↗</a>${alike.n > 1 ? ` · the same on ${alike.n === 2 ? 'both' : `all ${alike.n}`}` : ''}</span></div>` : ''}
+    ${excerpt ? html`<div class="br-log-wrap"><pre class="br-log" title="From the build's log on Hydra">${b.failedExcerpt}</pre><span class="br-log-foot"><a class="files-link br-full-log" href="${logHref}" title="${logTitle}" target="_blank" rel="noopener">full log ↗</a>${alike.n > 1 ? ` · the same on ${alike.n === 2 ? 'both' : `all ${alike.n}`}` : ''}</span></div>` : ''}
   </div>`;
 }
 
