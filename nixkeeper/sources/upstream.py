@@ -20,7 +20,7 @@ from datetime import UTC, datetime, timedelta
 from .. import community as community_rules
 from .. import config, history, log, schedule, verdict
 from ..shape import Row
-from ..versions import is_newer, version_key
+from ..versions import as_nixpkgs_writes, is_newer, version_key
 from . import github, http
 
 __all__ = ["is_newer", "version_key"]  # also used from here (and the tests)
@@ -354,7 +354,7 @@ def check_tags(token, checks, keep_previous, found):
             )
             continue
         try:
-            version = latest(tags[repo], check["tags"])
+            version = as_nixpkgs_writes(latest(tags[repo], check["tags"]), check)
         except re.error as e:
             keep_previous(name, f"invalid tags pattern ({e})")
             continue
@@ -437,7 +437,7 @@ def check_forge_tags(checks, keep_previous, found):
             )
             continue
         try:
-            version = latest(tags[url], check["tags"])
+            version = as_nixpkgs_writes(latest(tags[url], check["tags"]), check)
         except re.error as e:
             keep_previous(name, f"invalid tags pattern ({e})")
             continue

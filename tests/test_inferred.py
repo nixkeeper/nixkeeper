@@ -3,8 +3,8 @@ import re
 import unittest
 from unittest import mock
 
-from nixkeeper import config, inferred
-from nixkeeper.sources import github
+from nixkeeper import config, inferred, versions
+from nixkeeper.sources import github, upstream
 from nixkeeper.sources import nixpkgs as nixpkgs_source
 
 
@@ -62,6 +62,38 @@ class GithubCheck(unittest.TestCase):
         )
         self.assertEqual(re.search(check["tags"], "R7_3").group(1), "7_3")
         self.assertIsNone(re.search(check["tags"], "R7.3"))
+
+    def test_tags_writing_the_version_with_another_separator(self):
+        """expat's R_2_11_0 and brlcad's rel-7-46-0 for 2.11.0 and 7.46.0:
+        the tags taken with their own separator, the version found written
+        back as nixpkgs writes it."""
+        gh = "https://github.com/a/b.git"
+        expat, _ = self.check(src("2.10.0", gitRepoUrl=gh, tag="R_2_10_0"))
+        self.assertEqual(expat["separator"], {"tag": "_", "version": "."})
+        regex = re.compile(expat["tags"])
+        self.assertEqual(regex.search("R_2_11_0").group(1), "2_11_0")
+        for tag in ("R2_11_0", "R_2.11.0", "2.11.0"):
+            self.assertIsNone(regex.search(tag), tag)
+        found = upstream.latest(["R_2_9_9", "R_2_11_0", "R_2_10_0"], expat["tags"])
+        self.assertEqual(versions.as_nixpkgs_writes(found, expat), "2.11.0")
+        brlcad, _ = self.check(src("7.44.0", gitRepoUrl=gh, tag="rel-7-44-0"))
+        self.assertEqual(brlcad["separator"], {"tag": "-", "version": "."})
+        self.assertEqual(re.search(brlcad["tags"], "rel-7-46-0").group(1), "7-46-0")
+        # The version's own separator: no "separator", as before.
+        plain, _ = self.check(src("2.10.0", gitRepoUrl=gh, tag="v2.10.0"))
+        self.assertNotIn("separator", plain)
+        self.assertEqual(versions.as_nixpkgs_writes("2.11.0", plain), "2.11.0")
+        # Not inside a longer number: 11_2_0 isn't 1.2.0's tag.
+        self.assertEqual(
+            self.check(src("1.2.0", gitRepoUrl=gh, tag="R11_2_0")),
+            (None, "tag doesn't end with the version"),
+        )
+        # A versioned attribute keeps its series, in the tags' separator.
+        kept, _ = inferred.github_check(
+            src("0.11.1", gitRepoUrl=gh, tag="v0_11_1"), "tracy_0_11"
+        )
+        self.assertEqual(re.search(kept["tags"], "v0_11_2").group(1), "0_11_2")
+        self.assertIsNone(re.search(kept["tags"], "v0_14_1"))
 
     def test_dotted_versions_skip_single_number_tags(self):
         # vassal and xcpc have old date tags (20240214) beside their releases.
@@ -140,9 +172,9 @@ class GithubCheck(unittest.TestCase):
                 "0-unstable-2024-05-01", gitRepoUrl=gh, rev="a" * 40
             ),
             "not a plain version": src("1.0-beta2", gitRepoUrl=gh, tag="v1.0-beta2"),
-            "tag doesn't end with the version": src(
-                "3.2.6", gitRepoUrl=gh, tag="R3_2_6"
-            ),
+            # The numbers run together (ghostscript's gs10080 for 10.08.0):
+            # which are the version's isn't known.
+            "tag doesn't end with the version": src("3.2.6", gitRepoUrl=gh, tag="R326"),
         }
         for why, source in cases.items():
             self.assertEqual(self.check(source), (None, why), why)
