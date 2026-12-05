@@ -487,7 +487,9 @@ badge, and the newest under it with its PR:
 
 Click the versions to copy the update's title as nixpkgs writes it, for a
 commit or a PR: `unciv: 4.22.1 -> 4.22.6` (from master's version when it's
-partway there).
+partway there). The copy icon after a package's name (shown when you point
+at the row, always on touch screens) copies its attribute as nix writes it,
+`python313Packages.requests`; the name itself still opens its details.
 
 How long a package has been outdated shows after its name (`3 d`; violet
 when the update is merged and waiting for the channel), and how long it's

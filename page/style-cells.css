@@ -50,8 +50,9 @@
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-/* "Copied", for a moment, above the versions. */
-.vcopy[data-copied]::after {
+/* "Copied", for a moment, above the versions or the name. */
+.vcopy[data-copied]::after,
+.ncopy[data-copied]::after {
   content: attr(data-copied);
   position: absolute;
   left: 0;
@@ -486,4 +487,54 @@ tr.detail {
 }
 tr.detail.open {
   display: table-row;
+}
+
+/* The name's copy button: faint while the row is hovered or focused (always
+   with a touch screen), solid on its own hover. */
+.ncopy {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  margin-left: 4px;
+  padding: 2px;
+  font: inherit;
+  color: var(--ink-faint);
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: copy;
+  opacity: 0;
+}
+.ncopy .ic {
+  width: 14px;
+  height: 14px;
+}
+tr.row:hover .ncopy,
+tr.row:focus-within .ncopy,
+.ncopy:focus-visible,
+.ncopy[data-copied] {
+  opacity: 1;
+}
+.ncopy:hover {
+  color: var(--ink);
+}
+.ncopy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* Beside the icon, not above it: on narrow screens a row clips what
+   sticks out of it (content-visibility, style-responsive.css). */
+.ncopy[data-copied]::after {
+  left: calc(100% + 6px);
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+/* Any touch input (a touch screen beside a trackpad too), not only a
+   main one with no hover. */
+@media (hover: none), (any-pointer: coarse) {
+  .ncopy {
+    opacity: 1;
+  }
 }
