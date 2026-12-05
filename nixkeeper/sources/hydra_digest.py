@@ -11,6 +11,7 @@ everything when the digest isn't current or can't be read.
 import csv
 import gzip
 import io
+import json
 import re
 import urllib.error
 
@@ -26,6 +27,11 @@ EVAL = re.compile(r"/eval/([0-9]+)")
 FINISHED = {"ok", "failed", "dependency", "unfinished"}
 # A result's fields about the job's last success.
 LAST_SUCCESS = ("lastSuccess", "lastSuccessBuild", "lastSuccessName")
+# The list of failed builds' whole logs kept at build-logs.nixkeeper.com
+# (nixkeeper-hydra's archive.py), beside the digest, and a log's path there:
+# <attr>/<finished>-<system>-<build>.log.
+LOGS_INDEX = "build-logs.json.gz"
+LOG_BUILD = re.compile(r"-([0-9]+)\.log$")
 # A row's lastSuccessAt when Hydra says the job never succeeded (from
 # nixkeeper-hydra's lookups, 2026-10-08; its build and name are empty).
 NEVER = "never"
@@ -73,8 +79,41 @@ def current(meta, now):
     return None
 
 
+def kept_logs(base):
+    """Read which failed builds' whole logs the archive keeps.
+
+    Args:
+        base: The digest's URL, ending in "/".
+
+    Returns:
+        {build: the log's URL}; {} when there's no list (an older digest)
+        or it can't be read, the reason in the log. Builds then link to
+        their logs on Hydra.
+    """
+    try:
+        body = digests.download(base, LOGS_INDEX, missing_ok=True)
+        if body is None:
+            return {}
+        index = json.loads(gzip.decompress(body))
+        url = index["url"].rstrip("/")
+        if not url.startswith("https://"):
+            raise ValueError(f"not an https address: {url}")
+        kept = {}
+        for path in index["logs"]:
+            found = LOG_BUILD.search(path)
+            if found:
+                kept[found[1]] = f"{url}/{path}"
+    except (*digests.FAILURES, AttributeError, TypeError) as e:
+        log.warn(f"Hydra digest: the list of kept build logs unread ({e})")
+        return {}
+    return kept
+
+
 def load(now):
     """Read the digest's jobs.
+
+    A failed build whose whole log the archive keeps gets its URL, as
+    "failedLog" (kept_logs).
 
     Returns:
         The digest's rows by (attr, system). None when it's turned off, or
@@ -100,7 +139,11 @@ def load(now):
     except (*digests.FAILURES, csv.Error) as e:
         digests.give_up("hydra", "Hydra digest", e, "; asking Hydra about each job")
         return None
-    log.info(f"Hydra digest: {len(rows):,} jobs, {why}")
+    logs = kept_logs(base)
+    for row in rows.values():
+        if row["status"] == "failed" and row["build"] in logs:
+            row["failedLog"] = logs[row["build"]]
+    log.info(f"Hydra digest: {len(rows):,} jobs, {why}; {len(logs):,} logs kept")
     about.note("hydra", True, at=meta["fetchedAt"], eval=meta["eval"])
     return rows
 
@@ -126,15 +169,14 @@ def failed_because(row):
     (nixkeeper-hydra's reasons, since 2026-10-08).
 
     Returns:
-        {"failedBecause": the reason (such as "cmake4"), "failedExcerpt"?:
-        the lines that say so}, or {}.
+        {"failedBecause"?: the reason (such as "cmake4"), "failedExcerpt"?:
+        the lines that say so, "failedLog"?: the whole log's URL at
+        build-logs.nixkeeper.com}, or {}.
     """
-    if row["status"] == "failed" and row.get("failedBecause"):
-        found = {"failedBecause": row["failedBecause"]}
-        if row.get("failedExcerpt"):
-            found["failedExcerpt"] = row["failedExcerpt"]
-        return found
-    return {}
+    if row["status"] != "failed":
+        return {}
+    keys = ("failedBecause", "failedExcerpt", "failedLog")
+    return {k: row[k] for k in keys if row.get(k)}
 
 
 def with_blockers(results, digest):
