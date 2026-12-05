@@ -224,6 +224,7 @@ what's left.
 | **bot won't update it** | outdated packages nixpkgs-update won't update by itself, so it takes someone: it can't, skips them on purpose, or has never tried them and they aren't in its queue; none with an update PR open or merged | `?refine=nobot` |
 | **not via a team** (on a maintainer's page) | see [teams](#maintainers-and-teams) | `?team=none` |
 | **build failed because** | build failures for one reason, as the build's log on Hydra says (read by nixkeeper-hydra): compile error, tests, link error, missing header, CMake 4 (it refuses projects asking for CMake older than 3.5), CMake, Python import, dependencies, build or metadata, writes to `$HOME`, hash, patch, download, out of disk (Hydra's side), other, and more; "not read yet" while nixkeeper-hydra catches up. Each with how many there are in the list, on the platform picked | `?buildFailed=cmake4` |
+| **held back by** (a set's list: Haskell's) | the set's failing packages whose version bounds rule out the version of one dependency nixpkgs has, from the build's log (Cabal's "missing or private dependencies"): changing that dependency's bounds (or a jailbreak, or another version) removes that blocker for all of them, though some are held back by other dependencies too. The set's list shows those holding back the most, with how many each among the packages it shows (on the platform picked, with the other filters); type any other one as `needs:` | `?needs=QuickCheck` |
 | **update failed because** | update failures for one reason, as nixpkgs-update's log says: build, updateScript, source, dependency, patch, unavailable, tests, hash, request, "build, no log", bot (the bot's own machine failed, not the package: when that was in the last 3 days, its details link nixpkgs-update's issues, to tell them; older, it was a past outage the bot's next round clears), or other when none was recognised. Each with how many there are in the list | `?updateFailed=patch` |
 | **older than** a month, 6 months, a year, 2 or 3 years | how long it's been failing or outdated (the counts' kind, when one is picked: failing for over 6 months, say) | `?age=1m`, `6m`, `1y`, `2y`, `3y` |
 | **never built** | a failing build that never succeeded on Hydra, which has no date. With **on**, only there: when it's all that fails, the list shows "n/a" instead of how long, and the build column "never: darwin", say | `?age=never` |
@@ -273,6 +274,7 @@ The words are the address's own:
 | `has:newer`, `-has:newer` | newer version known, or none | `?newer=yes`, `no` |
 | `age:1m`, `6m`, `1y`, `2y`, `3y`, `never` | older than, never built | `?age=` |
 | `build:compile`, `update:patch` | build or update failed because | `?buildFailed=`, `?updateFailed=` |
+| `needs:QuickCheck` | held back by a dependency's version | `?needs=` |
 | `on:linux`, `darwin` (or `macos`), `x86_64-linux`, `aarch64-linux` | on a platform | `?platform=` |
 | `in:python313Packages` | in a package set | `?in=` |
 | `by:fabaff` | by a maintainer, within the list | `?by=` |

@@ -4,12 +4,14 @@ views() builds them in one pass over the rows: one collector per output,
 each with add(row, letter) and result().
 """
 
+from collections import Counter
 from typing import NamedTuple
 
 from .. import causes
 from ..changes import (
     broken_builds,
     failed_builds,
+    held_back_by,
     is_outdated,
     on_branch,
     waiting_for_channel,
@@ -484,12 +486,18 @@ class _StagingNextBlockers(_Blockers):
         return {**self.info, **super().result()}
 
 
+# How many of a set's dependencies holding its packages back are kept, the
+# most first.
+HELD_BACK_SHOWN = 12
+
+
 class _Sets:
     """Collect each set's counts, for the overview's line on it."""
 
     def __init__(self):
         """Start with no sets."""
         self.sets = {}
+        self.held_back = {}
 
     def add(self, row, letter):
         """Count row on its set's line, when it's in a set."""
@@ -521,6 +529,10 @@ class _Sets:
         broken = bool(row.get("markedBroken") or broken_builds(row))
         found_set["failed"] += failed
         found_set["broken"] += broken
+        # Which dependencies' versions hold its failing packages back
+        # (Haskell's: Cabal's bounds), each package once.
+        held = self.held_back.setdefault(row["set"], Counter())
+        held.update(held_back_by(row))
         # The overview's bar counts each package once, at its worst
         # (failing, then broken, then outdated), so its parts never overlap.
         if failed:
@@ -531,7 +543,18 @@ class _Sets:
             found_set["bar"]["outdated"] += 1
 
     def result(self):
-        """Return each set's counts, by set."""
+        """Return each set's counts, by set.
+
+        A set whose failing packages are held back by dependencies'
+        versions also has "heldBackBy": [[name, packages]], the most first
+        (at most HELD_BACK_SHOWN).
+        """
+        for name, held in self.held_back.items():
+            if held:
+                top = sorted(held.items(), key=lambda kv: (-kv[1], kv[0]))
+                self.sets[name]["heldBackBy"] = [
+                    list(kv) for kv in top[:HELD_BACK_SHOWN]
+                ]
         return dict(sorted(self.sets.items()))
 
 

@@ -42,6 +42,7 @@ export const state = {
   ageFilter: null,
   becauseFilter: null,
   buildFailedFilter: null,
+  needsFilter: null,
   inFilter: null,
   byFilter: null,
   statusFilter: null,
@@ -113,6 +114,9 @@ export function readState(params, { FILTERS, SORTS, PLATFORMS, REFINES, AGES }) 
   read.becauseFilter = /^[A-Za-z]{1,30}$/.test(updateFailed) ? updateFailed : null;
   const buildFailed = params.get('buildFailed') || '';
   read.buildFailedFilter = /^[A-Za-z]{1,30}$/.test(buildFailed) ? buildFailed : null;
+  // A dependency whose version bounds hold builds back (Haskell's).
+  const needs = params.get('needs') || '';
+  read.needsFilter = /^[\w.+-]{1,80}$/.test(needs) ? needs : null;
   const inSetParam = params.get('in') || '';
   read.inFilter = /^[\w.+-]{1,100}$/.test(inSetParam) ? inSetParam : null;
   const by = (params.get('by') || '').replace(/^@/, '').toLowerCase();
@@ -151,6 +155,7 @@ export function writeState(st, query, params, { FILTERS, PLATFORMS }, page = st.
   set('refine', [...st.refines].join(','));
   set('age', st.ageFilter);
   set('buildFailed', st.buildFailedFilter);
+  set('needs', st.needsFilter);
   set('updateFailed', st.becauseFilter);
   set('in', st.inFilter);
   set('by', st.byFilter);
@@ -195,6 +200,7 @@ export function scopeHref({ set = null, pkg = null, view = null, filter = null, 
     'view',
     'updateFailed',
     'buildFailed',
+    'needs',
     'in',
     'by',
     'status',

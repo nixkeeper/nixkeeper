@@ -11,6 +11,7 @@ import math
 import re
 
 from .. import config
+from ..changes import missing_deps
 from ..sources import vulnerabilities_digest
 
 FORMAT = 2
@@ -217,7 +218,8 @@ def summary_entry(row):
 
     The entry keeps what the list, the counts, the filters, the search and
     sorting need, and leaves out the fields only the details panel uses
-    (PANEL_ONLY). Builds are reduced to their status and system, the update
+    (PANEL_ONLY). Builds are reduced to their status and system (and why
+    they failed, and the dependencies holding them back), the update
     attempt to its outcome and why it failed, and the update check to
     UPSTREAM_SHOWN.
 
@@ -243,6 +245,9 @@ def summary_entry(row):
             # Why it failed, for the list's filter; the log lines are only
             # in the panel.
             | ({"failedBecause": b["failedBecause"]} if b.get("failedBecause") else {})
+            # The dependencies whose versions hold it back (names only),
+            # for the list's needs: filter.
+            | ({"needs": names} if (names := missing_deps(b)) else {})
             for b in row["builds"]
         ]
     # null (never tried) and a missing "update" (not in nixpkgs) stay as they
