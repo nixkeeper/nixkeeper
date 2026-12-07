@@ -10,8 +10,9 @@ new compiler or library breaking many packages the same way is a new group
 on the next sync, under any reason, "other" included; a big one there is
 the next reason for nixkeeper-hydra's classifier to learn.
 
-Groups get a friendly title where a pattern is known (TITLES), else the
-error line itself, as read.
+Groups get a friendly title where a pattern is known (TITLES), or after the
+package whose own files the error is in (dependency_of), else the error
+line itself, as read.
 """
 
 import hashlib
@@ -130,6 +131,15 @@ KERNEL_MEANS_API = {
     "Implicit function declarations (C23 by default)",
     "Incompatible pointer types (newer compiler)",
 }
+# An error in another package's own files: its headers, libraries, Python
+# modules or CMake modules, by its store path (the name before the version,
+# as nix splits them; a Python package's without its interpreter's prefix).
+# The error is that package's change (glibc 2.44, libc++ 22), not the
+# compiler's: a group named after it.
+DEPENDENCY_FILES = re.compile(
+    r"/nix/store/[a-z0-9]{32}-([^/\s:'\"]+)/(?:include|lib|share)/"
+)
+DEPENDENCY_TITLE = "Errors in {}'s files"
 # A kernel module's attribute: one per kernel.
 KERNEL_MODULE = re.compile(r"^(?:linuxKernel\.packages\.[\w]+|linuxPackages\w*)\.")
 
@@ -179,6 +189,40 @@ def title_of(line):
     return None, None
 
 
+def dependency_of(line, row):
+    """Return the package whose own files a failed build's error is in.
+
+    Args:
+        line: The build's error line (error_line).
+        row: The failing package's row: its own files don't count.
+
+    Returns:
+        The package's name (glibc, libcxx), or None.
+    """
+    if not (m := DEPENDENCY_FILES.search(line)):
+        return None
+    name = package_name(m[1])
+    # Its own: by attribute (foo in python313Packages.foo), or by what its
+    # builds build (foo-1.0 for attribute foo_1).
+    own = {a.rsplit(".", 1)[-1] for a in [row["name"], *(row.get("attrs") or [])]}
+    own |= {package_name(b["name"]) for b in row.get("builds") or [] if b.get("name")}
+    return None if name in own else name
+
+
+def package_name(store_name):
+    """Return a store path's package name.
+
+    That's the name before its version, as nix splits them, and a Python
+    package's without its interpreter's prefix.
+
+    Args:
+        store_name: The name after the hash ("glibc-2.44-dev",
+            "python3.14-3to2-1.1.1").
+    """
+    store_name = re.sub(r"^python3\.[0-9]+-", "", store_name)
+    return re.split(r"-(?=[0-9])", store_name, maxsplit=1)[0]
+
+
 def is_kernel_module(row):
     """Return whether a package is built against a kernel.
 
@@ -223,6 +267,16 @@ def build_groups(rows):
             title, about = title_of(line)
             if title in KERNEL_MEANS_API and is_kernel_module(row):
                 title, about = KERNEL_API
+            elif not title or about == "compiler":
+                # The compiler's complaint about another package's files:
+                # that package's change.
+                dependency = dependency_of(line, row)
+                if dependency == "linux" and is_kernel_module(row):
+                    # A kernel module's error in the kernel's own headers.
+                    title, about = KERNEL_API
+                elif dependency:
+                    title = DEPENDENCY_TITLE.format(dependency)
+                    about = "dependency"
             key = f"title:{title}" if title else sig
             if key in seen:
                 continue

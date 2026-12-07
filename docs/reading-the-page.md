@@ -75,8 +75,11 @@ list. From the top:
 - **Why things fail**: failed builds grouped by the same error (the line of
   their log that says why, with paths, numbers and names left out: one
   cause, one fix pattern, like "Broken by the abseil-cpp update" or "Python
-  module missing: pkg_resources"). The biggest groups have a title where
-  the pattern is known, else the error line itself; each opens its packages
+  module missing: pkg_resources"). An error in another package's own
+  files (its headers, libraries or modules) is grouped under that package,
+  "Errors in glibc's files", as its update is the likely cause. The biggest
+  groups have a title where the pattern is known, else the error line
+  itself; each opens its packages
   (`?cause=`, with the shared line at the top). Beside them, why the update
   bot fails, by cause, each opening those packages (`?updateFailed=`).
 - **What was fixed in the last week**: builds that work again, packages

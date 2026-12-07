@@ -112,6 +112,77 @@ class Groups(unittest.TestCase):
             },
         )
 
+    def test_errors_in_a_dependencys_files_under_its_name(self):
+        """A compiler's error in another package's headers is that package's
+        change: grouped by its name, whatever the version or the error.
+        Known causes keep their title; a package's own files don't count."""
+        glibc = "/nix/store/{}-glibc-2.44-dev/include/{}.h:12:3: error: {}"
+        h = "a" * 32
+        rows = [
+            failing("a", glibc.format(h, "stdio", "conflicting types for 'getline'")),
+            failing("b", glibc.format(h, "unistd", "expected ')' before 'x'")),
+            failing(
+                "c", glibc.format(h, "string", "implicit declaration of function 'f'")
+            ),
+            # A Python package's own installed files: not a dependency.
+            failing(
+                "python313Packages.grain",
+                f"/nix/store/{h}-python3.13-grain-0.2/lib/python3.13/site-packages/"
+                "grain/x.py:1: error: bad",
+            ),
+        ]
+        groups = {g.get("title"): g for g in causes.build_groups(rows)}
+        self.assertEqual(groups["Errors in glibc's files"]["count"], 3)
+        self.assertEqual(groups["Errors in glibc's files"]["about"], "dependency")
+        self.assertIsNone(
+            causes.dependency_of(rows[3]["builds"][0]["failedExcerpt"][0], rows[3])
+        )
+        # A Python package's dependency, by its name without the interpreter.
+        self.assertEqual(
+            causes.dependency_of(
+                f"/nix/store/{h}-python3.14-rich-15.0.0/lib/python3.14/site-packages/x",
+                rows[0],
+            ),
+            "rich",
+        )
+        # Its interpreter's prefix first: 3to2's, not python3.14's.
+        self.assertEqual(causes.package_name("python3.14-3to2-1.1.1"), "3to2")
+        # Its own by what it builds too: foo-1.0, for attribute foo_1.
+        foo = failing(
+            "foo_1", f"/nix/store/{h}-foo-1.0-dev/include/foo.h:1:1: error: x"
+        )
+        foo["builds"][0]["name"] = "foo-1.0"
+        self.assertIsNone(
+            causes.dependency_of(foo["builds"][0]["failedExcerpt"][0], foo)
+        )
+        self.assertEqual(
+            causes.dependency_of(foo["builds"][0]["failedExcerpt"][0], rows[0]), "foo"
+        )
+        # A known cause keeps its title: a missing module, in a dependency's
+        # files too.
+        missing = (
+            f"/nix/store/{h}-foo-1/lib/x.py: ModuleNotFoundError: No module named 'six'"
+        )
+        self.assertEqual(causes.title_of(missing)[0], "Python module missing: six")
+        kernel = failing(
+            "linuxPackages.drv",
+            f"/nix/store/{h}-linux-6.18-dev/include/linux/x.h:3:1: error: "
+            "implicit declaration of function 'wrmsrl'",
+        )
+        self.assertEqual(
+            [g.get("title") for g in causes.build_groups([kernel] * 3)],
+            ["Kernel driver vs. a newer kernel's API"],
+        )
+        # Any error of a kernel module's in the kernel's headers too.
+        odd = failing(
+            "linuxPackages.odd",
+            f"/nix/store/{h}-linux-6.18-dev/include/linux/x.h:3:1: error: odd",
+        )
+        self.assertEqual(
+            [g.get("title") for g in causes.build_groups([odd] * 3)],
+            ["Kernel driver vs. a newer kernel's API"],
+        )
+
     def test_one_package_counted_once(self):
         row = failing("a", "ModuleNotFoundError: No module named 'six'")
         row["builds"].append({**row["builds"][0], "system": "aarch64-linux"})
