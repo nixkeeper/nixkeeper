@@ -9,6 +9,17 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
 
 ## [Unreleased]
 
+### Added
+
+- **Python's version bounds told apart in update failures.** Of the
+  update bot's "dependency" and "patch" failures, three kinds with a
+  known fix have their own cause: **Python bounds** (the new version's
+  dependency bounds rule out a version nixpkgs has: `pythonRelaxDeps`),
+  **pyproject bound** (nixpkgs' substitution of a version bound in
+  `pyproject.toml` no longer matches) and **build backend** (it builds
+  with another Python build backend now). Worked out from the excerpts
+  nixkeeper already has: 146, 57 and 166 failures on 2026-12-07.
+
 ## [0.24.0] - 2026-12-07
 
 More from the build logs: every failed build links to its **whole log**,

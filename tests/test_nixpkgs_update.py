@@ -353,6 +353,55 @@ class Parse(unittest.TestCase):
         self.assertNotIn("failedBecause", nixpkgs_update.with_bot_reason(done))
         self.assertIsNone(nixpkgs_update.with_bot_reason(None))
 
+    def test_python_reasons_from_the_excerpt(self):
+        """Python's version bounds, told apart from dependency and patch
+        (real excerpts, 2026-12-07); each only from its broad reason."""
+        cases = [
+            (
+                "dependency",
+                "  - typer<0.26.0,>=0.23.0 not satisfied by version 0.27.2",
+                "pythonBounds",
+            ),
+            (
+                "patch",
+                "substituteStream() in derivation python3.14-latex2mathml-3.81.1: "
+                "ERROR: pattern uv_build\\>=0.10.11\\,\\<0.11.0 "
+                "doesn't match anything in file 'pyproject.toml'",
+                "pyprojectBound",
+            ),
+            (
+                "dependency",
+                "ERROR Backend 'hatchling.build' is not available.",
+                "buildBackend",
+            ),
+            # A pattern with no version bound, or another file: still patch.
+            (
+                "patch",
+                "ERROR: pattern foo doesn't match anything in file 'pyproject.toml'",
+                "patch",
+            ),
+            (
+                "patch",
+                "ERROR: pattern a\\>=1 doesn't match anything in file 'setup.py'",
+                "patch",
+            ),
+            # The words under another reason: left as they are.
+            ("tests", "  - typer<0.26 not satisfied by version 0.27.2", "tests"),
+        ]
+        for broad, line, because in cases:
+            with self.subTest(line=line):
+                attempt = {
+                    "outcome": "failed",
+                    "failedBecause": broad,
+                    "excerpt": [line],
+                }
+                self.assertEqual(
+                    nixpkgs_update.with_python_reason(attempt)["failedBecause"], because
+                )
+        done = {"outcome": "prOpened", "excerpt": ["x not satisfied by version 1"]}
+        self.assertNotIn("failedBecause", nixpkgs_update.with_python_reason(done))
+        self.assertIsNone(nixpkgs_update.with_python_reason(None))
+
     def test_no_reason_found(self):
         # None of the rules: "other", and the lines just before nix's
         # wrapping of the failure (not "Reason: builder failed").
