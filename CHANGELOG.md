@@ -11,6 +11,13 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
 
 ### Added
 
+- **Failures grouped by the dependency they're in.** "Why things fail"
+  groups builds whose error is in another package's own files (its
+  headers, libraries or modules) under that package, as its update is the
+  likely cause: "Errors in glibc's files" (9 packages), libc++ (7),
+  CMake's own modules (4). A kernel module's error in the kernel's headers
+  joins the kernel drivers' group.
+
 - **Copy a package's attribute** from the list: the icon after its name
   (shown when you point at the row, always on touch screens) copies it as
   nix writes it (`python313Packages.requests`), as the versions copy the

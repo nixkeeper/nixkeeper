@@ -195,7 +195,9 @@ lists, nixpkgs' own and those of the 8 newest other repositories). Instead:
   "about"? }` (`signature`: the error line with what differs between
   packages taken out, how they're grouped; `line`: one package's own;
   `reason`: the commonest nixkeeper-hydra reason in it; `title`, `about`: a
-  friendly title and what it concerns, where the pattern is known), groups
+  friendly title and what it concerns, where the pattern is known;
+  `about` is `dependency` for errors in another package's own files,
+  titled after it), groups
   of 3 packages or more, the 40 biggest each in `views/cause/<key>.json`
   (its packages, as the other views, and the same fields), and all of them
   in `views/causes.json` (`{ "groups": [...] }`, the same fields: the card's
