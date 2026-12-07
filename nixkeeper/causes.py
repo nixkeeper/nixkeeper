@@ -201,10 +201,26 @@ def dependency_of(line, row):
     """
     if not (m := DEPENDENCY_FILES.search(line)):
         return None
-    name = re.split(r"-(?=[0-9])", m[1], maxsplit=1)[0]
-    name = re.sub(r"^python3\.[0-9]+-", "", name)
+    name = package_name(m[1])
+    # Its own: by attribute (foo in python313Packages.foo), or by what its
+    # builds build (foo-1.0 for attribute foo_1).
     own = {a.rsplit(".", 1)[-1] for a in [row["name"], *(row.get("attrs") or [])]}
+    own |= {package_name(b["name"]) for b in row.get("builds") or [] if b.get("name")}
     return None if name in own else name
+
+
+def package_name(store_name):
+    """Return a store path's package name.
+
+    That's the name before its version, as nix splits them, and a Python
+    package's without its interpreter's prefix.
+
+    Args:
+        store_name: The name after the hash ("glibc-2.44-dev",
+            "python3.14-3to2-1.1.1").
+    """
+    store_name = re.sub(r"^python3\.[0-9]+-", "", store_name)
+    return re.split(r"-(?=[0-9])", store_name, maxsplit=1)[0]
 
 
 def is_kernel_module(row):

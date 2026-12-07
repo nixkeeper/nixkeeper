@@ -145,6 +145,19 @@ class Groups(unittest.TestCase):
             ),
             "rich",
         )
+        # Its interpreter's prefix first: 3to2's, not python3.14's.
+        self.assertEqual(causes.package_name("python3.14-3to2-1.1.1"), "3to2")
+        # Its own by what it builds too: foo-1.0, for attribute foo_1.
+        foo = failing(
+            "foo_1", f"/nix/store/{h}-foo-1.0-dev/include/foo.h:1:1: error: x"
+        )
+        foo["builds"][0]["name"] = "foo-1.0"
+        self.assertIsNone(
+            causes.dependency_of(foo["builds"][0]["failedExcerpt"][0], foo)
+        )
+        self.assertEqual(
+            causes.dependency_of(foo["builds"][0]["failedExcerpt"][0], rows[0]), "foo"
+        )
         # A known cause keeps its title: a missing module, in a dependency's
         # files too.
         missing = (
