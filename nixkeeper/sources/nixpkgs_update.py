@@ -653,12 +653,17 @@ PYTHON_REASONS = tuple(
         # (pythonRuntimeDepsCheck): pythonRelaxDeps relaxes them.
         ("pythonBounds", "dependency", r"not satisfied by version"),
         # nixpkgs' own substitution of a version bound in pyproject.toml no
-        # longer matches the new version: a relax hook survives updates.
+        # longer matches the new version: it needs updating (a runtime
+        # bound, pythonRelaxDeps relaxes without one). A bound is an operator
+        # (>=, <, ==, ~=, !=, Poetry's ^) before a version, or a bare
+        # trailing ==; a lone = is TOML's assignment. A space in the pattern
+        # is printed escaped ("hatchling\ \>=1").
         (
             "pyprojectBound",
             "patch",
-            r"pattern \S*[<>=~!]\S* doesn't match anything in file"
-            r" '(?:\S*/)?pyproject\.toml'",
+            r"pattern (?:\\ |\S)*?"
+            r"(?:(?:[<>]=?|[=~!]=|\^)(?:\\ |\\\"|\\|\")*\d|==(?:\\ )*(?= doesn't))"
+            r"(?:\\ |\S)* doesn't match anything in file '(?:\S*/)?pyproject\.toml'",
         ),
         # The new version builds with another Python build backend
         # (hatchling, uv_build): its build-system needs that one.

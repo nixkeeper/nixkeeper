@@ -179,6 +179,11 @@ def fake_site(pages):
     return urlopen, calls
 
 
+def pattern(text):
+    """A substitution's failed pattern in pyproject.toml, as nixpkgs prints it."""
+    return f"ERROR: pattern {text} doesn't match anything in file 'pyproject.toml'"
+
+
 class Parse(unittest.TestCase):
     def test_failed(self):
         self.assertEqual(
@@ -373,6 +378,40 @@ class Parse(unittest.TestCase):
                 "dependency",
                 "ERROR Backend 'hatchling.build' is not available.",
                 "buildBackend",
+            ),
+            # A space in the pattern, printed escaped.
+            (
+                "patch",
+                "ERROR: pattern hatchling\\ \\>=1 doesn't match anything in file "
+                "'pyproject.toml'",
+                "pyprojectBound",
+            ),
+            # A bare trailing ==, and Poetry's ^.
+            (
+                "patch",
+                pattern("setuptools\\ =="),
+                "pyprojectBound",
+            ),
+            (
+                "patch",
+                pattern('numpy\\ =\\ \\"\\^1.26.1\\"'),
+                "pyprojectBound",
+            ),
+            # Not bounds: TOML's =, a version setting, an author's <email>.
+            (
+                "patch",
+                pattern('source\\ =\\ \\"regex_commit\\"'),
+                "patch",
+            ),
+            (
+                "patch",
+                pattern('default-version\\ =\\ \\"0.54.0dev\\"'),
+                "patch",
+            ),
+            (
+                "patch",
+                pattern('\\"A\\ B\\ \\<a@b.c\\>\\"'),
+                "patch",
             ),
             # A pattern with no version bound, or another file: still patch.
             (

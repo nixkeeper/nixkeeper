@@ -18,7 +18,7 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
   **pyproject bound** (nixpkgs' substitution of a version bound in
   `pyproject.toml` no longer matches) and **build backend** (it builds
   with another Python build backend now). Worked out from the excerpts
-  nixkeeper already has: 146, 57 and 166 failures on 2026-12-07.
+  nixkeeper already has: 146, 83 and 166 failures on 2026-12-07.
 
 ## [0.24.0] - 2026-12-07
 

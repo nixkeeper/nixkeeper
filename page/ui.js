@@ -284,7 +284,7 @@ export const FAILED_BECAUSE = {
   },
   pyprojectBound: {
     short: 'pyproject bound',
-    text: "nixpkgs' substitution of a version bound in pyproject.toml no longer matches the new version: a relax hook (pythonRelaxDeps, or one for the build system) survives updates",
+    text: "nixpkgs' substitution of a version bound in pyproject.toml no longer matches the new version: it needs updating (for a runtime bound, pythonRelaxDeps relaxes it without one)",
   },
   buildBackend: {
     short: 'build backend',
