@@ -643,6 +643,59 @@ def with_bot_reason(attempt):
     return attempt
 
 
+# Python's version bounds, told apart from the broad reasons they're read
+# as, each with its own fix: (reason, the reason it's read as, the excerpt
+# that says it).
+PYTHON_REASONS = tuple(
+    (because, broad, re.compile(rule))
+    for because, broad, rule in (
+        # The new version's dependency bounds rule out a version nixpkgs has
+        # (pythonRuntimeDepsCheck): pythonRelaxDeps relaxes them.
+        ("pythonBounds", "dependency", r"not satisfied by version"),
+        # nixpkgs' own substitution of a version bound in pyproject.toml no
+        # longer matches the new version: it needs updating (a runtime
+        # bound, pythonRelaxDeps relaxes without one). A bound is an operator
+        # (>=, <, ==, ~=, !=, Poetry's ^) before a version, or a bare
+        # trailing ==; a lone = is TOML's assignment. A space in the pattern
+        # is printed escaped ("hatchling\ \>=1").
+        (
+            "pyprojectBound",
+            "patch",
+            r"pattern (?:\\ |\S)*?"
+            # Between an operator and its version, escaped spaces and quotes,
+            # each read one way only (overlapping ways backtrack
+            # exponentially on a run of them).
+            r"(?:(?:[<>]=?|[=~!]=|\^)(?:\\ |\\?\")*\d|==(?:\\ )*(?= doesn't))"
+            r"(?:\\ |\S)* doesn't match anything in file '(?:\S*/)?pyproject\.toml'",
+        ),
+        # The new version builds with another Python build backend
+        # (hatchling, uv_build): its build-system needs that one.
+        ("buildBackend", "dependency", r"Backend '\S+' is not available"),
+    )
+)
+
+
+def with_python_reason(attempt):
+    """Tell a failed attempt's Python version bounds apart from its broad reason.
+
+    The rules read them as "dependency" or "patch" (FAILED_BECAUSE), each
+    one with its own fix: PYTHON_REASONS, from the excerpt, so attempts
+    read before (nixkeeper-updates' too) get them without reading their logs
+    again.
+
+    Returns:
+        attempt, changed in place.
+    """
+    if not attempt or attempt.get("outcome") != "failed":
+        return attempt
+    excerpt = "\n".join(attempt.get("excerpt") or [])
+    for because, broad, rule in PYTHON_REASONS:
+        if attempt.get("failedBecause") == broad and rule.search(excerpt):
+            attempt["failedBecause"] = because
+            break
+    return attempt
+
+
 def supersede(attempt, where):
     """Mark attempt superseded, keeping its outcome in supersededOutcome.
 
@@ -1112,7 +1165,7 @@ def _keep(row: Row, old):
         row: The row, changed in place.
         old: The row in the last sync's data, or None.
     """
-    row["update"] = with_bot_reason((old or {}).get("update"))
+    row["update"] = with_python_reason(with_bot_reason((old or {}).get("update")))
     row["updateFailure"] = bool((old or {}).get("updateFailure"))
 
 
@@ -1134,7 +1187,9 @@ def judge(row: Row, attempts, rules=None, community=()):
             community rules.
     """
     rules = rules or {}
-    attempt = with_bot_reason(max(attempts, key=lambda a: a["date"], default=None))
+    attempt = with_python_reason(
+        with_bot_reason(max(attempts, key=lambda a: a["date"], default=None))
+    )
     if (
         attempt
         and attempt.get("from") == UPDATE_SCRIPT

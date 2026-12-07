@@ -276,6 +276,20 @@ export const FAILED_BECAUSE = {
     short: 'dependency',
     text: "the new version needs a dependency nixpkgs doesn't give it: missing, or too old",
   },
+  // Python's version bounds, told apart from dependency and patch, each
+  // with its fix (nixpkgs_update.PYTHON_REASONS).
+  pythonBounds: {
+    short: 'Python bounds',
+    text: "the new version's Python dependency bounds rule out a version nixpkgs has: pythonRelaxDeps relaxes them",
+  },
+  pyprojectBound: {
+    short: 'pyproject bound',
+    text: "nixpkgs' substitution of a version bound in pyproject.toml no longer matches the new version: it needs updating (for a runtime bound, pythonRelaxDeps relaxes it without one)",
+  },
+  buildBackend: {
+    short: 'build backend',
+    text: 'the new version builds with another Python build backend (hatchling, uv_build...): its build-system needs it',
+  },
   hash: {
     short: 'hash',
     text: "the bot couldn't work out a hash: of vendored dependencies, mostly, which failed to fetch or build",
