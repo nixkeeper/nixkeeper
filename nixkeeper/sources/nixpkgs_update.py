@@ -662,7 +662,10 @@ PYTHON_REASONS = tuple(
             "pyprojectBound",
             "patch",
             r"pattern (?:\\ |\S)*?"
-            r"(?:(?:[<>]=?|[=~!]=|\^)(?:\\ |\\\"|\\|\")*\d|==(?:\\ )*(?= doesn't))"
+            # Between an operator and its version, escaped spaces and quotes,
+            # each read one way only (overlapping ways backtrack
+            # exponentially on a run of them).
+            r"(?:(?:[<>]=?|[=~!]=|\^)(?:\\ |\\?\")*\d|==(?:\\ )*(?= doesn't))"
             r"(?:\\ |\S)* doesn't match anything in file '(?:\S*/)?pyproject\.toml'",
         ),
         # The new version builds with another Python build backend

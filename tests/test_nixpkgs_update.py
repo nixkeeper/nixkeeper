@@ -1,4 +1,5 @@
 import io
+import time
 import unittest
 import urllib.error
 from unittest import mock
@@ -440,6 +441,16 @@ class Parse(unittest.TestCase):
         done = {"outcome": "prOpened", "excerpt": ["x not satisfied by version 1"]}
         self.assertNotIn("failedBecause", nixpkgs_update.with_python_reason(done))
         self.assertIsNone(nixpkgs_update.with_python_reason(None))
+
+    def test_pyproject_bound_rule_fast_on_a_run_of_quotes(self):
+        """An operator before many escaped quotes and no version: no
+        exponential backtracking (0.4 s at 22 pairs before, days at 40)."""
+        rule = next(
+            r for b, _, r in nixpkgs_update.PYTHON_REASONS if b == "pyprojectBound"
+        )
+        started = time.monotonic()
+        self.assertIsNone(rule.search(pattern("a\\>=" + '\\"' * 200)))
+        self.assertLess(time.monotonic() - started, 0.5)
 
     def test_no_reason_found(self):
         # None of the rules: "other", and the lines just before nix's
