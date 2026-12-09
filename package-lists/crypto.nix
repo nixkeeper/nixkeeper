@@ -18,7 +18,6 @@
   "openssh"
   "openssl"
   "openssl_4_1"
-  "openssl_legacy"
   "openssl_oqs"
   "rage"
   "sequoia-chameleon-gnupg"
