@@ -349,7 +349,7 @@ class AskHydra(unittest.TestCase):
 
     def ask(self, digest):
         with (
-            mock.patch.object(nixpkgs_source, "broken", return_value={}),
+            mock.patch.object(nixpkgs_source, "broken", return_value=({}, set())),
             mock.patch.object(hydra_digest, "load", return_value=digest),
             mock.patch.object(hydra, "fetch", return_value={}) as fetch,
             mock.patch("sys.stderr", io.StringIO()),
@@ -358,6 +358,46 @@ class AskHydra(unittest.TestCase):
                 ["a", "b", "c"], self.NIXPKGS, "rev", {"packages": []}, NOW
             )
         return fetched, fetch.call_args.args[0]
+
+    def test_broken_evaluated_apart_for_the_lists_and_the_rest(self):
+        """The lists' attributes and the rest are evaluated apart; the
+        package index's meta.broken stands in only where x86_64-linux
+        couldn't be evaluated for the rest."""
+        index = {
+            **self.NIXPKGS,
+            "c": {
+                **self.NIXPKGS["c"],
+                "meta": {**self.NIXPKGS["c"]["meta"], "broken": True},
+            },
+        }
+        answers = {
+            ("a",): ({"a": ["aarch64-darwin"]}, {"x86_64-linux", "aarch64-darwin"}),
+            ("b", "c"): ({"b": ["aarch64-darwin"]}, {"aarch64-darwin"}),
+        }
+
+        def broken(attrs, revision, evaluations=None):
+            return answers[tuple(sorted(attrs))]
+
+        with (
+            mock.patch.object(nixpkgs_source, "broken", side_effect=broken) as asked,
+            mock.patch.object(hydra_digest, "load", return_value=None),
+            mock.patch.object(hydra, "fetch", return_value={}),
+            mock.patch("sys.stderr", io.StringIO()),
+        ):
+            found, _ = sync.ask_hydra(
+                ["a", "b", "c"],
+                index,
+                "rev",
+                {"packages": []},
+                NOW,
+                frozenset({"b", "c"}),
+            )
+        self.assertEqual(asked.call_count, 2)
+        # c: x86_64-linux wasn't evaluated for the rest: the index's mark.
+        self.assertEqual(
+            found,
+            {"a": ["aarch64-darwin"], "b": ["aarch64-darwin"], "c": ["x86_64-linux"]},
+        )
 
     def test_digest_first_hydra_for_the_rest(self):
         digest = {
@@ -377,7 +417,7 @@ class AskHydra(unittest.TestCase):
             ("a", "x86_64-linux"): {"attr": "a", "status": "dependency", "build": 7}
         }
         with (
-            mock.patch.object(nixpkgs_source, "broken", return_value={}),
+            mock.patch.object(nixpkgs_source, "broken", return_value=({}, set())),
             mock.patch.object(hydra_digest, "load", return_value=digest),
             mock.patch.object(hydra, "fetch", return_value=hydra_says),
             mock.patch("sys.stderr", io.StringIO()),

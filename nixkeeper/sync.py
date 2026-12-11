@@ -101,9 +101,10 @@ def ask_hydra(
         previous: The last sync's data.
         now: This run's time (ISO 8601).
         bulk: The attributes only the digest answers (with every package,
-            those not on the lists). meta.broken is evaluated for them as
-            for the others; the package index's, for x86_64-linux, stands in
-            if that fails.
+            those not on the lists). meta.broken is evaluated for them apart
+            from the lists' (a failure there costs the lists nothing); the
+            package index's, for x86_64-linux, stands in where x86_64-linux
+            couldn't be evaluated.
         evaluations: The run's nixpkgs evaluations, for meta.broken.
 
     Returns:
@@ -113,11 +114,15 @@ def ask_hydra(
     """
     started = time.monotonic()
     deep = [a for a in attrs if a not in bulk]
-    broken = nixpkgs_source.broken(attrs, revision, evaluations) if attrs else {}
-    # The package index's (x86_64-linux), where the evaluation failed.
-    for attr in bulk:
-        if nixpkgs[attr]["meta"].get("broken"):
-            broken.setdefault(attr, ["x86_64-linux"])
+    broken = nixpkgs_source.broken(deep, revision, evaluations)[0] if deep else {}
+    if bulk:
+        found, evaluated = nixpkgs_source.broken(bulk, revision, evaluations)
+        broken.update(found)
+        if "x86_64-linux" not in evaluated:
+            # The package index's (x86_64-linux), as it couldn't be evaluated.
+            for attr in bulk:
+                if nixpkgs[attr]["meta"].get("broken"):
+                    broken.setdefault(attr, []).append("x86_64-linux")
     found, ask = {}, []
     digest = hydra_digest.load(now)
     before = hydra.last_run(previous)[0]

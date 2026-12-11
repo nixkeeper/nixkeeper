@@ -109,13 +109,26 @@ class Broken(unittest.TestCase):
             }
         )
         with mock.patch("subprocess.run", side_effect=run):
-            result = nixpkgs.broken({"wesnoth", "libfilezilla"}, "abc123")
+            result, evaluated = nixpkgs.broken({"wesnoth", "libfilezilla"}, "abc123")
         # Attributes go in sorted, once each.
         self.assertEqual(result, {"libfilezilla": ["aarch64-darwin"]})
+        self.assertEqual(evaluated, {"x86_64-linux", "aarch64-linux", "aarch64-darwin"})
         self.assertIn(
             "github:NixOS/nixpkgs/abc123#legacyPackages.aarch64-darwin", calls[2][0]
         )
         self.assertEqual(calls[0][1], ["libfilezilla", "wesnoth"])
+
+    def test_one_system_failing_keeps_the_others(self):
+        def run(cmd, **kwargs):
+            system = cmd[cmd.index("--json") + 1].rsplit(".", 1)[1]
+            if system == "aarch64-linux":
+                raise subprocess.CalledProcessError(1, "nix", stderr="error: boom\n")
+            return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(["a"]))
+
+        with mock.patch("subprocess.run", side_effect=run), mock.patch("sys.stderr"):
+            result, evaluated = nixpkgs.broken({"a", "b"}, "abc123")
+        self.assertEqual(result, {"a": ["x86_64-linux", "aarch64-darwin"]})
+        self.assertEqual(evaluated, {"x86_64-linux", "aarch64-darwin"})
 
     def test_eval_failure_is_a_warning(self):
         error = subprocess.CalledProcessError(1, "nix", stderr="…\nerror: boom\n")
@@ -123,7 +136,7 @@ class Broken(unittest.TestCase):
             mock.patch("sys.stderr", io.StringIO()) as stderr,
             mock.patch("subprocess.run", side_effect=error),
         ):
-            self.assertEqual(nixpkgs.broken({"x"}, "abc123"), {})
+            self.assertEqual(nixpkgs.broken({"x"}, "abc123"), ({}, set()))
         self.assertIn(
             "warning: Couldn't evaluate meta.broken on x86_64-linux: error: boom",
             stderr.getvalue(),

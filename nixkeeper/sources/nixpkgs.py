@@ -271,13 +271,16 @@ def broken(attrs, revision, evaluations=None):
     the attributes change.
 
     Returns:
-        {attr: [the systems where nixpkgs marks it broken]}, or {} when that
-        fails: it's extra information, not worth failing the sync.
+        ({attr: [the systems where nixpkgs marks it broken]}, {the systems
+        evaluated}). A system that fails is left out of both, with a
+        warning: it's extra information, not worth failing the sync, and the
+        others still say theirs.
     """
     attrs = sorted(set(attrs))
     listed = hashlib.sha256("\n".join(attrs).encode()).hexdigest()[:12]
     expr = hashlib.sha256(BROKEN_EXPR.encode()).hexdigest()[:12]
     result = {}
+    evaluated = set()
     for system in config.HYDRA_SYSTEMS:
         key = f"{revision} {system} {expr} {listed}"
         try:
@@ -291,10 +294,11 @@ def broken(attrs, revision, evaluations=None):
                 found = known["broken"]
         except EvalError as e:
             log.warn(f"Couldn't evaluate meta.broken on {system}: {e}")
-            return {}
+            continue
+        evaluated.add(system)
         for attr in found:
             result.setdefault(attr, []).append(system)
-    return result
+    return result, evaluated
 
 
 # Where each attribute's source comes from: its version, and its src's
