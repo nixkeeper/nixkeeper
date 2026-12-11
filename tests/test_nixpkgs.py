@@ -130,6 +130,46 @@ class Broken(unittest.TestCase):
         self.assertEqual(result, {"a": ["x86_64-linux", "aarch64-darwin"]})
         self.assertEqual(evaluated, {"x86_64-linux", "aarch64-darwin"})
 
+    def test_evaluated_without_secrets_and_with_a_time_limit(self):
+        seen = {}
+
+        def run(cmd, **kwargs):
+            seen.update(kwargs)
+            return subprocess.CompletedProcess(cmd, 0, stdout="[]")
+
+        environ = {
+            "PATH": "/bin",
+            "HOME": "/home/x",
+            "NIX_SSL_CERT_FILE": "/etc/ssl/certs.pem",
+            "GITHUB_TOKEN": "ghp_x",
+            "CLOUDFLARE_API_TOKEN": "cf",
+            "AWS_SECRET_ACCESS_KEY": "s",
+            "SIGNING_KEY": "k",
+        }
+        with (
+            mock.patch.dict("os.environ", environ, clear=True),
+            mock.patch("subprocess.run", side_effect=run),
+        ):
+            nixpkgs.broken({"a"}, "abc123")
+        self.assertEqual(
+            seen["env"],
+            {
+                "PATH": "/bin",
+                "HOME": "/home/x",
+                "NIX_SSL_CERT_FILE": "/etc/ssl/certs.pem",
+            },
+        )
+        self.assertEqual(seen["timeout"], nixpkgs.EVAL_TIMEOUT)
+
+    def test_an_evaluation_that_hangs_is_a_failure(self):
+        hung = subprocess.TimeoutExpired("nix", nixpkgs.EVAL_TIMEOUT)
+        with (
+            mock.patch("sys.stderr", io.StringIO()) as stderr,
+            mock.patch("subprocess.run", side_effect=hung),
+        ):
+            self.assertEqual(nixpkgs.broken({"x"}, "abc123"), ({}, set()))
+        self.assertIn("took over 20 minutes", stderr.getvalue())
+
     def test_eval_failure_is_a_warning(self):
         error = subprocess.CalledProcessError(1, "nix", stderr="…\nerror: boom\n")
         with (

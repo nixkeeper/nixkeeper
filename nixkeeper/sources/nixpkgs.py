@@ -8,6 +8,7 @@ from, and their patches.
 import hashlib
 import json
 import os
+import re
 import subprocess
 import tempfile
 import threading
@@ -222,14 +223,41 @@ def _evaluate(revision, system, expr, attrs):
         return _nix_eval(revision, system, expr.replace("{attrs}", listed))
 
 
+# How long one evaluation may take, in seconds: every package's meta.broken
+# for a system takes about 20 s (2026-12-11), so this is only for one that
+# hangs, which would otherwise hold the whole sync.
+EVAL_TIMEOUT = 20 * 60
+# Environment variables an evaluation doesn't get: nixpkgs' code runs with
+# --impure, where builtins.getEnv reads any (the sync's GITHUB_TOKEN). nix's
+# own access to GitHub doesn't go through them.
+SECRET_NAME = re.compile(r"TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL|KEY$", re.IGNORECASE)
+
+
+def eval_environment(environ=None):
+    """Return the environment an evaluation runs in.
+
+    Args:
+        environ: The environment to start from (os.environ by default).
+
+    Returns:
+        environ without the variables SECRET_NAME matches.
+    """
+    environ = os.environ if environ is None else environ
+    return {k: v for k, v in environ.items() if not SECRET_NAME.search(k)}
+
+
 def _nix_eval(revision, system, apply):
     """Evaluate legacyPackages.system at revision, with apply applied.
+
+    It runs without the sync's secrets (eval_environment), for at most
+    EVAL_TIMEOUT.
 
     Returns:
         The JSON answer.
 
     Raises:
-        EvalError: nix failed; its last line of output says why.
+        EvalError: nix failed, its last line of output saying why, or took
+            longer than EVAL_TIMEOUT.
     """
     try:
         out = subprocess.run(
@@ -247,8 +275,12 @@ def _nix_eval(revision, system, apply):
             capture_output=True,
             text=True,
             check=True,
+            env=eval_environment(),
+            timeout=EVAL_TIMEOUT,
         )
         return json.loads(out.stdout)
+    except subprocess.TimeoutExpired as e:
+        raise EvalError(f"took over {EVAL_TIMEOUT // 60} minutes") from e
     except (subprocess.CalledProcessError, OSError, ValueError) as e:
         # nix's last line of output says what went wrong.
         lines = (getattr(e, "stderr", None) or "").strip().splitlines()
