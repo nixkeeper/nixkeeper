@@ -323,7 +323,9 @@ lists, nixpkgs' own and those of the 8 newest other repositories). Instead:
   worked out from, patches named after a CVE), `{ "answers": {
   "<commit> <system> <expression>": { attribute: answer } } }`, so the
   next sync evaluates only what's new while the channel's commit hasn't
-  moved.
+  moved. `meta.broken`'s key also names the attributes asked (`<commit>
+  <system> <expression> <attributes>`), with one answer, `"broken"`: the
+  attributes marked broken there.
 
 ## A row
 

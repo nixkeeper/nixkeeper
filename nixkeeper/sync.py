@@ -101,8 +101,9 @@ def ask_hydra(
         previous: The last sync's data.
         now: This run's time (ISO 8601).
         bulk: The attributes only the digest answers (with every package,
-            those not on the lists). Their meta.broken comes from the
-            package index, for x86_64-linux, rather than being evaluated.
+            those not on the lists). meta.broken is evaluated for them as
+            for the others; the package index's, for x86_64-linux, stands in
+            if that fails.
         evaluations: The run's nixpkgs evaluations, for meta.broken.
 
     Returns:
@@ -112,7 +113,8 @@ def ask_hydra(
     """
     started = time.monotonic()
     deep = [a for a in attrs if a not in bulk]
-    broken = nixpkgs_source.broken(deep, revision, evaluations) if deep else {}
+    broken = nixpkgs_source.broken(attrs, revision, evaluations) if attrs else {}
+    # The package index's (x86_64-linux), where the evaluation failed.
     for attr in bulk:
         if nixpkgs[attr]["meta"].get("broken"):
             broken.setdefault(attr, ["x86_64-linux"])

@@ -36,7 +36,7 @@ class KeptAnswers(unittest.TestCase):
         attrs = listed(cmd)
         self.asked.append(attrs)
         return subprocess.CompletedProcess(
-            cmd, 0, stdout=json.dumps([a == "broken-one" for a in attrs])
+            cmd, 0, stdout=json.dumps([a for a in attrs if a == "broken-one"])
         )
 
     def next_sync(self, evaluations):
@@ -54,14 +54,15 @@ class KeptAnswers(unittest.TestCase):
             self.assertEqual(first_sync.count(), 0)
             first = nixpkgs.broken({"a", "broken-one"}, "abc123", first_sync)
             evaluations = self.next_sync(first_sync)
-            self.assertEqual(evaluations.count(), 6)
+            self.assertEqual(evaluations.count(), 3)  # one answer a platform
             self.asked.clear()
             again = nixpkgs.broken({"a", "broken-one"}, "abc123", evaluations)
             self.assertEqual(again, first)
             self.assertEqual(self.asked, [])  # nothing evaluated again
-            # A package new to the lists: only it, once per platform.
+            # A package new to the lists: the attributes evaluated again,
+            # once per platform.
             nixpkgs.broken({"a", "new"}, "abc123", evaluations)
-            self.assertEqual(self.asked, [["new"]] * 3)
+            self.assertEqual(self.asked, [["a", "new"]] * 3)
             # The channel moved: evaluated again; the old commit's answers
             # aren't written any more.
             self.asked.clear()
@@ -99,16 +100,17 @@ class Broken(unittest.TestCase):
         return run, calls
 
     def test_broken_per_platform(self):
+        # Each platform's answer: the attributes marked broken there.
         run, calls = self.fake_eval(
             {
-                "x86_64-linux": [False, False],
-                "aarch64-linux": [False, None],  # null: didn't evaluate
-                "aarch64-darwin": [True, False],
+                "x86_64-linux": [],
+                "aarch64-linux": [],
+                "aarch64-darwin": ["libfilezilla"],
             }
         )
         with mock.patch("subprocess.run", side_effect=run):
             result = nixpkgs.broken({"wesnoth", "libfilezilla"}, "abc123")
-        # Attributes go in sorted, so the answers line up with them.
+        # Attributes go in sorted, once each.
         self.assertEqual(result, {"libfilezilla": ["aarch64-darwin"]})
         self.assertIn(
             "github:NixOS/nixpkgs/abc123#legacyPackages.aarch64-darwin", calls[2][0]
