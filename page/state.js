@@ -10,6 +10,7 @@ import { maintainersParam, parseMaintainers, parseTeams, teamsParam } from './pe
 import {
   buildsWith as buildsOn,
   hasFailure as failureOn,
+  onSystem,
   attentionRank as rankOn,
 } from './status.js';
 import { store } from './store.js';
@@ -178,6 +179,24 @@ export const hasFailure = (pkg) => failureOn(pkg, state.platformFilter);
 export const buildsWith = (pkg, status) => buildsOn(pkg, status, state.platformFilter);
 
 export const failedBuilds = (pkg) => buildsWith(pkg, 'failed');
+
+// Whether nixpkgs marks it broken: on the platform picked, where a build
+// marked broken says so, or brokenOn does (nixpkgs' meta.broken, evaluated
+// for each Hydra system, even with no Hydra job there: hydraPlatforms = []);
+// with none picked, anywhere. markedBroken, the package index's meta.broken
+// (an attribute of the row's), is x86_64-linux's: it counts there (linux,
+// x86_64-linux) whatever the builds, as data from before brokenOn, a
+// build can be unknown, and another attribute's build says nothing of the
+// broken one.
+export function markedBroken(pkg) {
+  if (buildsWith(pkg, 'broken').length > 0) return true;
+  const platform = state.platformFilter;
+  if (!platform) return Boolean(pkg.markedBroken) || Boolean(pkg.brokenOn?.length);
+  return (
+    (pkg.brokenOn || []).some((system) => onSystem(system, platform)) ||
+    (Boolean(pkg.markedBroken) && onSystem('x86_64-linux', platform))
+  );
+}
 
 export const attentionRank = (pkg) => rankOn(pkg, state.platformFilter);
 

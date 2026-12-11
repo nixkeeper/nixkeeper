@@ -140,3 +140,69 @@ describe('the dependencies shown', () => {
     assert.deepEqual(heldBackShown(counts, 'zlib', 2), [...counts.slice(0, 2), ['zlib', 0]]);
   });
 });
+
+describe('marked broken, on the platform picked', () => {
+  // Broken on Linux only (broken = isLinux), and building on Darwin; broken
+  // on Darwin; and meta.broken alone, with no Hydra job saying where.
+  const linuxOnly = pkg('cargo-dephell', {
+    markedBroken: true,
+    platforms: { linux: true, darwin: true },
+    builds: [
+      { system: 'x86_64-linux', status: 'broken' },
+      { system: 'aarch64-darwin', status: 'ok' },
+    ],
+  });
+  // broken = isDarwin: the package index (x86_64-linux's) doesn't say so.
+  const darwin = pkg('ete', {
+    markedBroken: false,
+    platforms: { linux: true, darwin: true },
+    builds: [
+      { system: 'x86_64-linux', status: 'ok' },
+      { system: 'aarch64-darwin', status: 'broken' },
+    ],
+  });
+  const noJob = pkg('agdaPackages.iowa-stdlib', { markedBroken: true, builds: [] });
+  const broken = (p) => FILTERS.broken.test(p);
+  test('with none picked, anywhere', () => {
+    at('');
+    assert.deepEqual([linuxOnly, darwin, noJob].map(broken), [true, true, true]);
+  });
+  test('on Darwin, only where nixpkgs marks it broken there', () => {
+    at('?platform=darwin');
+    assert.deepEqual([linuxOnly, darwin, noJob].map(broken), [false, true, false]);
+    // meta.broken alone is the package index's, x86_64-linux's: there too.
+    at('?platform=linux');
+    assert.deepEqual([linuxOnly, darwin, noJob].map(broken), [true, false, true]);
+    at('?platform=x86_64-linux');
+    assert.equal(broken(noJob), true);
+    at('?platform=aarch64-linux');
+    assert.equal(broken(noJob), false);
+    // Whatever the builds: one unknown (a failed lookup), or another
+    // attribute's that built.
+    at('?platform=linux');
+    for (const status of ['unknown', 'ok']) {
+      const built = { ...noJob, builds: [{ system: 'x86_64-linux', status }] };
+      assert.equal(broken(built), true, status);
+    }
+  });
+  test('brokenOn says where, with no Hydra job', () => {
+    // hydraPlatforms = [] and broken = isDarwin: no build, the index not
+    // marking it; nixpkgs' evaluation does.
+    const haskell = pkg('haskellPackages.x', { builds: [], brokenOn: ['aarch64-darwin'] });
+    at('');
+    assert.equal(broken(haskell), true);
+    at('?platform=darwin');
+    assert.equal(broken(haskell), true);
+    at('?platform=linux');
+    assert.equal(broken(haskell), false);
+  });
+  test("in the Marked broken view, a platform keeps that platform's", () => {
+    store.shownView = 'views/broken.json';
+    try {
+      at('?view=broken&platform=darwin');
+      assert.deepEqual([linuxOnly, darwin, noJob].map(inPlatform), [false, true, false]);
+    } finally {
+      store.shownView = null;
+    }
+  });
+});
