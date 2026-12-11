@@ -576,6 +576,21 @@ class Collectors(unittest.TestCase):
             [p["name"] for p in files["views/set/rPackages.json"]["packages"]], ["s"]
         )
 
+    def test_marked_broken_by_brokenon_alone(self):
+        # No Hydra job and the index (x86_64-linux) not marking it: only the
+        # evaluation per platform says it's broken on Darwin.
+        darwin_only = {"name": "x", "builds": [], "brokenOn": ["aarch64-darwin"]}
+        views = datastore.view_files._Views()
+        counts = datastore.view_files._Counts()
+        for row in (darwin_only, {"name": "y", "builds": []}):
+            views.add(row, "u")
+            counts.add(row, "u")
+        files, _ = views.result()
+        self.assertEqual(
+            [p["name"] for p in files["views/broken.json"]["packages"]], ["x"]
+        )
+        self.assertEqual(counts.result()["broken"], 1)
+
     def test_counts_count_a_sets_rows_apart(self):
         counts = datastore.view_files._Counts()
         for row in (self.FAILING, self.IN_SET):
