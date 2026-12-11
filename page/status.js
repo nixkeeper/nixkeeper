@@ -19,7 +19,7 @@ export function onPlatform(pkg, key) {
 }
 
 // A build is on platform: its system, or any system of that family.
-const onSystem = (system, platform) =>
+export const onSystem = (system, platform) =>
   platform.includes('-') ? system === platform : system.endsWith(`-${platform}`);
 
 // Listed for key (a family or a system) but not built there by Hydra: none

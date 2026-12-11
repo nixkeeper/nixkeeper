@@ -169,8 +169,17 @@ describe('marked broken, on the platform picked', () => {
   test('on Darwin, only where nixpkgs marks it broken there', () => {
     at('?platform=darwin');
     assert.deepEqual([linuxOnly, darwin, noJob].map(broken), [false, true, false]);
+    // meta.broken alone is the package index's, x86_64-linux's: there too.
     at('?platform=linux');
-    assert.deepEqual([linuxOnly, darwin, noJob].map(broken), [true, false, false]);
+    assert.deepEqual([linuxOnly, darwin, noJob].map(broken), [true, false, true]);
+    at('?platform=x86_64-linux');
+    assert.equal(broken(noJob), true);
+    at('?platform=aarch64-linux');
+    assert.equal(broken(noJob), false);
+    // An x86_64-linux build that isn't marked broken says otherwise.
+    at('?platform=linux');
+    const built = { ...noJob, builds: [{ system: 'x86_64-linux', status: 'ok' }] };
+    assert.equal(broken(built), false);
   });
   test("in the Marked broken view, a platform keeps that platform's", () => {
     store.shownView = 'views/broken.json';

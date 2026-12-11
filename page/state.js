@@ -10,6 +10,7 @@ import { maintainersParam, parseMaintainers, parseTeams, teamsParam } from './pe
 import {
   buildsWith as buildsOn,
   hasFailure as failureOn,
+  onSystem,
   attentionRank as rankOn,
 } from './status.js';
 import { store } from './store.js';
@@ -181,10 +182,20 @@ export const failedBuilds = (pkg) => buildsWith(pkg, 'failed');
 
 // Whether nixpkgs marks it broken: on the platform picked, where a build
 // marked broken says so (nixpkgs' meta.broken, evaluated for each Hydra
-// system); with none picked, anywhere, or by meta.broken alone for a
-// package with no Hydra job (markedBroken), which doesn't say where.
-export const markedBroken = (pkg) =>
-  buildsWith(pkg, 'broken').length > 0 || (!state.platformFilter && Boolean(pkg.markedBroken));
+// system); with none picked, anywhere. A package with no Hydra job
+// (hydraPlatforms = [], as hackage2nix sets it) has only markedBroken: the
+// package index's meta.broken, which is x86_64-linux's, so it counts there
+// (linux, x86_64-linux) when no x86_64-linux build says otherwise.
+export function markedBroken(pkg) {
+  if (buildsWith(pkg, 'broken').length > 0) return true;
+  if (!pkg.markedBroken) return false;
+  const platform = state.platformFilter;
+  if (!platform) return true;
+  return (
+    onSystem('x86_64-linux', platform) &&
+    !(pkg.builds || []).some((b) => b.system === 'x86_64-linux')
+  );
+}
 
 export const attentionRank = (pkg) => rankOn(pkg, state.platformFilter);
 
