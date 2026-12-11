@@ -152,8 +152,9 @@ describe('marked broken, on the platform picked', () => {
       { system: 'aarch64-darwin', status: 'ok' },
     ],
   });
+  // broken = isDarwin: the package index (x86_64-linux's) doesn't say so.
   const darwin = pkg('ete', {
-    markedBroken: true,
+    markedBroken: false,
     platforms: { linux: true, darwin: true },
     builds: [
       { system: 'x86_64-linux', status: 'ok' },
@@ -176,10 +177,13 @@ describe('marked broken, on the platform picked', () => {
     assert.equal(broken(noJob), true);
     at('?platform=aarch64-linux');
     assert.equal(broken(noJob), false);
-    // An x86_64-linux build that isn't marked broken says otherwise.
+    // Whatever the builds: one unknown (a failed lookup), or another
+    // attribute's that built.
     at('?platform=linux');
-    const built = { ...noJob, builds: [{ system: 'x86_64-linux', status: 'ok' }] };
-    assert.equal(broken(built), false);
+    for (const status of ['unknown', 'ok']) {
+      const built = { ...noJob, builds: [{ system: 'x86_64-linux', status }] };
+      assert.equal(broken(built), true, status);
+    }
   });
   test("in the Marked broken view, a platform keeps that platform's", () => {
     store.shownView = 'views/broken.json';
