@@ -9,9 +9,9 @@ from typing import NamedTuple
 
 from .. import causes
 from ..changes import (
-    broken_builds,
     failed_builds,
     held_back_by,
+    is_marked_broken,
     is_outdated,
     on_branch,
     waiting_for_channel,
@@ -188,7 +188,7 @@ class _Views:
             self.put("views/maintainer/none.json", row)
         if row.get("backport"):
             self.put("views/backport.json", row)
-        if row.get("markedBroken") or broken_builds(row):
+        if is_marked_broken(row):
             self.put("views/broken.json", row)
         if facts.unbuilt_where(row):
             self.put("views/unbuilt.json", row)
@@ -286,7 +286,7 @@ class _Counts:
         }
         for where in systems | {s.rsplit("-", 1)[-1] for s in systems}:
             self.failing_on[where] = self.failing_on.get(where, 0) + 1
-        counts["broken"] += bool(row.get("markedBroken") or broken_builds(row))
+        counts["broken"] += is_marked_broken(row)
 
     def result(self):
         """Return the counts, with buildFailuresOn: the failures by platform."""
@@ -518,7 +518,7 @@ class _Sets:
             # nixpkgs already marks most of them broken; the others are
             # counted apart.
             found_set["archived"] = found_set.get("archived", 0) + 1
-            if not (row.get("markedBroken") or broken_builds(row)):
+            if not is_marked_broken(row):
                 found_set["archivedUnmarked"] = found_set.get("archivedUnmarked", 0) + 1
         found_set["packages"] += 1
         found_set["outdated"] += is_outdated(row)
@@ -526,7 +526,7 @@ class _Sets:
             # Already updated on the set's branch (haskell-updates).
             found_set["onBranch"] = found_set.get("onBranch", 0) + 1
         failed = letter.startswith("f")
-        broken = bool(row.get("markedBroken") or broken_builds(row))
+        broken = is_marked_broken(row)
         found_set["failed"] += failed
         found_set["broken"] += broken
         # Which dependencies' versions hold its failing packages back

@@ -154,6 +154,16 @@ def broken_builds(row: Row):
     return [b for b in row.get("builds") or [] if b["status"] == "broken"]
 
 
+def is_marked_broken(row: Row):
+    """Return whether nixpkgs marks the row broken anywhere.
+
+    That's the package index's meta.broken (markedBroken), a build marked
+    broken, or meta.broken evaluated for a system it has no Hydra job on
+    (brokenOn).
+    """
+    return bool(row.get("markedBroken") or broken_builds(row) or row.get("brokenOn"))
+
+
 def build_label(row: Row, build):
     """Return a job's name, as the notifications write it.
 

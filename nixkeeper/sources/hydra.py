@@ -340,7 +340,10 @@ def add_builds(rows: list[Row], nixpkgs, previous, now, broken=None, fetched=Non
         nixpkgs: The package index, by attribute.
         previous: The last run's data.
         now: The run's time.
-        broken: {attr: [the systems nixpkgs marks it broken on]}.
+        broken: {attr: [the systems nixpkgs marks it broken on]}. Each
+            row also gets them as "brokenOn" (its attributes' together):
+            where it's broken even without a Hydra job there (hydraPlatforms
+            = [], as hackage2nix sets it), which no build would say.
         fetched: fetch()'s answers, if Hydra was asked already; a due job
             missing from them is asked now.
     """
@@ -364,6 +367,8 @@ def add_builds(rows: list[Row], nixpkgs, previous, now, broken=None, fetched=Non
         pkgs = {a: nixpkgs[a] for a in row["attrs"] if a in nixpkgs}
         if not pkgs:
             continue  # not in nixpkgs: nothing Hydra could build
+        if broken_on := sorted({s for a in pkgs for s in broken.get(a, [])}):
+            row["brokenOn"] = broken_on
         free = {a: p for a, p in pkgs.items() if not is_unfree(p)}
         if not free:
             row["unfree"] = True

@@ -58,6 +58,7 @@ class Row(TypedDict, total=False):
     maintainers: list
     nonTeamMaintainers: list
     markedBroken: bool
+    brokenOn: list
     markedInsecure: list
     teams: list
     teamsByList: list

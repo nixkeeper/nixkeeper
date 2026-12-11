@@ -8,6 +8,7 @@ from, and their patches.
 import hashlib
 import json
 import os
+import re
 import subprocess
 import tempfile
 import threading
@@ -91,11 +92,14 @@ def channel_revision():
 
 # meta.broken of each attribute (null if it doesn't evaluate), on the
 # platform of the legacyPackages it's applied to.
-BROKEN_EXPR = """pkgs: map (attr:
+# The attributes nixpkgs marks broken, of those asked: only those, so every
+# package's answer for a commit is a few thousand names, not 128,000 answers
+# (an attribute that doesn't evaluate isn't one).
+BROKEN_EXPR = """pkgs: builtins.filter (attr:
   let
     pkg = pkgs.lib.attrByPath (pkgs.lib.splitString "." attr) { } pkgs;
     r = builtins.tryEval (pkg.meta.broken or false);
-  in if r.success then r.value else null) {attrs}"""
+  in r.success && r.value == true) {attrs}"""
 
 
 EVALUATIONS = "evaluations.json"
@@ -219,14 +223,41 @@ def _evaluate(revision, system, expr, attrs):
         return _nix_eval(revision, system, expr.replace("{attrs}", listed))
 
 
+# How long one evaluation may take, in seconds: every package's meta.broken
+# for a system takes about 20 s (2026-12-11), so this is only for one that
+# hangs, which would otherwise hold the whole sync.
+EVAL_TIMEOUT = 20 * 60
+# Environment variables an evaluation doesn't get: nixpkgs' code runs with
+# --impure, where builtins.getEnv reads any (the sync's GITHUB_TOKEN). nix's
+# own access to GitHub doesn't go through them.
+SECRET_NAME = re.compile(r"TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL|KEY$", re.IGNORECASE)
+
+
+def eval_environment(environ=None):
+    """Return the environment an evaluation runs in.
+
+    Args:
+        environ: The environment to start from (os.environ by default).
+
+    Returns:
+        environ without the variables SECRET_NAME matches.
+    """
+    environ = os.environ if environ is None else environ
+    return {k: v for k, v in environ.items() if not SECRET_NAME.search(k)}
+
+
 def _nix_eval(revision, system, apply):
     """Evaluate legacyPackages.system at revision, with apply applied.
+
+    It runs without the sync's secrets (eval_environment), for at most
+    EVAL_TIMEOUT.
 
     Returns:
         The JSON answer.
 
     Raises:
-        EvalError: nix failed; its last line of output says why.
+        EvalError: nix failed, its last line of output saying why, or took
+            longer than EVAL_TIMEOUT.
     """
     try:
         out = subprocess.run(
@@ -244,8 +275,12 @@ def _nix_eval(revision, system, apply):
             capture_output=True,
             text=True,
             check=True,
+            env=eval_environment(),
+            timeout=EVAL_TIMEOUT,
         )
         return json.loads(out.stdout)
+    except subprocess.TimeoutExpired as e:
+        raise EvalError(f"took over {EVAL_TIMEOUT // 60} minutes") from e
     except (subprocess.CalledProcessError, OSError, ValueError) as e:
         # nix's last line of output says what went wrong.
         lines = (getattr(e, "stderr", None) or "").strip().splitlines()
@@ -261,25 +296,41 @@ def broken(attrs, revision, evaluations=None):
 
     The index can't say: it's evaluated for x86_64-linux only, and `broken =
     stdenv.hostPlatform.isDarwin;` is false there. So nixpkgs is evaluated
-    per platform instead (evaluation only, so darwin works from Linux).
-    With the sync's evaluations (Evaluations), answers are reused.
+    per platform instead (evaluation only, so darwin works from Linux): for
+    every package, about 20 s and 2 GB a platform (2026-12-11). With the
+    sync's evaluations (Evaluations), each platform's answer is kept for the
+    commit and these attributes: evaluated again when the channel moves or
+    the attributes change.
 
     Returns:
-        {attr: [the systems where nixpkgs marks it broken]}, or {} when that
-        fails: it's extra information, not worth failing the sync.
+        ({attr: [the systems where nixpkgs marks it broken]}, {the systems
+        evaluated}). A system that fails is left out of both, with a
+        warning: it's extra information, not worth failing the sync, and the
+        others still say theirs.
     """
-    attrs = sorted(attrs)
+    attrs = sorted(set(attrs))
+    listed = hashlib.sha256("\n".join(attrs).encode()).hexdigest()[:12]
+    expr = hashlib.sha256(BROKEN_EXPR.encode()).hexdigest()[:12]
     result = {}
+    evaluated = set()
     for system in config.HYDRA_SYSTEMS:
+        key = f"{revision} {system} {expr} {listed}"
         try:
-            values = evaluate(revision, system, BROKEN_EXPR, attrs, evaluations)
+            if evaluations is None or revision == config.NIXPKGS_BRANCH:
+                found = _evaluate(revision, system, BROKEN_EXPR, attrs)
+            else:
+                known, missing = evaluations.get(key, ["broken"])
+                if missing:
+                    known = {"broken": _evaluate(revision, system, BROKEN_EXPR, attrs)}
+                    evaluations.add(key, known)
+                found = known["broken"]
         except EvalError as e:
             log.warn(f"Couldn't evaluate meta.broken on {system}: {e}")
-            return {}
-        for attr, is_broken in zip(attrs, values, strict=True):
-            if is_broken:
-                result.setdefault(attr, []).append(system)
-    return result
+            continue
+        evaluated.add(system)
+        for attr in found:
+            result.setdefault(attr, []).append(system)
+    return result, evaluated
 
 
 # Where each attribute's source comes from: its version, and its src's

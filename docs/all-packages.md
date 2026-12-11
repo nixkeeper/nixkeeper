@@ -27,7 +27,7 @@ asked package by package:
 |---|---|
 | Repology | from [nixkeeper-versions](https://github.com/nixkeeper/digest-versions)' digest, as it has them; a package it doesn't have is "unlisted" (nixpkgs' version, nothing to compare it with) |
 | Hydra | from [nixkeeper-hydra](https://github.com/nixkeeper/digest-builds)'s digest; a queued job keeps its last result |
-| `meta.broken` | the package index's (x86_64-linux), not evaluated per platform |
+| `meta.broken` | evaluated per platform, as for the lists' (about a minute for every package, once a channel commit); the package index's (x86_64-linux) if that fails |
 | Update checks | your own and the community's rules; none worked out from nixpkgs |
 | nixpkgs-update | from [nixkeeper-updates](https://github.com/nixkeeper/digest-update-bot)' digest, its last read attempt; a package whose attempts it hasn't read yet says so (`unread`). Without the digest, not read (about 4,000 packages' logs change a day, more than a sync can read politely) |
 | GitHub | PR and issue counts and update PRs from the bulk listings only |

@@ -22,12 +22,21 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
 
 ### Fixed
 
+- **Marked broken on every platform, for every package.** nixpkgs'
+  `meta.broken` was evaluated per platform only for the lists' packages;
+  the others had the package index's, which is x86_64-linux's, so a
+  package broken only on Darwin (`broken = stdenv.hostPlatform.isDarwin;`)
+  wasn't marked broken anywhere. Every package is evaluated now, about a
+  minute once a channel commit: 1,127 packages outside the sets are
+  marked broken on Darwin and 597 on aarch64-linux (2026-12-11).
+
 - **Marked broken on a platform is marked broken there.** With a
   platform picked, "Marked broken" (its count, its list, "Not marked
   broken" and the row's badge) kept packages marked broken anywhere and
-  listed there: `?view=broken&platform=darwin` showed 217 packages, 38 of
-  them marked broken on Darwin. It now keeps those 38, from nixpkgs'
-  `meta.broken` on that platform.
+  listed there: `?view=broken&platform=darwin` showed 217 packages, most
+  of them not broken on Darwin. It now keeps those nixpkgs' `meta.broken`
+  marks broken on that platform, with or without a Hydra job there
+  (`brokenOn`).
 
 ## [0.24.0] - 2026-12-07
 

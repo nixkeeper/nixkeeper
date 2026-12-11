@@ -222,9 +222,33 @@ class AddBuilds(unittest.TestCase):
             [(b["system"], b["status"]) for b in rows[0]["builds"]],
             [("x86_64-linux", "ok"), ("aarch64-darwin", "broken")],
         )
+        self.assertEqual(rows[0]["brokenOn"], ["aarch64-darwin"])
         self.assertEqual(rows[1], {**rows[1], "unfree": True, "builds": []})
         self.assertNotIn("builds", rows[2])  # not in nixpkgs
         self.assertFalse(any("microsoft-edge" in url for url in calls))
+
+    def test_broken_where_hydra_has_no_job(self):
+        """hydraPlatforms = []: no build says where it's broken; brokenOn
+        does, from nixpkgs' evaluation."""
+        haskell = pkg("haskellPackages.x")
+        haskell["meta"]["hydraPlatforms"] = []
+        nixpkgs = {"haskellPackages.x": haskell, "y": pkg("y", ["x86_64-linux"])}
+        rows = [
+            {"name": "haskellPackages.x", "attrs": ["haskellPackages.x"]},
+            {"name": "y", "attrs": ["y"]},
+        ]
+        urlopen, _ = fake_hydra({"y.x86_64-linux": OK})
+        with mock.patch("urllib.request.urlopen", side_effect=urlopen):
+            hydra.add_builds(
+                rows,
+                nixpkgs,
+                {"packages": []},
+                NOW,
+                {"haskellPackages.x": ["aarch64-darwin"]},
+            )
+        self.assertEqual(rows[0]["builds"], [])
+        self.assertEqual(rows[0]["brokenOn"], ["aarch64-darwin"])
+        self.assertNotIn("brokenOn", rows[1])
 
     def test_hydra_down_reuses_previous_and_stops_asking(self):
         nixpkgs = {f"p{i}": pkg(f"p{i}", ["x86_64-linux"]) for i in range(6)}
