@@ -20,6 +20,16 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
   with another Python build backend now). Worked out from the excerpts
   nixkeeper already has: 146, 83 and 166 failures on 2026-12-07.
 
+### Fixed
+
+- **Marked broken on every platform, for every package.** nixpkgs'
+  `meta.broken` was evaluated per platform only for the lists' packages;
+  the others had the package index's, which is x86_64-linux's, so a
+  package broken only on Darwin (`broken = stdenv.hostPlatform.isDarwin;`)
+  wasn't marked broken anywhere. Every package is evaluated now, about a
+  minute once a channel commit: 1,127 packages outside the sets are
+  marked broken on Darwin and 597 on aarch64-linux (2026-12-11).
+
 ## [0.24.0] - 2026-12-07
 
 More from the build logs: every failed build links to its **whole log**,

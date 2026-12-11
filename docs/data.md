@@ -323,7 +323,9 @@ lists, nixpkgs' own and those of the 8 newest other repositories). Instead:
   worked out from, patches named after a CVE), `{ "answers": {
   "<commit> <system> <expression>": { attribute: answer } } }`, so the
   next sync evaluates only what's new while the channel's commit hasn't
-  moved.
+  moved. `meta.broken`'s key also names the attributes asked (`<commit>
+  <system> <expression> <attributes>`), with one answer, `"broken"`: the
+  attributes marked broken there.
 
 ## A row
 
@@ -341,6 +343,7 @@ lists, nixpkgs' own and those of the 8 newest other repositories). Instead:
 | `maintainers` | the GitHub handles in `meta.maintainers`, of all its attributes; `[]` when nixpkgs lists none (with a handle), missing when nixpkgs doesn't have it. nixpkgs includes its teams' members there |
 | `nonTeamMaintainers` | with teams: the handles nixpkgs lists directly (`meta.nonTeamMaintainers`, not added as a team's members), when they're fewer than `maintainers`; missing when they're the same |
 | `markedBroken` | `true` when nixpkgs marks one of its attributes broken (`meta.broken` in the package index, evaluated for x86_64-linux), even with no Hydra job to say so (a broken package often has none) |
+| `brokenOn` | the Hydra systems nixpkgs marks one of its attributes broken on (`meta.broken`, evaluated for each), when any: where it's broken even with no Hydra job there to say so |
 | `teams` | the nixpkgs teams in `meta.teams` (`maintainers/team-list.nix`), of all its attributes, by their short name (`Gaming`, `Qt-KDE`); from 0.14.0, also the team a list named after it adds (`teamsByList`); missing when it has none |
 | `teamsByList` | of `teams`, those only a list named after the team adds (the `gaming` list: `Gaming`), not `meta.teams`; missing when none |
 | `set` | with every package: the set updated in bulk (`haskellPackages`, ...) of a row no list has: counted on its set's line, without GitHub's counts ([every package](all-packages.md)); `index.json`'s `profiles` says what updates it. Data from 0.13.0 and before has `"pending": true` beside it |

@@ -36,7 +36,7 @@ class KeptAnswers(unittest.TestCase):
         attrs = listed(cmd)
         self.asked.append(attrs)
         return subprocess.CompletedProcess(
-            cmd, 0, stdout=json.dumps([a == "broken-one" for a in attrs])
+            cmd, 0, stdout=json.dumps([a for a in attrs if a == "broken-one"])
         )
 
     def next_sync(self, evaluations):
@@ -54,14 +54,15 @@ class KeptAnswers(unittest.TestCase):
             self.assertEqual(first_sync.count(), 0)
             first = nixpkgs.broken({"a", "broken-one"}, "abc123", first_sync)
             evaluations = self.next_sync(first_sync)
-            self.assertEqual(evaluations.count(), 6)
+            self.assertEqual(evaluations.count(), 3)  # one answer a platform
             self.asked.clear()
             again = nixpkgs.broken({"a", "broken-one"}, "abc123", evaluations)
             self.assertEqual(again, first)
             self.assertEqual(self.asked, [])  # nothing evaluated again
-            # A package new to the lists: only it, once per platform.
+            # A package new to the lists: the attributes evaluated again,
+            # once per platform.
             nixpkgs.broken({"a", "new"}, "abc123", evaluations)
-            self.assertEqual(self.asked, [["new"]] * 3)
+            self.assertEqual(self.asked, [["a", "new"]] * 3)
             # The channel moved: evaluated again; the old commit's answers
             # aren't written any more.
             self.asked.clear()
@@ -99,21 +100,75 @@ class Broken(unittest.TestCase):
         return run, calls
 
     def test_broken_per_platform(self):
+        # Each platform's answer: the attributes marked broken there.
         run, calls = self.fake_eval(
             {
-                "x86_64-linux": [False, False],
-                "aarch64-linux": [False, None],  # null: didn't evaluate
-                "aarch64-darwin": [True, False],
+                "x86_64-linux": [],
+                "aarch64-linux": [],
+                "aarch64-darwin": ["libfilezilla"],
             }
         )
         with mock.patch("subprocess.run", side_effect=run):
-            result = nixpkgs.broken({"wesnoth", "libfilezilla"}, "abc123")
-        # Attributes go in sorted, so the answers line up with them.
+            result, evaluated = nixpkgs.broken({"wesnoth", "libfilezilla"}, "abc123")
+        # Attributes go in sorted, once each.
         self.assertEqual(result, {"libfilezilla": ["aarch64-darwin"]})
+        self.assertEqual(evaluated, {"x86_64-linux", "aarch64-linux", "aarch64-darwin"})
         self.assertIn(
             "github:NixOS/nixpkgs/abc123#legacyPackages.aarch64-darwin", calls[2][0]
         )
         self.assertEqual(calls[0][1], ["libfilezilla", "wesnoth"])
+
+    def test_one_system_failing_keeps_the_others(self):
+        def run(cmd, **kwargs):
+            system = cmd[cmd.index("--json") + 1].rsplit(".", 1)[1]
+            if system == "aarch64-linux":
+                raise subprocess.CalledProcessError(1, "nix", stderr="error: boom\n")
+            return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(["a"]))
+
+        with mock.patch("subprocess.run", side_effect=run), mock.patch("sys.stderr"):
+            result, evaluated = nixpkgs.broken({"a", "b"}, "abc123")
+        self.assertEqual(result, {"a": ["x86_64-linux", "aarch64-darwin"]})
+        self.assertEqual(evaluated, {"x86_64-linux", "aarch64-darwin"})
+
+    def test_evaluated_without_secrets_and_with_a_time_limit(self):
+        seen = {}
+
+        def run(cmd, **kwargs):
+            seen.update(kwargs)
+            return subprocess.CompletedProcess(cmd, 0, stdout="[]")
+
+        environ = {
+            "PATH": "/bin",
+            "HOME": "/home/x",
+            "NIX_SSL_CERT_FILE": "/etc/ssl/certs.pem",
+            "GITHUB_TOKEN": "ghp_x",
+            "CLOUDFLARE_API_TOKEN": "cf",
+            "AWS_SECRET_ACCESS_KEY": "s",
+            "SIGNING_KEY": "k",
+        }
+        with (
+            mock.patch.dict("os.environ", environ, clear=True),
+            mock.patch("subprocess.run", side_effect=run),
+        ):
+            nixpkgs.broken({"a"}, "abc123")
+        self.assertEqual(
+            seen["env"],
+            {
+                "PATH": "/bin",
+                "HOME": "/home/x",
+                "NIX_SSL_CERT_FILE": "/etc/ssl/certs.pem",
+            },
+        )
+        self.assertEqual(seen["timeout"], nixpkgs.EVAL_TIMEOUT)
+
+    def test_an_evaluation_that_hangs_is_a_failure(self):
+        hung = subprocess.TimeoutExpired("nix", nixpkgs.EVAL_TIMEOUT)
+        with (
+            mock.patch("sys.stderr", io.StringIO()) as stderr,
+            mock.patch("subprocess.run", side_effect=hung),
+        ):
+            self.assertEqual(nixpkgs.broken({"x"}, "abc123"), ({}, set()))
+        self.assertIn("took over 20 minutes", stderr.getvalue())
 
     def test_eval_failure_is_a_warning(self):
         error = subprocess.CalledProcessError(1, "nix", stderr="…\nerror: boom\n")
@@ -121,7 +176,7 @@ class Broken(unittest.TestCase):
             mock.patch("sys.stderr", io.StringIO()) as stderr,
             mock.patch("subprocess.run", side_effect=error),
         ):
-            self.assertEqual(nixpkgs.broken({"x"}, "abc123"), {})
+            self.assertEqual(nixpkgs.broken({"x"}, "abc123"), ({}, set()))
         self.assertIn(
             "warning: Couldn't evaluate meta.broken on x86_64-linux: error: boom",
             stderr.getvalue(),
