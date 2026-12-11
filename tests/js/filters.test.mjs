@@ -185,6 +185,17 @@ describe('marked broken, on the platform picked', () => {
       assert.equal(broken(built), true, status);
     }
   });
+  test('brokenOn says where, with no Hydra job', () => {
+    // hydraPlatforms = [] and broken = isDarwin: no build, the index not
+    // marking it; nixpkgs' evaluation does.
+    const haskell = pkg('haskellPackages.x', { builds: [], brokenOn: ['aarch64-darwin'] });
+    at('');
+    assert.equal(broken(haskell), true);
+    at('?platform=darwin');
+    assert.equal(broken(haskell), true);
+    at('?platform=linux');
+    assert.equal(broken(haskell), false);
+  });
   test("in the Marked broken view, a platform keeps that platform's", () => {
     store.shownView = 'views/broken.json';
     try {
