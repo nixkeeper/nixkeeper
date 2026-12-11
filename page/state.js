@@ -179,6 +179,13 @@ export const buildsWith = (pkg, status) => buildsOn(pkg, status, state.platformF
 
 export const failedBuilds = (pkg) => buildsWith(pkg, 'failed');
 
+// Whether nixpkgs marks it broken: on the platform picked, where a build
+// marked broken says so (nixpkgs' meta.broken, evaluated for each Hydra
+// system); with none picked, anywhere, or by meta.broken alone for a
+// package with no Hydra job (markedBroken), which doesn't say where.
+export const markedBroken = (pkg) =>
+  buildsWith(pkg, 'broken').length > 0 || (!state.platformFilter && Boolean(pkg.markedBroken));
+
 export const attentionRank = (pkg) => rankOn(pkg, state.platformFilter);
 
 // The address of a view (scopeHref({ set }), { pkg }, {} for what needs

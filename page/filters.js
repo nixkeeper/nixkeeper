@@ -9,7 +9,15 @@ import { inPickedSet, nameSet } from './facets.js';
 import { maintainersKeep, matchesSearch, searchHandle, teamsKeep } from './people.js';
 import { isHidden } from './prefs.js';
 import { searchText } from './search.js';
-import { attentionRank, buildsWith, failedBuilds, hasFailure, known, state } from './state.js';
+import {
+  attentionRank,
+  buildsWith,
+  failedBuilds,
+  hasFailure,
+  known,
+  markedBroken,
+  state,
+} from './state.js';
 import {
   botWontUpdate,
   buildFailedBecause,
@@ -109,6 +117,9 @@ export function inPlatform(pkg) {
   // Not built where listed (?view=unbuilt): a platform picked keeps those
   // not built there (Darwin: the Darwin ones), as the refine does.
   if (store.shownView === VIEWS.unbuilt) return unbuiltOn(pkg, state.platformFilter);
+  // Marked broken (?view=broken): those marked broken there (Darwin: the
+  // Darwin ones), not marked broken elsewhere and listed here.
+  if (store.shownView === VIEWS.broken) return markedBroken(pkg);
   return state.refines.has('unbuilt') || !unbuiltOn(pkg, state.platformFilter);
 }
 
@@ -164,7 +175,7 @@ export const FILTERS = {
     label: 'marked broken',
     param: 'broken',
     color: 'var(--caution)',
-    test: (p) => p.markedBroken || buildsWith(p, 'broken').length > 0,
+    test: (p) => markedBroken(p),
   },
 };
 

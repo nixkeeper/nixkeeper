@@ -140,3 +140,45 @@ describe('the dependencies shown', () => {
     assert.deepEqual(heldBackShown(counts, 'zlib', 2), [...counts.slice(0, 2), ['zlib', 0]]);
   });
 });
+
+describe('marked broken, on the platform picked', () => {
+  // Broken on Linux only (broken = isLinux), and building on Darwin; broken
+  // on Darwin; and meta.broken alone, with no Hydra job saying where.
+  const linuxOnly = pkg('cargo-dephell', {
+    markedBroken: true,
+    platforms: { linux: true, darwin: true },
+    builds: [
+      { system: 'x86_64-linux', status: 'broken' },
+      { system: 'aarch64-darwin', status: 'ok' },
+    ],
+  });
+  const darwin = pkg('ete', {
+    markedBroken: true,
+    platforms: { linux: true, darwin: true },
+    builds: [
+      { system: 'x86_64-linux', status: 'ok' },
+      { system: 'aarch64-darwin', status: 'broken' },
+    ],
+  });
+  const noJob = pkg('agdaPackages.iowa-stdlib', { markedBroken: true, builds: [] });
+  const broken = (p) => FILTERS.broken.test(p);
+  test('with none picked, anywhere', () => {
+    at('');
+    assert.deepEqual([linuxOnly, darwin, noJob].map(broken), [true, true, true]);
+  });
+  test('on Darwin, only where nixpkgs marks it broken there', () => {
+    at('?platform=darwin');
+    assert.deepEqual([linuxOnly, darwin, noJob].map(broken), [false, true, false]);
+    at('?platform=linux');
+    assert.deepEqual([linuxOnly, darwin, noJob].map(broken), [true, false, false]);
+  });
+  test("in the Marked broken view, a platform keeps that platform's", () => {
+    store.shownView = 'views/broken.json';
+    try {
+      at('?view=broken&platform=darwin');
+      assert.deepEqual([linuxOnly, darwin, noJob].map(inPlatform), [false, true, false]);
+    } finally {
+      store.shownView = null;
+    }
+  });
+});

@@ -20,6 +20,15 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
   with another Python build backend now). Worked out from the excerpts
   nixkeeper already has: 146, 83 and 166 failures on 2026-12-07.
 
+### Fixed
+
+- **Marked broken on a platform is marked broken there.** With a
+  platform picked, "Marked broken" (its count, its list, "Not marked
+  broken" and the row's badge) kept packages marked broken anywhere and
+  listed there: `?view=broken&platform=darwin` showed 217 packages, 38 of
+  them marked broken on Darwin. It now keeps those 38, from nixpkgs'
+  `meta.broken` on that platform.
+
 ## [0.24.0] - 2026-12-07
 
 More from the build logs: every failed build links to its **whole log**,

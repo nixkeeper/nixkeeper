@@ -7,7 +7,15 @@ import { familyLabel } from './facets.js';
 import { PLATFORMS } from './filters.js';
 import { html, raw, safeUrl } from './markup.js';
 import { isHidden } from './prefs.js';
-import { buildsWith, failedBuilds, hasFailure, listView, scopeHref, state } from './state.js';
+import {
+  buildsWith,
+  failedBuilds,
+  hasFailure,
+  listView,
+  markedBroken,
+  scopeHref,
+  state,
+} from './state.js';
 import {
   buildFailedBecause,
   communityCheck,
@@ -427,10 +435,9 @@ export function buildCell(pkg) {
       html`<span class="sr-only">failed: </span>${known ? known.short : 'failure'}`,
     );
   }
-  // Known failures: shown, but not counted as failed.
-  // Hydra's builds say where; a broken package often has no Hydra job at
-  // all, and then only meta.broken does (markedBroken).
-  if (buildsWith(pkg, 'broken').length || pkg.markedBroken) return hat('caution', 'marked broken');
+  // Known failures: shown, but not counted as failed (on the platform
+  // picked, if any: markedBroken).
+  if (markedBroken(pkg)) return hat('caution', 'marked broken');
   // A dependency's failure stopped it: not its own, so not counted as failed.
   if (buildsWith(pkg, 'dependency').length) return hat('caution', 'blocked');
   if (!hydraBuildsIt(pkg)) return button('neutral', 'not built by Hydra', true);
