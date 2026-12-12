@@ -815,8 +815,6 @@
   "nethack-x11"
   "newtonwars"
   "nexuiz"
-  "nexusmods-app"
-  "nexusmods-app-unfree"
   "nifskope"
   "nihstro"
   "nile"
