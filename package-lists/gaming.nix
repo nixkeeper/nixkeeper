@@ -1268,6 +1268,7 @@
   "tuxtype"
   "tweego"
   "twinejs"
+  "twitch-tui"
   "typespeed"
   "uade"
   "uchess"
