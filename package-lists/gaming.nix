@@ -912,6 +912,7 @@
   "onscripter"
   "open-adventure"
   "openarena"
+  "opence-unwrapped"
   "openclonk"
   "opencomposite"
   "opendungeons"
