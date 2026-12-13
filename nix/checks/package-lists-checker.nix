@@ -14,6 +14,8 @@ let
   setOfPackages = lib.findFirst (p: p.entry == "cataclysmDDA") { } (
     listsChecker.problems cases.setOfPackages.lists
   );
+  reasonOf =
+    entry: (lib.findFirst (p: p.entry == entry) { } (listsChecker.problems cases.lists)).reason or "";
 in
 assert lib.assertMsg (
   found == cases.expected
@@ -21,6 +23,9 @@ assert lib.assertMsg (
 assert lib.assertMsg (
   setOfPackages.reason or "" == cases.setOfPackages.reason
 ) "package-lists checker: a set of packages should say so";
+assert lib.assertMsg
+  (lib.all (entry: reasonOf entry == cases.reasons.${entry}) (builtins.attrNames cases.reasons))
+  "package-lists checker: a wrong reason for one of ${builtins.toJSON (builtins.attrNames cases.reasons)}";
 assert lib.assertMsg (
   foundNamed == cases.expectedNamed
 ) "package-lists checker found ${builtins.toJSON foundNamed} (named lists)";

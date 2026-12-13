@@ -10,9 +10,20 @@
 let
   inherit (pkgs) lib;
 
-  # Sets the channel index descends into: python313Packages yes,
-  # python3Packages (an alias for the default version) no.
-  indexed = set: (builtins.tryEval (pkgs.${set}.recurseForDerivations or false)).value == true;
+  # Sets the channel index descends into (path: [ "python313Packages" ]):
+  # python313Packages yes, python3Packages (an alias for the default version)
+  # no, and never a package's own attributes (dwarf-fortress_0_47_05.dfhack).
+  indexed =
+    path:
+    let
+      r = builtins.tryEval (
+        let
+          set = lib.attrByPath path null pkgs;
+        in
+        builtins.isAttrs set && !lib.isDerivation set && (set.recurseForDerivations or false) == true
+      );
+    in
+    r.success && r.value;
 
   # A package: what the channel index lists. An attribute that's a set of
   # packages (cataclysmDDA: stable, git, ...) isn't one, nor is one that
@@ -30,7 +41,9 @@ let
       if builtins.length path == 1 then
         pkgs ? ${name}
       else
-        indexed (builtins.head path) && lib.hasAttrByPath path pkgs
+        # Every set on the way: the index stops at a package.
+        builtins.all (n: indexed (lib.take n path)) (lib.range 1 (builtins.length path - 1))
+        && lib.hasAttrByPath path pkgs
     )
     && isPackage (lib.attrByPath path null pkgs);
 
@@ -327,9 +340,15 @@ rec {
         e:
         let
           path = lib.splitString "." e;
+          # The first package on the way to it, if any: the index stops there.
+          inside = lib.findFirst (n: isPackage (lib.attrByPath (lib.take n path) null pkgs)) null (
+            lib.range 1 (builtins.length path - 1)
+          );
         in
         if lib.hasAttrByPath path pkgs && !isPackage (lib.attrByPath path null pkgs) then
           "a set of packages, not a package: list the one you mean (its attribute or pname)"
+        else if inside != null then
+          "inside the package ${lib.concatStringsSep "." (lib.take inside path)}, which the sync can't look into; list it, or a top-level attribute of the same package"
         else if builtins.length path > 1 && lib.hasAttrByPath path pkgs then
           "${builtins.head path} is an alias the sync can't see; use the versioned set (e.g. python313Packages)"
         else
