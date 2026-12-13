@@ -340,9 +340,15 @@ rec {
         e:
         let
           path = lib.splitString "." e;
+          # The first package on the way to it, if any: the index stops there.
+          inside = lib.findFirst (n: isPackage (lib.attrByPath (lib.take n path) null pkgs)) null (
+            lib.range 1 (builtins.length path - 1)
+          );
         in
         if lib.hasAttrByPath path pkgs && !isPackage (lib.attrByPath path null pkgs) then
           "a set of packages, not a package: list the one you mean (its attribute or pname)"
+        else if inside != null then
+          "inside the package ${lib.concatStringsSep "." (lib.take inside path)}, which the sync can't look into; list it, or a top-level attribute of the same package"
         else if builtins.length path > 1 && lib.hasAttrByPath path pkgs then
           "${builtins.head path} is an alias the sync can't see; use the versioned set (e.g. python313Packages)"
         else
