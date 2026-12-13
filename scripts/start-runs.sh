@@ -24,6 +24,9 @@
 #                   and nixkeeper-prs' (its open PRs, and their diffs)
 #   every 3 hours   nixkeeper-updates'
 #   04 and 16 UTC   nixkeeper-versions', if its last run is over 10 hours old
+#   every hour      team-boards' board sync (the gaming team's project
+#                   board: it reads nixkeeper-prs' digest)
+#   06 UTC          team-boards' new packages for the lists
 #   every hour      status' check (nixkeeper/status: whether all of the above
 #                   are on time, on a page and as issues), last, so it sees
 #                   this hour's starts; its own schedule keeps it going if
@@ -124,6 +127,10 @@ if [ -n "$digests" ]; then
   fi
   if ((hour % 12 == 4)); then
     start "$digests/digest-versions" digest.yml '{"if_older":"10"}'
+  fi
+  start "$digests/team-boards" board.yml
+  if ((hour == 6)); then
+    start "$digests/team-boards" add-inits.yml
   fi
 fi
 if [ -n "$repo" ]; then
