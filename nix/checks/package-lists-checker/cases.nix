@@ -15,6 +15,8 @@
       "python3Packages.requests"
       "nosuchpkg-nixkeeper"
       "cataclysmDDA" # a set of packages, not a package
+      "dwarf-fortress-packages.dwarf-fortress-original" # in a set the index covers
+      "dwarf-fortress-packages.dwarf-fortress_0_47_05.dfhack" # inside a package
       "opentyrian"
     ];
     updateChecks = {
@@ -69,6 +71,7 @@
     "python3Packages.requests"
     "nosuchpkg-nixkeeper"
     "cataclysmDDA"
+    "dwarf-fortress-packages.dwarf-fortress_0_47_05.dfhack"
     "updateChecks.haskellPackages.pandoc" # both github and url
     "updateChecks.hello" # not tracked
     "updateChecks.hello" # github isn't owner/repo

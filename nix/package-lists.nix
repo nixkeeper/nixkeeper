@@ -10,9 +10,20 @@
 let
   inherit (pkgs) lib;
 
-  # Sets the channel index descends into: python313Packages yes,
-  # python3Packages (an alias for the default version) no.
-  indexed = set: (builtins.tryEval (pkgs.${set}.recurseForDerivations or false)).value == true;
+  # Sets the channel index descends into (path: [ "python313Packages" ]):
+  # python313Packages yes, python3Packages (an alias for the default version)
+  # no, and never a package's own attributes (dwarf-fortress_0_47_05.dfhack).
+  indexed =
+    path:
+    let
+      r = builtins.tryEval (
+        let
+          set = lib.attrByPath path null pkgs;
+        in
+        builtins.isAttrs set && !lib.isDerivation set && (set.recurseForDerivations or false) == true
+      );
+    in
+    r.success && r.value;
 
   # A package: what the channel index lists. An attribute that's a set of
   # packages (cataclysmDDA: stable, git, ...) isn't one, nor is one that
@@ -30,7 +41,9 @@ let
       if builtins.length path == 1 then
         pkgs ? ${name}
       else
-        indexed (builtins.head path) && lib.hasAttrByPath path pkgs
+        # Every set on the way: the index stops at a package.
+        builtins.all (n: indexed (lib.take n path)) (lib.range 1 (builtins.length path - 1))
+        && lib.hasAttrByPath path pkgs
     )
     && isPackage (lib.attrByPath path null pkgs);
 
