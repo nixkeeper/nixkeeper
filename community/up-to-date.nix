@@ -47,6 +47,12 @@
     reason = "Upstream tags every release with -alpha (v1.8.3-alpha is its latest release, not a pre-release); the AUR drops it, and Repology takes 1.8.3 for newer.";
   };
 
+  rogue = {
+    version = "5.4.5";
+    newest = "5.4.5a";
+    reason = "5.4.5a (Homebrew) is the name of 5.4.5's source tarball, rogue5.4.5a-src.tar.gz, which nixpkgs builds too; Fedora's packages and the others call it 5.4.5.";
+  };
+
   steamtinkerlaunch = {
     version = "12.12-unstable-2025-07-14";
     newest = "12.12";
