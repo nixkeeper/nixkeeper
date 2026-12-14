@@ -20,8 +20,8 @@ class Estimate(unittest.TestCase):
     def test_describe(self):
         self.assertEqual(
             scale.describe(1500),
-            "1,500 packages: a sync takes about 12 min and makes about 600 "
-            "requests to public services on a typical day (about 1 h and 4,600 "
+            "1,500 packages: a sync takes about 2 min and makes about 220 "
+            "requests to public services on a typical day (about 7 min and 1,600 "
             "the first time)",
         )
 
@@ -62,19 +62,38 @@ class Check(unittest.TestCase):
             scale.check({}, 300, 50)
         self.assertIn(
             "Tracking 300 packages (50 new: asked about whole, the first time): "
-            "this sync should take about 6 min and make about 380 requests",
+            "this sync should take about 2 min and make about 210 requests",
             self.stderr.getvalue(),
         )
+
+    def test_no_estimate_with_every_package(self):
+        every = mock.patch.object(config, "ALL_PACKAGES", True)
+        with mock.patch.dict(os.environ, {}, clear=True), every:
+            scale.check({}, 1630, 50)
+        self.assertIn("Tracking 1,630 packages from the lists.", self.stderr.getvalue())
+        self.assertNotIn("should take", self.stderr.getvalue())
+
+    def test_still_warns_about_github_with_every_package(self):
+        every = mock.patch.object(config, "ALL_PACKAGES", True)
+        github = mock.patch.object(config, "on_github_actions", return_value=True)
+        with mock.patch.dict(os.environ, {}, clear=True), every, github:
+            scale.check({"maxPackages": 100000}, 100000, 100000)
+        self.assertIn("::warning::This sync may outlast", self.stderr.getvalue())
+
+    def test_refuses_past_the_limit_with_every_package(self):
+        every = mock.patch.object(config, "ALL_PACKAGES", True)
+        with every, self.assertRaises(Problem):
+            scale.check({}, 5001)
 
     def test_warns_when_it_may_outlast_github(self):
         github = mock.patch.object(config, "on_github_actions", return_value=True)
         with mock.patch.dict(os.environ, {}, clear=True), github:
-            scale.check({}, 4000, 100)
+            scale.check({}, 5000, 5000)
         self.assertNotIn("6-hour", self.stderr.getvalue())
-        # Only some 8,000 new packages at once take that long now (raised
+        # Only some 97,000 new packages at once take that long now (raised
         # past the limit with maxPackages).
         with mock.patch.dict(os.environ, {}, clear=True), github:
-            scale.check({"maxPackages": 9000}, 9000, 9000)
+            scale.check({"maxPackages": 100000}, 100000, 100000)
         self.assertIn("::warning::This sync may outlast", self.stderr.getvalue())
 
     def test_not_off_github(self):
@@ -108,6 +127,10 @@ class ListCheck(unittest.TestCase):
         found = self.problems({}, 1500)
         self.assertEqual(len(found), 1)
         self.assertIn("1,500 packages", found[0])
+
+    def test_not_with_every_package(self):
+        with mock.patch.object(config, "ALL_PACKAGES", True):
+            self.assertEqual(self.problems({}, 1525), [])
 
     def test_a_bad_limit(self):
         self.assertIn(
