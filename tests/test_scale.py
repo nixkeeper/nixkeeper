@@ -73,6 +73,13 @@ class Check(unittest.TestCase):
         self.assertIn("Tracking 1,630 packages from the lists.", self.stderr.getvalue())
         self.assertNotIn("should take", self.stderr.getvalue())
 
+    def test_still_warns_about_github_with_every_package(self):
+        every = mock.patch.object(config, "ALL_PACKAGES", True)
+        github = mock.patch.object(config, "on_github_actions", return_value=True)
+        with mock.patch.dict(os.environ, {}, clear=True), every, github:
+            scale.check({"maxPackages": 100000}, 100000, 100000)
+        self.assertIn("::warning::This sync may outlast", self.stderr.getvalue())
+
     def test_refuses_past_the_limit_with_every_package(self):
         every = mock.patch.object(config, "ALL_PACKAGES", True)
         with every, self.assertRaises(Problem):

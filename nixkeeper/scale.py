@@ -139,17 +139,18 @@ def check(lists, count, new=0):
             "NixOS or nix-darwin module); or track fewer (smaller teams, "
             "shorter lists)."
         )
-    if config.all_packages():
-        # The bulk reads, not the lists, make most of the sync then.
-        log.info(f"Tracking {count:,} packages from the lists.")
-        return
     seconds, requests = estimate(count, new)
-    message = (
-        f"Tracking {count:,} packages"
-        + (f" ({new:,} new: asked about whole, the first time)" if new else "")
-        + f": this sync should take {duration(seconds)} and make about "
-        f"{about(requests)} requests to public services."
-    )
+    if config.all_packages():
+        # The bulk reads, not the lists, make most of the sync then, so the
+        # estimate would mislead; the 6-hour warning below still holds.
+        message = f"Tracking {count:,} packages from the lists."
+    else:
+        message = (
+            f"Tracking {count:,} packages"
+            + (f" ({new:,} new: asked about whole, the first time)" if new else "")
+            + f": this sync should take {duration(seconds)} and make about "
+            f"{about(requests)} requests to public services."
+        )
     log.info(message)
     if config.on_github_actions() and seconds > GITHUB_ACTIONS_SECONDS * 0.9:
         log.warn(

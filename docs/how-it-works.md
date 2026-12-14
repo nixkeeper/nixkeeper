@@ -129,13 +129,13 @@ day. A sync starts by saying how long it should take, counting the packages
 new to it (on GitHub, in the run's summary too). From 1,500 packages, the
 list check warns on the page and in the status issue, except when every
 package is tracked (`--all-packages`): the rest are read in bulk anyway,
-so the lists' size hardly adds to the sync, and it says no estimate
-either. Above 5,000, the sync refuses to start, so a big
+so the lists' size hardly adds to the sync, and it gives no estimate for
+them either. Above 5,000, the sync refuses to start, so a big
 team or a typo can't send thousands of requests by accident. To track more
 on purpose, raise the limit in the lists: `maxPackages = 6000;`
 (`lists.maxPackages` in the modules). On GitHub Actions, a sync has to
-finish within 6 hours, or nothing is published: about 8,000 new packages
-at once. Add big lists in stages, since only new packages cost that much;
+finish within 6 hours, or nothing is published: about 100,000 new
+packages at once. Add big lists in stages, since only new packages cost that much;
 the sync warns when one may run that long. When Repology lookups fail
 (Repology down, most likely), the sync goes on: each of those packages
 keeps its last versions (from the versions digest, else the last run's),
