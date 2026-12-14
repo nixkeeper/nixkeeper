@@ -7,16 +7,22 @@ packages, and above MAX_PACKAGES the sync refuses to start unless the
 lists raise the limit (maxPackages). A big team or a typo then can't send
 thousands of requests by accident.
 
-The costs below were measured on a real sync (241 packages, 2026-10-05)
-that took Hydra's and Repology's data from the digests (nixkeeper-hydra,
-nixkeeper-versions) and GitHub's from bulk listings. Most of a sync's cost
-is then fixed (the listings, the digests, the package index), whatever the
-lists' size. What's left per package is the Hydra jobs the digest can't
-answer, the nixpkgs-update log folders that changed, and the update
-checks. A package new to the data costs more the first time, because its
-whole update-log folder is read. Without the digests (turned off, or out
-of date) and the listings (failing), the sync asks per package instead,
-and takes much longer than these estimates say.
+The costs below were measured on real syncs (2026-12-14, 1,550 to 1,630
+packages from the lists) that took Hydra's, Repology's and the update
+bot's data from the digests and GitHub's from bulk listings. Most of a
+sync's cost is then fixed (the listings, the digests, the package index),
+whatever the lists' size. What's left per package is the few Hydra jobs
+and update-bot attempts the digests haven't read yet, and the update
+checks. A package new to the data costs a little more the first time,
+when an attempt the digest hasn't read is read from its log folder.
+Without the digests (turned off, or out of date) and the listings
+(failing), the sync asks per package instead, and takes much longer than
+these estimates say.
+
+With every package tracked (config.all_packages), the lists' size hardly
+matters: the rest are read in bulk anyway, and that is most of the sync.
+So the list check doesn't warn about it there, and the sync doesn't
+estimate it.
 """
 
 import os
@@ -24,18 +30,21 @@ import os
 from . import config, log
 from .errors import Problem
 
-# What a package costs, as (seconds, requests): in the first sync it's in
-# (its whole update-log folder, and the Hydra jobs the digest can't answer),
-# and on a typical day after (those Hydra jobs, and log folders that changed).
-FIRST = (2.5, 3)
-TYPICAL = (0.4, 0.3)
+# What a package costs, as (seconds, requests): in the first sync it's in,
+# and on a typical day after. The syncs of 2026-12-14 spent under 30 s on
+# the phases that work per package (builds, update checks, the update bot)
+# for some 1,600 packages, asking Hydra about 101 jobs and reading 40
+# update-bot attempts; these round that up. They were (2.5, 3) and
+# (0.4, 0.3) before the digests answered almost everything.
+FIRST = (0.2, 1)
+TYPICAL = (0.02, 0.05)
 # What every sync costs, whatever its size: the package index, the digests,
 # starting the meta.broken evaluations, the listing of all open PRs and
 # issues (about 120 requests and 80 s), and the merged PRs.
 FIXED = (120, 150)
-# From this many packages, the list check warns. It was 500 until quiet
-# packages were asked only every few days: a typical day for 1,500 now
-# costs less than 500 did.
+# From this many packages, the list check warns (not with every package
+# tracked). It was 500 until quiet packages were asked only every few
+# days: a typical day for 1,500 now costs less than 500 did.
 WARN_PACKAGES = 1500
 # Above this many, the sync refuses to start unless the lists say
 # otherwise: a safety net against a typo or a huge team. It was 2,000
@@ -130,6 +139,10 @@ def check(lists, count, new=0):
             "NixOS or nix-darwin module); or track fewer (smaller teams, "
             "shorter lists)."
         )
+    if config.all_packages():
+        # The bulk reads, not the lists, make most of the sync then.
+        log.info(f"Tracking {count:,} packages from the lists.")
+        return
     seconds, requests = estimate(count, new)
     message = (
         f"Tracking {count:,} packages"
@@ -156,8 +169,11 @@ def problem(count, lists):
 
     Returns:
         A sentence when count is from WARN_PACKAGES up to the limit, else
-        None (over the limit, the sync refuses to start anyway).
+        None (over the limit, the sync refuses to start anyway). With every
+        package tracked, None: the lists' size hardly adds to the sync.
     """
+    if config.all_packages():
+        return None
     if count < WARN_PACKAGES or count > limit(lists):
         return None
     return (

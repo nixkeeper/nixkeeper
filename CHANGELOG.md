@@ -22,6 +22,16 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
 
 ### Fixed
 
+- **No size warning when every package is tracked.** With
+  `--all-packages`, the lists' packages are a small part of a sync that
+  reads every other package in bulk anyway, so the list check no longer
+  warns from 1,500 of them (it did on nixkeeper.com, at 1,525), and the
+  sync no longer gives an estimate for them alone. The 5,000 limit stays.
+- **Sync estimates measured again.** The digests now answer almost
+  everything a package needs, so a package costs about 0.05 requests and
+  0.02 s on a typical day (was 0.3 and 0.4 s), and 1 request and 0.2 s
+  the first time (was 3 and 2.5 s): 1,500 packages take about 2 minutes a
+  day, not 12. Measured on nixkeeper.com's syncs of 2026-12-14.
 - **Marked broken on every platform, for every package.** nixpkgs'
   `meta.broken` was evaluated per platform only for the lists' packages;
   the others had the package index's, which is x86_64-linux's, so a

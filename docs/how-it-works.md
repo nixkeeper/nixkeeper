@@ -121,13 +121,16 @@ the previous sync instead of downloaded again.
 Most of a sync's cost is the same whatever the lists' size: the package
 index, the digests of Hydra's builds and Repology's data, and the listings
 of nixpkgs' open and merged PRs (about 150 requests and 2 minutes). On top
-of that, a package costs about 0.3 requests and half a second on a typical
-day (the Hydra jobs the digest can't answer, its update-log folder when it
-changed), and about 3 requests and 3 seconds the first time it's synced
-(its update-log folder read whole): 1,500 packages take about 12 minutes a
+of that, a package costs about 0.05 requests and a fiftieth of a second on
+a typical day (the few Hydra jobs and update-bot attempts the digests
+haven't read yet, its update check), and about 1 request and a fifth of a
+second the first time it's synced: 1,500 packages take about 2 minutes a
 day. A sync starts by saying how long it should take, counting the packages
-new to it (on GitHub, in the run's summary too). From 1,500 packages, the list check warns on the page
-and in the status issue; above 5,000, the sync refuses to start, so a big
+new to it (on GitHub, in the run's summary too). From 1,500 packages, the
+list check warns on the page and in the status issue, except when every
+package is tracked (`--all-packages`): the rest are read in bulk anyway,
+so the lists' size hardly adds to the sync, and it says no estimate
+either. Above 5,000, the sync refuses to start, so a big
 team or a typo can't send thousands of requests by accident. To track more
 on purpose, raise the limit in the lists: `maxPackages = 6000;`
 (`lists.maxPackages` in the modules). On GitHub Actions, a sync has to
