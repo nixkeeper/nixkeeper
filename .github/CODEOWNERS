@@ -1,0 +1,4 @@
+# Asks @iedame to review the PRs that change these: Dependabot's weekly
+# updates of the flake's inputs and of the actions the workflows use.
+/flake.lock          @iedame
+/.github/workflows/  @iedame
