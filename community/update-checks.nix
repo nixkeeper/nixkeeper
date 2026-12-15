@@ -39,6 +39,11 @@
 # stay a plain list, sorted by package (nix fmt keeps it so).
 {
   # keep-sorted start block=yes newline_separated=yes
+  allegro = {
+    github = "liballeg/allegro5";
+    tags = "^(4\\.4\\.[0-9.]+)$";
+  };
+
   bbedit = {
     url = "https://www.barebones.com/support/bbedit/updates.html";
     pattern = "BBEdit ([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)";
