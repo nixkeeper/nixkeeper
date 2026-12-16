@@ -28,6 +28,12 @@ nixkeeper = [
   "community/*.nix",  # the community rules, likewise
 ]
 
+# The tests' coverage (nix build .#coverage), which CI uploads to Codecov.
+[tool.coverage.run]
+source = ["nixkeeper"]
+branch = true
+relative_files = true  # nixkeeper/..., as Codecov finds them in the repository
+
 [tool.mypy]
 # nix flake check runs it (checks.lint). Only functions with annotations
 # are checked: for now, those that build a row's verdict, with row: Row
