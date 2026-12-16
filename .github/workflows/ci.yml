@@ -46,9 +46,14 @@ jobs:
           nix build .#coverage --out-link coverage-python
           nix build .#page-coverage --out-link coverage-page
 
+      # fail_ci_if_error: the action then stops when the uploader it downloads
+      # fails its signature or checksum check, instead of running it anyway;
+      # continue-on-error keeps any upload failure from failing the job.
       - name: Upload the coverage to Codecov
+        continue-on-error: true
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
+          fail_ci_if_error: true
           files: coverage-python/coverage.xml,coverage-page/lcov.info
           disable_search: true
           # No token: Codecov's organization settings take public
