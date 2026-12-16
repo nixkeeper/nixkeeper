@@ -75,6 +75,19 @@ class Problems(unittest.TestCase):
             ["workedOutChecks: 'no' isn't true or false (using true)"],
         )
 
+    def test_a_missing_package_of_a_known_set(self):
+        """Not told to use a versioned set: it already does (#476's review)."""
+        found = self.check(
+            lists(extraPackages={"games": ["python313Packages.nosuchpkg"]})
+        )
+        self.assertEqual(
+            found,
+            [
+                "extraPackages.games: python313Packages.nosuchpkg isn't in nixpkgs "
+                "(removed or renamed?)"
+            ],
+        )
+
     def test_a_plain_extra_list(self):
         found = self.check(lists(extraPackages=["nosuchpkg"]))
         self.assertEqual(

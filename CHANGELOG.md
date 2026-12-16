@@ -24,8 +24,9 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
 
 - **Shorter list problems.** A list entry nixpkgs doesn't have reads
   "extraPackages.gaming: foo isn't in nixpkgs (removed or renamed?)"
-  instead of a sentence about attributes and pnames; a name in a set gets
-  the hint to use the versioned set (python313Packages). Status issues,
+  instead of a sentence about attributes and pnames; a name in a set
+  nixpkgs' index doesn't have (an alias, like python3Packages) gets the
+  hint to use the versioned set (python313Packages). Status issues,
   the page and the sync's log show it; `nix flake check` says the same.
 
 ### Fixed
