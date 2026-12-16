@@ -232,6 +232,8 @@
         packages = {
           default = nixkeeper;
           inherit start-runs;
+          # The tests' coverage (coverage.xml), which CI uploads to Codecov.
+          coverage = pkgs.callPackage ./nix/coverage.nix { inherit nixkeeper; };
         };
 
         apps = {

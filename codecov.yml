@@ -1,0 +1,14 @@
+# Codecov's settings: coverage informs, it never blocks a pull request (the
+# tests' pass or fail is `nix flake check`'s, in CI).
+coverage:
+  status:
+    project:
+      default:
+        informational: true
+    patch:
+      default:
+        informational: true
+
+comment:
+  layout: diff, files  # only the change in coverage, and the files
+  require_changes: true  # only when a PR changes the coverage

@@ -36,3 +36,17 @@ jobs:
 
       - name: Run flake checks (builds nixkeeper, which runs its tests)
         run: nix flake check
+
+      # The same tests again, under coverage.py, for Codecov. It only
+      # informs (codecov.yml): what passes or fails is the step above.
+      - name: Measure the tests' coverage
+        continue-on-error: true  # coverage never fails the job
+        run: nix build .#coverage
+
+      - name: Upload the coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          files: result/coverage.xml
+          disable_search: true
+          # No token: Codecov's organization settings take public
+          # repositories' uploads without one.
