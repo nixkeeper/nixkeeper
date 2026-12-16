@@ -15,7 +15,9 @@ let
   ];
 in
 pkgs.runCommand "nixkeeper-page-untested" { } ''
-  ls ${src}/page | sed -n 's/\.js$//p' | sort > all
+  # Every .js file under page/, subfolders too (the package ships them all),
+  # as paths without page/ and .js.
+  (cd ${src}/page && find . -name '*.js' -type f) | sed 's#^\./##; s/\.js$//' | sort > all
   sed -n 's#^SF:page/\(.*\)\.js$#\1#p' ${pageCoverage}/lcov.info | sort -u > loaded
   sed -n 's/^\([^#[:space:]][^[:space:]]*\)\.js[[:space:]]*$/\1/p' ${src}/tests/js/untested.txt | sort -u > listed
   comm -23 all loaded > untested

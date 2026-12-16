@@ -1,4 +1,5 @@
-# The page's files no test loads yet (page/<name>.js), so they're missing
+# The page's files no test loads yet (page/<name>.js, or <folder>/<name>.js
+# for one in a folder), so they're missing
 # from the coverage report. checks.page-untested fails when a file no test
 # loads isn't listed here, and when a listed one is loaded by a test now:
 # take its name off once its tests exist.
