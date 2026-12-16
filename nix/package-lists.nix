@@ -352,7 +352,7 @@ rec {
         else if builtins.length path > 1 && lib.hasAttrByPath path pkgs then
           "${builtins.head path} is an alias the sync can't see; use the versioned set (e.g. python313Packages)"
         else
-          "not a nixpkgs attribute or top-level pname";
+          "not in nixpkgs (removed or renamed?)";
     in
     map (h: {
       entry = h;

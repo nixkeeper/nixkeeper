@@ -58,10 +58,15 @@ def problems(lists, nixpkgs, tracked, listed=None):
     for list_name, entries in extra_lists(lists).items():
         for name in entries:
             if not extra_attrs(name, nixpkgs, pnames):
+                # A name with a dot is in a set: most often an alias of one
+                # (python3Packages), which the package index doesn't have.
+                why = (
+                    "a set's package needs the versioned set, like python313Packages"
+                    if "." in name
+                    else "removed or renamed?"
+                )
                 found.append(
-                    f"extraPackages.{list_name}: {name} is neither a nixpkgs "
-                    "attribute nor a top-level pname (aliases like python3Packages "
-                    "need their versioned name)"
+                    f"extraPackages.{list_name}: {name} isn't in nixpkgs ({why})"
                 )
     for what, entries in (
         ("updateChecks", lists.get("updateChecks") or {}),

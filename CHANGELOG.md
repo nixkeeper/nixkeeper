@@ -20,6 +20,14 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
   with another Python build backend now). Worked out from the excerpts
   nixkeeper already has: 146, 83 and 166 failures on 2026-12-07.
 
+### Changed
+
+- **Shorter list problems.** A list entry nixpkgs doesn't have reads
+  "extraPackages.gaming: foo isn't in nixpkgs (removed or renamed?)"
+  instead of a sentence about attributes and pnames; a name in a set gets
+  the hint to use the versioned set (python313Packages). Status issues,
+  the page and the sync's log show it; `nix flake check` says the same.
+
 ### Fixed
 
 - **No size warning when every package is tracked.** With
