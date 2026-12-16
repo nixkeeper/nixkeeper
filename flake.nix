@@ -152,6 +152,10 @@
             // extra
           );
 
+        # The page tests' coverage (lcov.info): uploaded to Codecov, and what
+        # checks.page-untested reads to see which files the tests load.
+        pageCoverage = callCheck ./nix/page-coverage.nix { };
+
         # The brand files page/ has as copies of assets/brand/'s, as globs: the
         # brand app copies them, checks.brand holds each copy to its source.
         brandCopies = [
@@ -232,8 +236,10 @@
         packages = {
           default = nixkeeper;
           inherit start-runs;
-          # The tests' coverage (coverage.xml), which CI uploads to Codecov.
+          # The tests' coverage, which CI uploads to Codecov: the Python
+          # code's (coverage.xml) and the page's (lcov.info).
           coverage = pkgs.callPackage ./nix/coverage.nix { inherit nixkeeper; };
+          page-coverage = pageCoverage;
         };
 
         apps = {
@@ -270,6 +276,8 @@
           lint = callCheck ./nix/checks/lint.nix { inherit linters; };
           scripts = callCheck ./nix/checks/scripts.nix { };
           page = callCheck ./nix/checks/page.nix { };
+          # Every page file has tests, or is listed as not yet.
+          page-untested = callCheck ./nix/checks/page-untested.nix { inherit pageCoverage; };
           brand = callCheck ./nix/checks/brand.nix { inherit brandCopies isBrandCopy; };
           # The modules, evaluated.
           module-eval = callCheck ./nix/checks/module-eval.nix { nixpkgsInput = nixpkgs; };
