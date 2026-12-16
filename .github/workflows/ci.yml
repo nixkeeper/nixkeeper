@@ -47,4 +47,5 @@ jobs:
         with:
           files: result/coverage.xml
           disable_search: true
-          token: ${{ secrets.CODECOV_TOKEN }}  # forks' PRs upload without it
+          # No token: Codecov's organization settings take public
+          # repositories' uploads without one.

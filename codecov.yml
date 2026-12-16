@@ -10,4 +10,5 @@ coverage:
         informational: true
 
 comment:
+  layout: diff, files  # only the change in coverage, and the files
   require_changes: true  # only when a PR changes the coverage
