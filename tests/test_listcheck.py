@@ -36,8 +36,13 @@ class Problems(unittest.TestCase):
         found = self.check(
             lists(extraPackages={"games": ["wesnoth", "python3Packages.requests"]})
         )
-        self.assertEqual(len(found), 1)
-        self.assertIn("extraPackages.games: python3Packages.requests", found[0])
+        self.assertEqual(
+            found,
+            [
+                "extraPackages.games: python3Packages.requests isn't in nixpkgs "
+                "(a set's package needs the versioned set, like python313Packages)"
+            ],
+        )
 
     def test_checks_and_rules_for_untracked_packages(self):
         found = self.check(
@@ -70,9 +75,25 @@ class Problems(unittest.TestCase):
             ["workedOutChecks: 'no' isn't true or false (using true)"],
         )
 
+    def test_a_missing_package_of_a_known_set(self):
+        """Not told to use a versioned set: it already does (#476's review)."""
+        found = self.check(
+            lists(extraPackages={"games": ["python313Packages.nosuchpkg"]})
+        )
+        self.assertEqual(
+            found,
+            [
+                "extraPackages.games: python313Packages.nosuchpkg isn't in nixpkgs "
+                "(removed or renamed?)"
+            ],
+        )
+
     def test_a_plain_extra_list(self):
         found = self.check(lists(extraPackages=["nosuchpkg"]))
-        self.assertIn("extraPackages.extra: nosuchpkg", found[0])
+        self.assertEqual(
+            found,
+            ["extraPackages.extra: nosuchpkg isn't in nixpkgs (removed or renamed?)"],
+        )
 
 
 class PageSettings(unittest.TestCase):

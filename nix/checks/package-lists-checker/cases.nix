@@ -88,9 +88,10 @@
     "upToDate.wesnoth" # not { version, reason }
   ];
 
-  # What the checker says about some of them: an alias, and a name inside a
-  # package, which isn't one.
+  # What the checker says about some of them: a name nixpkgs doesn't have, an
+  # alias, and a name inside a package, which isn't one.
   reasons = {
+    "nosuchpkg-nixkeeper" = "not in nixpkgs (removed or renamed?)";
     "python3Packages.requests" =
       "python3Packages is an alias the sync can't see; use the versioned set (e.g. python313Packages)";
     "dwarf-fortress-packages.dwarf-fortress_0_47_05.dfhack" =
