@@ -309,6 +309,7 @@
   "etlegacy-unwrapped"
   "etterna"
   "eureka-editor"
+  "evelens"
   "everest"
   "everest-bin"
   "everest-mons"
