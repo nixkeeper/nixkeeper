@@ -232,8 +232,10 @@
         packages = {
           default = nixkeeper;
           inherit start-runs;
-          # The tests' coverage (coverage.xml), which CI uploads to Codecov.
+          # The tests' coverage, which CI uploads to Codecov: the Python
+          # code's (coverage.xml) and the page's (lcov.info).
           coverage = pkgs.callPackage ./nix/coverage.nix { inherit nixkeeper; };
+          page-coverage = callCheck ./nix/page-coverage.nix { };
         };
 
         apps = {
