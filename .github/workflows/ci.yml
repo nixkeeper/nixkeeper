@@ -40,6 +40,7 @@ jobs:
       # The same tests again, under coverage.py, for Codecov. It only
       # informs (codecov.yml): what passes or fails is the step above.
       - name: Measure the tests' coverage
+        continue-on-error: true  # coverage never fails the job
         run: nix build .#coverage
 
       - name: Upload the coverage to Codecov
