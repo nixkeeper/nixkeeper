@@ -21,7 +21,10 @@ happen. For what nixkeeper does and how to set up your own, see the
   (`page/search.js`) and the text the views share (`page/ui.js`) with
   Node's own test runner. `tests/sh/` tests the
   scripts' own logic: the Cloudflare deploy's retry
-  (`scripts/cloudflare.sh`), against a fake wrangler
+  (`scripts/cloudflare.sh`), against a fake wrangler. `tests/browser/` holds
+  the page's sample data: `sample.json`, a few rows of each kind taken from
+  nixkeeper.com's data by `capture.py` (run by hand, to renew it), and
+  `fixture.py`, which writes a data folder from it with the sync's own writer
 - `nix/package.nix`: nixkeeper's package, in nixpkgs' by-name style (the
   flake builds it from the checkout; see [Releasing](#releasing))
 - `nix/module.nix`: the NixOS module (`nixosModules.default`).
