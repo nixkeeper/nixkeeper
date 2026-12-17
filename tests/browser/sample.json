@@ -1,0 +1,6413 @@
+{
+  "entries": {
+    "allegro4.json": [
+      {
+        "repo": "nix_stable_26_11",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "nix_stable_26_11",
+        "srcname": "allegro4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "apertis_v2023",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "homebrew",
+        "srcname": "allegro",
+        "status": "rolling",
+        "version": "HEAD"
+      },
+      {
+        "repo": "arch",
+        "srcname": "allegro4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "alt_p11",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "altsisyphus",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "aur",
+        "srcname": "allegro-git",
+        "status": "rolling",
+        "version": "r11630.ce68911b4"
+      },
+      {
+        "repo": "debian_11",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "debian_12",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "debian_13",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "debian_14",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "debian_unstable",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "deepin_23",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "deepin_25",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "devuan_4_0",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "devuan_unstable",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "epel_7",
+        "srcname": "allegro",
+        "status": "outdated",
+        "version": "4.4.3"
+      },
+      {
+        "repo": "fedora_40",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "fedora_41",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "fedora_42",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "nix_stable_26_05",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "fedora_43",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "fedora_44",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "fedora_45",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "fedora_rawhide",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "freebsd",
+        "srcname": "devel/allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "gentoo",
+        "srcname": "media-libs/allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "gobolinux",
+        "srcname": "Allegro",
+        "status": "outdated",
+        "version": "4.2.0"
+      },
+      {
+        "repo": "haikuports_master",
+        "srcname": "media-libs/allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "kali_rolling",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "liguros_stable",
+        "srcname": "media-libs/allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "liguros_develop",
+        "srcname": "media-libs/allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "macports",
+        "srcname": "devel/allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "mageia_10",
+        "srcname": "allegro4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "mageia_cauldron",
+        "srcname": "allegro4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "manjaro_stable",
+        "srcname": "allegro4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "manjaro_testing",
+        "srcname": "allegro4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "manjaro_unstable",
+        "srcname": "allegro4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "nix_stable_24_05",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "nix_stable_24_11",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "nix_stable_25_05",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "nix_stable_25_11",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "nix_stable_26_05",
+        "srcname": "allegro4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "nix_unstable",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "nix_unstable",
+        "srcname": "allegro4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "openbsd",
+        "srcname": "games/allegro",
+        "status": "outdated",
+        "version": "4.2.3"
+      },
+      {
+        "repo": "openmandriva_6_0",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "openmandriva_rolling",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "openmandriva_cooker",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "opensuse_tumbleweed",
+        "srcname": "allegro44",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "opensuse_games_tumbleweed",
+        "srcname": "allegro44",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "pardus_21",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "parrot",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "pclinuxos",
+        "srcname": "allegro4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "pkgsrc_2026_2",
+        "srcname": "devel/allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "pkgsrc_2026_3",
+        "srcname": "devel/allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "pkgsrc_current",
+        "srcname": "devel/allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "pld",
+        "srcname": "allegro",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "pureos_byzantium",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "pureos_landing",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "raspbian_oldstable",
+        "srcname": "allegro4.2",
+        "status": "legacy",
+        "version": "4.2.2"
+      },
+      {
+        "repo": "raspbian_oldstable",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "raspbian_stable",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "raspbian_testing",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "rosa_13",
+        "srcname": "allegro",
+        "status": "outdated",
+        "version": "4.4.3"
+      },
+      {
+        "repo": "slackbuilds",
+        "srcname": "libraries/allegro4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "ubuntu_14_04",
+        "srcname": "allegro4.4",
+        "status": "outdated",
+        "version": "4.4.2"
+      },
+      {
+        "repo": "ubuntu_16_04",
+        "srcname": "allegro4.4",
+        "status": "outdated",
+        "version": "4.4.2"
+      },
+      {
+        "repo": "ubuntu_18_04",
+        "srcname": "allegro4.4",
+        "status": "outdated",
+        "version": "4.4.2"
+      },
+      {
+        "repo": "ubuntu_20_04",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "ubuntu_22_04",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "ubuntu_24_04",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "ubuntu_25_04",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "ubuntu_25_10",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "ubuntu_26_04",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "ubuntu_26_10",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "ubuntu_27_04",
+        "srcname": "allegro4.4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      },
+      {
+        "repo": "void_x86_64",
+        "srcname": "allegro4",
+        "status": "newest",
+        "version": "4.4.3.1"
+      }
+    ],
+    "bitwarden-menu.json": [
+      {
+        "repo": "nix_unstable",
+        "srcname": "bitwarden-menu",
+        "status": "newest",
+        "version": "0.6.0"
+      },
+      {
+        "repo": "nix_stable_26_11",
+        "srcname": "bitwarden-menu",
+        "status": "newest",
+        "version": "0.6.0"
+      },
+      {
+        "repo": "nix_stable_25_05",
+        "srcname": "bitwarden-menu",
+        "status": "outdated",
+        "version": "0.4.5"
+      },
+      {
+        "repo": "nix_stable_25_11",
+        "srcname": "bitwarden-menu",
+        "status": "outdated",
+        "version": "0.4.5"
+      },
+      {
+        "repo": "nix_stable_26_05",
+        "srcname": "bitwarden-menu",
+        "status": "outdated",
+        "version": "0.4.5"
+      },
+      {
+        "repo": "nix_stable_24_11",
+        "srcname": "bitwarden-menu",
+        "status": "outdated",
+        "version": "0.4.3"
+      },
+      {
+        "repo": "nix_stable_24_05",
+        "srcname": "bitwarden-menu",
+        "status": "outdated",
+        "version": "0.4.1"
+      },
+      {
+        "repo": "aur",
+        "srcname": "bitwarden-menu-git",
+        "status": "rolling",
+        "version": "r172.b2b0a2d"
+      }
+    ],
+    "bookorbit.json": [
+      {
+        "repo": "nix_unstable",
+        "srcname": "bookorbit",
+        "status": "unique",
+        "version": "3.10.0"
+      },
+      {
+        "repo": "nix_stable_26_11",
+        "srcname": "bookorbit",
+        "status": "outdated",
+        "version": "3.9.0"
+      }
+    ],
+    "chez-srfi.json": [
+      {
+        "repo": "nix_unstable",
+        "srcname": "chez-srfi",
+        "status": "outdated",
+        "version": "1.1"
+      },
+      {
+        "repo": "aur",
+        "srcname": "chez-srfi",
+        "status": "newest",
+        "version": "1.2"
+      },
+      {
+        "repo": "nix_stable_24_11",
+        "srcname": "chez-srfi",
+        "status": "outdated",
+        "version": "1.1"
+      },
+      {
+        "repo": "nix_stable_25_05",
+        "srcname": "chez-srfi",
+        "status": "outdated",
+        "version": "1.1"
+      },
+      {
+        "repo": "nix_stable_25_11",
+        "srcname": "chez-srfi",
+        "status": "outdated",
+        "version": "1.1"
+      },
+      {
+        "repo": "nix_stable_26_05",
+        "srcname": "chez-srfi",
+        "status": "outdated",
+        "version": "1.1"
+      },
+      {
+        "repo": "nix_stable_26_11",
+        "srcname": "chez-srfi",
+        "status": "outdated",
+        "version": "1.1"
+      },
+      {
+        "repo": "gnuguix",
+        "srcname": "chez-srfi",
+        "status": "outdated",
+        "version": "1.0"
+      },
+      {
+        "repo": "nix_stable_24_05",
+        "srcname": "chez-srfi",
+        "status": "outdated",
+        "version": "1.0"
+      }
+    ],
+    "chicken_generics.json": [
+      {
+        "repo": "nix_unstable",
+        "srcname": "chickenPackages_5.chickenEggs.generics",
+        "status": "unique",
+        "version": "2.0.3"
+      },
+      {
+        "repo": "nix_stable_24_05",
+        "srcname": "chickenPackages_5.chickenEggs.generics",
+        "status": "unique",
+        "version": "2.0.3"
+      },
+      {
+        "repo": "nix_stable_24_11",
+        "srcname": "chickenPackages_5.chickenEggs.generics",
+        "status": "unique",
+        "version": "2.0.3"
+      },
+      {
+        "repo": "nix_stable_25_05",
+        "srcname": "chickenPackages_5.chickenEggs.generics",
+        "status": "unique",
+        "version": "2.0.3"
+      },
+      {
+        "repo": "nix_stable_25_11",
+        "srcname": "chickenPackages_5.chickenEggs.generics",
+        "status": "unique",
+        "version": "2.0.3"
+      },
+      {
+        "repo": "nix_stable_26_05",
+        "srcname": "chickenPackages_5.chickenEggs.generics",
+        "status": "unique",
+        "version": "2.0.3"
+      },
+      {
+        "repo": "nix_stable_26_11",
+        "srcname": "chickenPackages_5.chickenEggs.generics",
+        "status": "unique",
+        "version": "2.0.3"
+      }
+    ],
+    "haskell_gleam.json": [
+      {
+        "repo": "nix_unstable",
+        "srcname": "haskellPackages.Gleam",
+        "status": "newest",
+        "version": "0.1.1.0"
+      },
+      {
+        "repo": "hackage",
+        "srcname": "Gleam",
+        "status": "newest",
+        "version": "0.1.1.0"
+      },
+      {
+        "repo": "nix_stable_24_05",
+        "srcname": "haskellPackages.Gleam",
+        "status": "newest",
+        "version": "0.1.1.0"
+      },
+      {
+        "repo": "nix_stable_24_11",
+        "srcname": "haskellPackages.Gleam",
+        "status": "newest",
+        "version": "0.1.1.0"
+      },
+      {
+        "repo": "nix_stable_25_05",
+        "srcname": "haskellPackages.Gleam",
+        "status": "newest",
+        "version": "0.1.1.0"
+      },
+      {
+        "repo": "nix_stable_25_11",
+        "srcname": "haskellPackages.Gleam",
+        "status": "newest",
+        "version": "0.1.1.0"
+      },
+      {
+        "repo": "nix_stable_26_05",
+        "srcname": "haskellPackages.Gleam",
+        "status": "newest",
+        "version": "0.1.1.0"
+      },
+      {
+        "repo": "nix_stable_26_11",
+        "srcname": "haskellPackages.Gleam",
+        "status": "newest",
+        "version": "0.1.1.0"
+      }
+    ],
+    "i3altlayout.json": [
+      {
+        "repo": "nix_unstable",
+        "srcname": "i3altlayout",
+        "status": "outdated",
+        "version": "0.3"
+      },
+      {
+        "repo": "aur",
+        "srcname": "i3altlayout",
+        "status": "newest",
+        "version": "1.1.2"
+      },
+      {
+        "repo": "nix_stable_24_05",
+        "srcname": "i3altlayout",
+        "status": "outdated",
+        "version": "0.3"
+      },
+      {
+        "repo": "nix_stable_24_11",
+        "srcname": "i3altlayout",
+        "status": "outdated",
+        "version": "0.3"
+      },
+      {
+        "repo": "nix_stable_25_05",
+        "srcname": "i3altlayout",
+        "status": "outdated",
+        "version": "0.3"
+      },
+      {
+        "repo": "nix_stable_25_11",
+        "srcname": "i3altlayout",
+        "status": "outdated",
+        "version": "0.3"
+      },
+      {
+        "repo": "nix_stable_26_05",
+        "srcname": "i3altlayout",
+        "status": "outdated",
+        "version": "0.3"
+      },
+      {
+        "repo": "nix_stable_26_11",
+        "srcname": "i3altlayout",
+        "status": "outdated",
+        "version": "0.3"
+      }
+    ],
+    "libssh2.json": [
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "0.18",
+        "vulnerable": true
+      },
+      {
+        "repo": "aur",
+        "srcname": "libssh2-git",
+        "status": "rolling",
+        "version": "1.11.1.r111.g723b7017"
+      },
+      {
+        "repo": "gentoo",
+        "srcname": "net-libs/libssh2",
+        "status": "rolling",
+        "version": "9999"
+      },
+      {
+        "repo": "homebrew",
+        "srcname": "libssh2",
+        "status": "rolling",
+        "version": "HEAD"
+      },
+      {
+        "repo": "liguros_stable",
+        "srcname": "net-libs/libssh2",
+        "status": "rolling",
+        "version": "9999"
+      },
+      {
+        "repo": "liguros_develop",
+        "srcname": "net-libs/libssh2",
+        "status": "rolling",
+        "version": "9999"
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.5.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.8.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.8.2",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.4.3",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.6.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.7.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.8.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "aixtoolbox",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "amazon_2",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.4.3",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.3.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.4.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.4.2",
+        "vulnerable": true
+      },
+      {
+        "repo": "cygwin",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "adelie_current",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "aerynos",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.2.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.2",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.2.2",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.2.3",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.2.4",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.2.5",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.2.6",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.2.7",
+        "vulnerable": true
+      },
+      {
+        "repo": "aix_osp",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.2.9",
+        "vulnerable": true
+      },
+      {
+        "repo": "alpine_3_18",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "alpine_3_19",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "alpine_3_20",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "alpine_3_21",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "alpine_3_22",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "nix_stable_25_11",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "apertis_v2025",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "alpine_3_23",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "alpine_3_24",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "openkylin_1_0",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "alpine_3_25",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "alpine_edge",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "aosc",
+        "srcname": "runtime-network/libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "alt_p11",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "altsisyphus",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "amazon_1",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.4.2",
+        "vulnerable": true
+      },
+      {
+        "repo": "aosc",
+        "srcname": "runtime-optenv32/libssh2+32",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "apertis_v2023",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.9.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "apertis_v2024",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "apertis_v2026",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "apertis_v2027",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "arch",
+        "srcname": "lib32-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "arch",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "aur",
+        "srcname": "android-aarch64-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "aur",
+        "srcname": "android-armv7a-eabi-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "aur",
+        "srcname": "android-riscv64-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "aur",
+        "srcname": "android-x86-64-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "aur",
+        "srcname": "android-x86-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "aur",
+        "srcname": "mingw-w64-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "slackware64_15_0",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "artix",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "artix",
+        "srcname": "lib32-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "centos_7",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.8.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "chimera",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "chromebrew",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "conancenter",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "crux_37",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "crux_38",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "cygwin",
+        "srcname": "mingw64-x86_64-libssh2",
+        "status": "legacy",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "cygwin",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "cygwin",
+        "srcname": "mingw64-x86_64-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "cygwin",
+        "srcname": "mingw64-i686-libssh2",
+        "status": "outdated",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "debian_11",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.9.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "manjaro_unstable",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "slackware64_current",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "debian_12",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "debian_13",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "debian_14",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "debian_unstable",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "deepin_23",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "deepin_25",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "devuan_4_0",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.9.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "devuan_unstable",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "epel_8",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "epel_9",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "epel_10",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "exherbo",
+        "srcname": "net-libs/libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "nix_stable_24_05",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "fedora_40",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "fedora_40",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "fedora_40",
+        "srcname": "mingw-libssh2",
+        "status": "outdated",
+        "version": "1.9.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "fedora_41",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "fedora_41",
+        "srcname": "mingw-libssh2",
+        "status": "outdated",
+        "version": "1.9.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "fedora_41",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "fedora_42",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "fedora_42",
+        "srcname": "mingw-libssh2",
+        "status": "outdated",
+        "version": "1.9.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "fedora_43",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "fedora_43",
+        "srcname": "mingw-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "slackwarearm_15_0",
+        "status": "legacy",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "fedora_44",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "fedora_44",
+        "srcname": "mingw-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "fedora_45",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "fedora_45",
+        "srcname": "mingw-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "fedora_rawhide",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "fedora_rawhide",
+        "srcname": "mingw-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "freebsd",
+        "srcname": "security/libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "freebsd",
+        "srcname": "security/linux-c7-libssh2",
+        "status": "legacy",
+        "version": "1.8.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "nix_stable_24_11",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "gentoo",
+        "srcname": "net-libs/libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "gnuguix",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "gobolinux",
+        "srcname": "LibSSH2",
+        "status": "outdated",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "haikuports_master",
+        "srcname": "net-libs/libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "homebrew",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "hpux_11_31",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.9.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "hpux_11_31",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "ibmi",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "kali_rolling",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "kaos",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "liguros_stable",
+        "srcname": "net-libs/libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "nix_stable_25_05",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "slackwarearm_15_0",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "liguros_develop",
+        "srcname": "net-libs/libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "macports",
+        "srcname": "devel/libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "mageia_10",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "mageia_10",
+        "srcname": "mingw-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "mageia_cauldron",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "mageia_cauldron",
+        "srcname": "mingw-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "manjaro_stable",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "manjaro_stable",
+        "srcname": "lib32-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "manjaro_testing",
+        "srcname": "lib32-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "manjaro_testing",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "manjaro_unstable",
+        "srcname": "lib32-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "msys2_clang64",
+        "srcname": "mingw-w64-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "msys2_clangarm64",
+        "srcname": "mingw-w64-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "msys2_mingw",
+        "srcname": "mingw-w64-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "msys2_msys2",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "slackware_current",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "msys2_ucrt64",
+        "srcname": "mingw-w64-libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "nix_stable_26_05",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "nix_stable_26_11",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "nix_unstable",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "openbsd",
+        "srcname": "security/libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "openeuler_20_03_lts_sp3",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.9.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "openeuler_20_03_lts_sp4",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.9.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "openeuler_22_03_lts_sp3",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "openeuler_22_03_lts_sp4",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "openeuler_24_03_lts",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "openeuler_24_03_lts_sp1",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "openeuler_24_09",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "openeuler_25_03",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "openindiana",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "openkylin_2_0",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "openkylin_3_0",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "openkylin_3_0",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "openmamba",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "openmandriva_6_0",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "openmandriva_rolling",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "openmandriva_cooker",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "openwrt_23_05_x86_64",
+        "srcname": "feeds/packages/libs/libssh2",
+        "status": "outdated",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "openwrt_24_10_x86_64",
+        "srcname": "feeds/packages/libs/libssh2",
+        "status": "outdated",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "pardus_21",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.9.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "parrot",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "pclinuxos",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "pisi_main",
+        "srcname": "system/base/libssh2",
+        "status": "outdated",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "vcpkg",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "pkgsrc_2026_2",
+        "srcname": "security/libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "pkgsrc_2026_3",
+        "srcname": "security/libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "pkgsrc_current",
+        "srcname": "security/libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "pld",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "ptxdist",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "pureos_byzantium",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.9.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "pureos_landing",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "raspbian_oldstable",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "raspbian_stable",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "raspbian_testing",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "ravenports",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "rosa_2019_1",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "rosa_13",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "serenityos",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "side",
+        "srcname": "system/base/libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "slackware_15_0",
+        "status": "legacy",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "slackware_15_0",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "slitaz_i486",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "slitaz_x86_64",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "solus",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "spack",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "stalix",
+        "srcname": "lib/ssh/2/gcrypt",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "stalix",
+        "srcname": "lib/ssh/2/openssl",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "stalix",
+        "srcname": "lib/ssh/2/wolfssl",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "stalix_dev",
+        "srcname": "lib/ssh/2/gcrypt",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "stalix_dev",
+        "srcname": "lib/ssh/2/openssl",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "stalix_dev",
+        "srcname": "lib/ssh/2/wolfssl",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "starkos",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "t2",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "termux",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "ubuntu_14_04",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.4.3",
+        "vulnerable": true
+      },
+      {
+        "repo": "ubuntu_16_04",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.5.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "ubuntu_18_04",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.8.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "ubuntu_20_04",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.8.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "ubuntu_22_04",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "ubuntu_24_04",
+        "srcname": "libssh2",
+        "status": "outdated",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "ubuntu_25_04",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "ubuntu_25_10",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "ubuntu_26_04",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "ubuntu_26_10",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "ubuntu_27_04",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "void_x86_64",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "vylen",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "wikidata",
+        "srcname": "Q28975111",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "xrepo",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.10.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "xrepo",
+        "srcname": "libssh2",
+        "status": "legacy",
+        "version": "1.11.0",
+        "vulnerable": true
+      },
+      {
+        "repo": "xrepo",
+        "srcname": "libssh2",
+        "status": "newest",
+        "version": "1.11.1",
+        "vulnerable": true
+      },
+      {
+        "repo": "slackware64_15_0",
+        "status": "legacy",
+        "version": "1.10.0",
+        "vulnerable": true
+      }
+    ],
+    "opentyrian.json": [
+      {
+        "repo": "pclinuxos",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1"
+      },
+      {
+        "repo": "nix_stable_25_11",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "alt_p11",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "altsisyphus",
+        "srcname": "opentyrian",
+        "status": "newest",
+        "version": "2.1.20260913"
+      },
+      {
+        "repo": "aur",
+        "srcname": "opentyrian",
+        "status": "newest",
+        "version": "2.1.20260913"
+      },
+      {
+        "repo": "aur",
+        "srcname": "opentyrian-git",
+        "status": "rolling",
+        "version": "2.1.20260913"
+      },
+      {
+        "repo": "chocolatey",
+        "status": "outdated",
+        "version": "2.1.0"
+      },
+      {
+        "repo": "debian_11",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20130907"
+      },
+      {
+        "repo": "debian_12",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "debian_13",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "debian_14",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20260912"
+      },
+      {
+        "repo": "debian_unstable",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20260912"
+      },
+      {
+        "repo": "devuan_4_0",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20130907"
+      },
+      {
+        "repo": "devuan_unstable",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20260912"
+      },
+      {
+        "repo": "parrot",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "exherbo",
+        "srcname": "games-arcade/OpenTyrian",
+        "status": "newest",
+        "version": "2.1.20260913"
+      },
+      {
+        "repo": "freebsd",
+        "srcname": "games/opentyrian",
+        "status": "newest",
+        "version": "2.1.20260913"
+      },
+      {
+        "repo": "gentoo",
+        "srcname": "games-arcade/opentyrian",
+        "status": "outdated",
+        "version": "2.1.20130907"
+      },
+      {
+        "repo": "haikuports_master",
+        "srcname": "games-arcade/opentyrian",
+        "status": "outdated",
+        "version": "2.1.20130907"
+      },
+      {
+        "repo": "homebrew",
+        "srcname": "open-tyrian",
+        "status": "newest",
+        "version": "2.1.20260913"
+      },
+      {
+        "repo": "homebrew",
+        "srcname": "open-tyrian",
+        "status": "rolling",
+        "version": "HEAD"
+      },
+      {
+        "repo": "kali_rolling",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20260912"
+      },
+      {
+        "repo": "liguros_stable",
+        "srcname": "games-arcade/opentyrian",
+        "status": "outdated",
+        "version": "2.1.20130907"
+      },
+      {
+        "repo": "liguros_develop",
+        "srcname": "games-arcade/opentyrian",
+        "status": "outdated",
+        "version": "2.1.20130907"
+      },
+      {
+        "repo": "nix_stable_24_05",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "nix_stable_24_11",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "nix_stable_25_05",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "nix_stable_26_05",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "nix_stable_26_11",
+        "srcname": "opentyrian",
+        "status": "newest",
+        "version": "2.1.20260913"
+      },
+      {
+        "repo": "nix_unstable",
+        "srcname": "opentyrian",
+        "status": "newest",
+        "version": "2.1.20260913"
+      },
+      {
+        "repo": "openbsd",
+        "srcname": "games/opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "openmandriva_6_0",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "openmandriva_rolling",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "openmandriva_cooker",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "opensuse_leap_15_5",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "opensuse_leap_15_6",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "opensuse_tumbleweed",
+        "srcname": "opentyrian",
+        "status": "newest",
+        "version": "2.1.20260913"
+      },
+      {
+        "repo": "opensuse_games_tumbleweed",
+        "srcname": "opentyrian",
+        "status": "newest",
+        "version": "2.1.20260913"
+      },
+      {
+        "repo": "os4depot",
+        "status": "incorrect",
+        "version": "#671"
+      },
+      {
+        "repo": "pardus_21",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20130907"
+      },
+      {
+        "repo": "pld",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "0"
+      },
+      {
+        "repo": "raspbian_oldstable",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "raspbian_stable",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "raspbian_testing",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20260912"
+      },
+      {
+        "repo": "rosa_2019_1",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1"
+      },
+      {
+        "repo": "rosa_13",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1"
+      },
+      {
+        "repo": "serenityos",
+        "srcname": "opentyrian",
+        "status": "incorrect",
+        "version": "9750f8c"
+      },
+      {
+        "repo": "slackbuilds",
+        "srcname": "games/opentyrian",
+        "status": "newest",
+        "version": "2.1.20260913"
+      },
+      {
+        "repo": "slitaz_i486",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "r886"
+      },
+      {
+        "repo": "slitaz_x86_64",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "r886"
+      },
+      {
+        "repo": "solus",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "ubuntu_16_04",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20130907"
+      },
+      {
+        "repo": "ubuntu_18_04",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20130907"
+      },
+      {
+        "repo": "ubuntu_20_04",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20130907"
+      },
+      {
+        "repo": "ubuntu_22_04",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20130907"
+      },
+      {
+        "repo": "ubuntu_24_04",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "ubuntu_25_04",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "ubuntu_25_10",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "ubuntu_26_04",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "ubuntu_26_10",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      },
+      {
+        "repo": "ubuntu_27_04",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20260912"
+      },
+      {
+        "repo": "void_x86_64",
+        "srcname": "opentyrian",
+        "status": "outdated",
+        "version": "2.1.20221123"
+      }
+    ],
+    "python_bodhi-client.json": [
+      {
+        "repo": "nix_unstable",
+        "srcname": "python314Packages.bodhi-client",
+        "status": "newest",
+        "version": "26.11.0"
+      },
+      {
+        "repo": "nix_unstable",
+        "srcname": "python313Packages.bodhi-client",
+        "status": "newest",
+        "version": "26.11.0"
+      },
+      {
+        "repo": "nix_stable_26_11",
+        "srcname": "python313Packages.bodhi-client",
+        "status": "newest",
+        "version": "26.11.0"
+      },
+      {
+        "repo": "pypi",
+        "srcname": "bodhi-client",
+        "status": "newest",
+        "version": "26.11.0"
+      }
+    ],
+    "python_pyls-flake8.json": [
+      {
+        "repo": "nix_unstable",
+        "srcname": "python314Packages.pyls-flake8",
+        "status": "newest",
+        "version": "0.4.0"
+      },
+      {
+        "repo": "nix_unstable",
+        "srcname": "python313Packages.pyls-flake8",
+        "status": "newest",
+        "version": "0.4.0"
+      },
+      {
+        "repo": "aur",
+        "srcname": "python-pyls-flake8",
+        "status": "newest",
+        "version": "0.4.0"
+      },
+      {
+        "repo": "nix_stable_24_05",
+        "srcname": "python311Packages.pyls-flake8",
+        "status": "newest",
+        "version": "0.4.0"
+      },
+      {
+        "repo": "nix_stable_24_11",
+        "srcname": "python311Packages.pyls-flake8",
+        "status": "newest",
+        "version": "0.4.0"
+      },
+      {
+        "repo": "nix_stable_25_05",
+        "srcname": "python312Packages.pyls-flake8",
+        "status": "newest",
+        "version": "0.4.0"
+      },
+      {
+        "repo": "nix_stable_25_11",
+        "srcname": "python312Packages.pyls-flake8",
+        "status": "newest",
+        "version": "0.4.0"
+      },
+      {
+        "repo": "nix_stable_26_05",
+        "srcname": "python314Packages.pyls-flake8",
+        "status": "newest",
+        "version": "0.4.0"
+      },
+      {
+        "repo": "nix_stable_26_11",
+        "srcname": "python313Packages.pyls-flake8",
+        "status": "newest",
+        "version": "0.4.0"
+      },
+      {
+        "repo": "pypi",
+        "srcname": "pyls-flake8",
+        "status": "newest",
+        "version": "0.4.0"
+      }
+    ],
+    "r_fuzzystatprob.json": [
+      {
+        "repo": "nix_unstable",
+        "srcname": "rPackages.FuzzyStatProb",
+        "status": "unique",
+        "version": "2.0.4"
+      },
+      {
+        "repo": "nix_stable_24_05",
+        "srcname": "rPackages.FuzzyStatProb",
+        "status": "unique",
+        "version": "2.0.4"
+      },
+      {
+        "repo": "nix_stable_24_11",
+        "srcname": "rPackages.FuzzyStatProb",
+        "status": "unique",
+        "version": "2.0.4"
+      },
+      {
+        "repo": "nix_stable_25_05",
+        "srcname": "rPackages.FuzzyStatProb",
+        "status": "unique",
+        "version": "2.0.4"
+      },
+      {
+        "repo": "nix_stable_25_11",
+        "srcname": "rPackages.FuzzyStatProb",
+        "status": "unique",
+        "version": "2.0.4"
+      },
+      {
+        "repo": "nix_stable_26_05",
+        "srcname": "rPackages.FuzzyStatProb",
+        "status": "unique",
+        "version": "2.0.4"
+      },
+      {
+        "repo": "nix_stable_26_11",
+        "srcname": "rPackages.FuzzyStatProb",
+        "status": "unique",
+        "version": "2.0.4"
+      }
+    ],
+    "rogue.json": [
+      {
+        "repo": "alt_p11",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.4"
+      },
+      {
+        "repo": "altsisyphus",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.4"
+      },
+      {
+        "repo": "aur",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.4"
+      },
+      {
+        "repo": "fedora_40",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.5"
+      },
+      {
+        "repo": "fedora_41",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.5"
+      },
+      {
+        "repo": "fedora_42",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.5"
+      },
+      {
+        "repo": "fedora_43",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.5"
+      },
+      {
+        "repo": "fedora_44",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.5"
+      },
+      {
+        "repo": "fedora_45",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.5"
+      },
+      {
+        "repo": "fedora_rawhide",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.5"
+      },
+      {
+        "repo": "gnuguix",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.4"
+      },
+      {
+        "repo": "homebrew",
+        "srcname": "rogue",
+        "status": "newest",
+        "version": "5.4.5a"
+      },
+      {
+        "repo": "libregamewiki",
+        "srcname": "Rogue",
+        "status": "outdated",
+        "version": "5.4.4"
+      },
+      {
+        "repo": "macports",
+        "srcname": "games/rogue",
+        "status": "outdated",
+        "version": "5.4.4"
+      },
+      {
+        "repo": "nix_stable_24_05",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.4"
+      },
+      {
+        "repo": "nix_stable_24_11",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.4"
+      },
+      {
+        "repo": "nix_stable_25_05",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.4"
+      },
+      {
+        "repo": "nix_stable_25_11",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.4"
+      },
+      {
+        "repo": "nix_stable_26_05",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.4"
+      },
+      {
+        "repo": "nix_stable_26_11",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.4"
+      },
+      {
+        "repo": "nix_unstable",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.5"
+      },
+      {
+        "repo": "pld",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.3"
+      },
+      {
+        "repo": "rosa_2019_1",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.5"
+      },
+      {
+        "repo": "rosa_13",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.5"
+      },
+      {
+        "repo": "slackbuilds",
+        "srcname": "games/rogue",
+        "status": "outdated",
+        "version": "5.4.5"
+      },
+      {
+        "repo": "slitaz_i486",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.4"
+      },
+      {
+        "repo": "slitaz_x86_64",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.4"
+      },
+      {
+        "repo": "void_x86_64",
+        "srcname": "rogue",
+        "status": "outdated",
+        "version": "5.4.4"
+      }
+    ],
+    "wesnoth.json": [
+      {
+        "repo": "gnuguix",
+        "srcname": "wesnoth-server",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.14.5"
+      },
+      {
+        "repo": "scoop",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.14.6"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.14.7"
+      },
+      {
+        "repo": "nix_stable_25_11",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.18.5"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.14.9"
+      },
+      {
+        "repo": "pclinuxos",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.18.2"
+      },
+      {
+        "repo": "nix_stable_25_11",
+        "srcname": "wesnoth-devel",
+        "status": "outdated",
+        "version": "1.19.18"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.14.1"
+      },
+      {
+        "repo": "epel_7",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.12.6"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.14.2"
+      },
+      {
+        "repo": "alpine_3_18",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.16.8"
+      },
+      {
+        "repo": "alpine_3_19",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.16.9"
+      },
+      {
+        "repo": "alpine_3_20",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.16.12"
+      },
+      {
+        "repo": "alpine_3_21",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.16.12"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.14.3"
+      },
+      {
+        "repo": "alpine_3_22",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.18.3"
+      },
+      {
+        "repo": "alpine_3_23",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.18.5"
+      },
+      {
+        "repo": "alpine_3_24",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.18.7"
+      },
+      {
+        "repo": "alpine_3_25",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.18.7"
+      },
+      {
+        "repo": "alpine_edge",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.18.7"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.14.4"
+      },
+      {
+        "repo": "alt_p11",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.16.11"
+      },
+      {
+        "repo": "aosc",
+        "srcname": "app-games/wesnoth",
+        "status": "outdated",
+        "version": "1.19.24"
+      },
+      {
+        "repo": "arch",
+        "srcname": "wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "aur",
+        "srcname": "wesnoth-1.12",
+        "status": "legacy",
+        "version": "1.12.6"
+      },
+      {
+        "repo": "aur",
+        "srcname": "wesnoth-1.14",
+        "status": "outdated",
+        "version": "1.14.17"
+      },
+      {
+        "repo": "aur",
+        "srcname": "wesnoth-devel",
+        "status": "devel",
+        "version": "1.19.30"
+      },
+      {
+        "repo": "aur",
+        "srcname": "wesnoth-git",
+        "status": "rolling",
+        "version": "1.17.17.64.gba3e3464559"
+      },
+      {
+        "repo": "chocolatey",
+        "status": "outdated",
+        "version": "1.18.6"
+      },
+      {
+        "repo": "debian_11",
+        "srcname": "wesnoth-1.14",
+        "status": "outdated",
+        "version": "1.14.15"
+      },
+      {
+        "repo": "debian_12",
+        "srcname": "wesnoth-1.16",
+        "status": "outdated",
+        "version": "1.16.9"
+      },
+      {
+        "repo": "exherbo",
+        "srcname": "games-strategy/wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "debian_12_backports",
+        "srcname": "wesnoth-1.18",
+        "status": "outdated",
+        "version": "1.18.5"
+      },
+      {
+        "repo": "debian_13",
+        "srcname": "wesnoth-1.18",
+        "status": "outdated",
+        "version": "1.18.5"
+      },
+      {
+        "repo": "debian_13_backports",
+        "srcname": "wesnoth-1.18",
+        "status": "legacy",
+        "version": "1.18.7"
+      },
+      {
+        "repo": "debian_13_backports",
+        "srcname": "wesnoth-1.18",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "fedora_41",
+        "srcname": "wesnoth",
+        "status": "legacy",
+        "version": "1.18.2"
+      },
+      {
+        "repo": "debian_14",
+        "srcname": "wesnoth-1.18",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "debian_unstable",
+        "srcname": "wesnoth-1.18",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "devuan_4_0",
+        "srcname": "wesnoth-1.14",
+        "status": "outdated",
+        "version": "1.14.15"
+      },
+      {
+        "repo": "devuan_unstable",
+        "srcname": "wesnoth-1.18",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "exherbo",
+        "srcname": "games-strategy/wesnoth",
+        "status": "rolling",
+        "version": "scm"
+      },
+      {
+        "repo": "fedora_40",
+        "srcname": "wesnoth",
+        "status": "legacy",
+        "version": "1.18.0"
+      },
+      {
+        "repo": "fedora_40",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.18.4"
+      },
+      {
+        "repo": "nix_stable_24_05",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.18.0"
+      },
+      {
+        "repo": "fedora_41",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.18.5"
+      },
+      {
+        "repo": "fedora_42",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.19.23"
+      },
+      {
+        "repo": "fedora_42",
+        "srcname": "wesnoth",
+        "status": "legacy",
+        "version": "1.19.10"
+      },
+      {
+        "repo": "fedora_43",
+        "srcname": "wesnoth",
+        "status": "legacy",
+        "version": "1.19.16"
+      },
+      {
+        "repo": "fedora_43",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.19.24"
+      },
+      {
+        "repo": "fedora_44",
+        "srcname": "wesnoth",
+        "status": "legacy",
+        "version": "1.19.21"
+      },
+      {
+        "repo": "fedora_44",
+        "srcname": "wesnoth",
+        "status": "devel",
+        "version": "1.19.30"
+      },
+      {
+        "repo": "fedora_45",
+        "srcname": "wesnoth",
+        "status": "legacy",
+        "version": "1.19.24"
+      },
+      {
+        "repo": "fedora_45",
+        "srcname": "wesnoth",
+        "status": "devel",
+        "version": "1.19.30"
+      },
+      {
+        "repo": "fedora_rawhide",
+        "srcname": "wesnoth",
+        "status": "devel",
+        "version": "1.19.30"
+      },
+      {
+        "repo": "freebsd",
+        "srcname": "games/wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "nix_stable_24_11",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.18.2"
+      },
+      {
+        "repo": "gentoo",
+        "srcname": "games-strategy/wesnoth",
+        "status": "outdated",
+        "version": "1.19.19"
+      },
+      {
+        "repo": "gentoo",
+        "srcname": "games-strategy/wesnoth",
+        "status": "legacy",
+        "version": "1.19.18"
+      },
+      {
+        "repo": "gentoo",
+        "srcname": "games-strategy/wesnoth",
+        "status": "outdated",
+        "version": "1.18.6"
+      },
+      {
+        "repo": "gnuguix",
+        "srcname": "wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "haikuports_master",
+        "srcname": "games-strategy/wesnoth",
+        "status": "outdated",
+        "version": "1.18.7"
+      },
+      {
+        "repo": "homebrew_casks",
+        "srcname": "the-battle-for-wesnoth",
+        "status": "outdated",
+        "version": "1.18.7"
+      },
+      {
+        "repo": "kali_rolling",
+        "srcname": "wesnoth-1.18",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "libregamewiki",
+        "srcname": "The_Battle_for_Wesnoth",
+        "status": "outdated",
+        "version": "1.18"
+      },
+      {
+        "repo": "liguros_stable",
+        "srcname": "games-strategy/wesnoth",
+        "status": "legacy",
+        "version": "1.18.4"
+      },
+      {
+        "repo": "nix_stable_25_05",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.18.5"
+      },
+      {
+        "repo": "liguros_stable",
+        "srcname": "games-strategy/wesnoth",
+        "status": "outdated",
+        "version": "1.18.5"
+      },
+      {
+        "repo": "liguros_develop",
+        "srcname": "games-strategy/wesnoth",
+        "status": "legacy",
+        "version": "1.18.7"
+      },
+      {
+        "repo": "liguros_develop",
+        "srcname": "games-strategy/wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "macports",
+        "srcname": "games/wesnoth",
+        "status": "outdated",
+        "version": "1.18.7"
+      },
+      {
+        "repo": "mageia_10",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.18.6"
+      },
+      {
+        "repo": "mageia_cauldron",
+        "srcname": "wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "manjaro_stable",
+        "srcname": "wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "manjaro_testing",
+        "srcname": "wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "manjaro_unstable",
+        "srcname": "wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "mx_21",
+        "srcname": "wesnoth-1.16",
+        "status": "outdated",
+        "version": "1.16.10"
+      },
+      {
+        "repo": "mx_21_testing",
+        "srcname": "wesnoth-1.16",
+        "status": "outdated",
+        "version": "1.16.8"
+      },
+      {
+        "repo": "nix_stable_26_05",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.18.7"
+      },
+      {
+        "repo": "nix_stable_26_05",
+        "srcname": "wesnoth-devel",
+        "status": "outdated",
+        "version": "1.19.24"
+      },
+      {
+        "repo": "nix_stable_26_11",
+        "srcname": "wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "nix_stable_26_11",
+        "srcname": "wesnoth-devel",
+        "status": "outdated",
+        "version": "1.19.29"
+      },
+      {
+        "repo": "nix_unstable",
+        "srcname": "wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "nix_unstable",
+        "srcname": "wesnoth-devel",
+        "status": "devel",
+        "version": "1.19.30"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.12.4"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.12.5"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.12.6"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.14.11"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.14.12"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.14.13"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.14.14"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.14.15"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.14.16"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "outdated",
+        "version": "1.14.17"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "wesnoth64",
+        "status": "legacy",
+        "version": "1.16"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "wesnoth64",
+        "status": "legacy",
+        "version": "1.16.1"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "wesnoth64",
+        "status": "legacy",
+        "version": "1.16.2"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "wesnoth64",
+        "status": "legacy",
+        "version": "1.16.3"
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "wesnoth64",
+        "status": "outdated",
+        "version": "1.16.5"
+      },
+      {
+        "repo": "openbsd",
+        "srcname": "games/wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "openmandriva_6_0",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.18.4"
+      },
+      {
+        "repo": "slackbuilds",
+        "srcname": "games/wesnoth",
+        "status": "outdated",
+        "version": "1.18.6"
+      },
+      {
+        "repo": "openmandriva_6_0",
+        "srcname": "wesnoth-unstable",
+        "status": "outdated",
+        "version": "1.19.10"
+      },
+      {
+        "repo": "openmandriva_rolling",
+        "srcname": "wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "pkgsrc_2026_2",
+        "srcname": "games/wesnoth",
+        "status": "outdated",
+        "version": "1.18.7"
+      },
+      {
+        "repo": "openmandriva_rolling",
+        "srcname": "wesnoth-unstable",
+        "status": "outdated",
+        "version": "1.19.22"
+      },
+      {
+        "repo": "openmandriva_cooker",
+        "srcname": "wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "openmandriva_cooker",
+        "srcname": "wesnoth-unstable",
+        "status": "outdated",
+        "version": "1.19.22"
+      },
+      {
+        "repo": "opensuse_leap_15_5",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.17.1"
+      },
+      {
+        "repo": "opensuse_leap_15_6",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.17.1"
+      },
+      {
+        "repo": "opensuse_tumbleweed",
+        "srcname": "wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "opensuse_games_tumbleweed",
+        "srcname": "wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "pardus_21",
+        "srcname": "wesnoth-1.14",
+        "status": "outdated",
+        "version": "1.14.15"
+      },
+      {
+        "repo": "parrot",
+        "srcname": "wesnoth-1.18",
+        "status": "outdated",
+        "version": "1.18.5"
+      },
+      {
+        "repo": "pkgsrc_2026_3",
+        "srcname": "games/wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "pkgsrc_current",
+        "srcname": "games/wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "pld",
+        "srcname": "wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "pureos_byzantium",
+        "srcname": "wesnoth-1.14",
+        "status": "outdated",
+        "version": "1.14.15"
+      },
+      {
+        "repo": "pureos_landing",
+        "srcname": "wesnoth-1.18",
+        "status": "outdated",
+        "version": "1.18.5"
+      },
+      {
+        "repo": "raspbian_oldstable",
+        "srcname": "wesnoth-1.14",
+        "status": "legacy",
+        "version": "1.14.17"
+      },
+      {
+        "repo": "raspbian_oldstable",
+        "srcname": "wesnoth-1.16",
+        "status": "outdated",
+        "version": "1.16.9"
+      },
+      {
+        "repo": "raspbian_stable",
+        "srcname": "wesnoth-1.16",
+        "status": "legacy",
+        "version": "1.16.11"
+      },
+      {
+        "repo": "raspbian_stable",
+        "srcname": "wesnoth-1.18",
+        "status": "outdated",
+        "version": "1.18.5"
+      },
+      {
+        "repo": "raspbian_testing",
+        "srcname": "wesnoth-1.16",
+        "status": "legacy",
+        "version": "1.16.11"
+      },
+      {
+        "repo": "raspbian_testing",
+        "srcname": "wesnoth-1.18",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "rosa_2019_1",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.18.0"
+      },
+      {
+        "repo": "rosa_13",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.19.20"
+      },
+      {
+        "repo": "slitaz_i486",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.14.7"
+      },
+      {
+        "repo": "slitaz_x86_64",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.14.7"
+      },
+      {
+        "repo": "solus",
+        "srcname": "wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "t2",
+        "srcname": "wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "tur",
+        "srcname": "wesnoth",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "ubuntu_14_04_backports",
+        "srcname": "wesnoth-1.12",
+        "status": "outdated",
+        "version": "1.12.5"
+      },
+      {
+        "repo": "ubuntu_16_04",
+        "srcname": "wesnoth-1.12",
+        "status": "outdated",
+        "version": "1.12.5"
+      },
+      {
+        "repo": "ubuntu_18_04",
+        "srcname": "wesnoth-1.12",
+        "status": "outdated",
+        "version": "1.12.6"
+      },
+      {
+        "repo": "ubuntu_20_04",
+        "srcname": "wesnoth-1.14",
+        "status": "outdated",
+        "version": "1.14.9"
+      },
+      {
+        "repo": "ubuntu_22_04",
+        "srcname": "wesnoth-1.16",
+        "status": "outdated",
+        "version": "1.16.2"
+      },
+      {
+        "repo": "ubuntu_24_04",
+        "srcname": "wesnoth-1.16",
+        "status": "outdated",
+        "version": "1.16.11"
+      },
+      {
+        "repo": "ubuntu_25_04",
+        "srcname": "wesnoth-1.18",
+        "status": "outdated",
+        "version": "1.18.4"
+      },
+      {
+        "repo": "ubuntu_25_10",
+        "srcname": "wesnoth-1.18",
+        "status": "outdated",
+        "version": "1.18.5"
+      },
+      {
+        "repo": "ubuntu_26_04",
+        "srcname": "wesnoth-1.18",
+        "status": "outdated",
+        "version": "1.18.7"
+      },
+      {
+        "repo": "ubuntu_26_10",
+        "srcname": "wesnoth-1.18",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "ubuntu_27_04",
+        "srcname": "wesnoth-1.18",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "void_x86_64",
+        "srcname": "wesnoth",
+        "status": "outdated",
+        "version": "1.18.5"
+      },
+      {
+        "repo": "wikidata",
+        "srcname": "Q214142",
+        "status": "newest",
+        "version": "1.18.8"
+      },
+      {
+        "repo": "wikidata",
+        "srcname": "Q214142",
+        "status": "outdated",
+        "version": "1.19.23"
+      },
+      {
+        "repo": "gobolinux",
+        "srcname": "Wesnoth",
+        "status": "outdated",
+        "version": "0.8.2",
+        "vulnerable": true
+      },
+      {
+        "repo": "aur",
+        "srcname": "wesnoth-1.0",
+        "status": "legacy",
+        "version": "1.0.2",
+        "vulnerable": true
+      },
+      {
+        "repo": "aur",
+        "srcname": "wesnoth-1.10",
+        "status": "legacy",
+        "version": "1.10.7",
+        "vulnerable": true
+      },
+      {
+        "repo": "aur",
+        "srcname": "wesnoth-1.2",
+        "status": "legacy",
+        "version": "1.2.8",
+        "vulnerable": true
+      },
+      {
+        "repo": "aur",
+        "srcname": "wesnoth-1.4",
+        "status": "legacy",
+        "version": "1.4.7",
+        "vulnerable": true
+      },
+      {
+        "repo": "aur",
+        "srcname": "wesnoth-1.6",
+        "status": "legacy",
+        "version": "1.6.5",
+        "vulnerable": true
+      },
+      {
+        "repo": "aur",
+        "srcname": "wesnoth-1.8",
+        "status": "legacy",
+        "version": "1.8.6",
+        "vulnerable": true
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.10.6",
+        "vulnerable": true
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.10.7",
+        "vulnerable": true
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.12",
+        "vulnerable": true
+      },
+      {
+        "repo": "npackd_stable",
+        "srcname": "BattleForWesnoth",
+        "status": "legacy",
+        "version": "1.12.2",
+        "vulnerable": true
+      },
+      {
+        "repo": "os4depot",
+        "status": "outdated",
+        "version": "1.3.12",
+        "vulnerable": true
+      },
+      {
+        "repo": "os4depot",
+        "status": "outdated",
+        "version": "1.4.7",
+        "vulnerable": true
+      },
+      {
+        "repo": "ubuntu_14_04",
+        "srcname": "wesnoth-1.10",
+        "status": "outdated",
+        "version": "1.10.7",
+        "vulnerable": true
+      }
+    ]
+  },
+  "history": {
+    "events": [
+      {
+        "day": "2026-09-11",
+        "kind": "staging-next",
+        "pr": 560469,
+        "title": "staging-next 2026-09-05"
+      },
+      {
+        "day": "2026-09-28",
+        "kind": "staging-next",
+        "pr": 566094,
+        "title": "staging-next 2026-09-23"
+      },
+      {
+        "day": "2026-10-06",
+        "kind": "counting",
+        "text": "older versions kept beside a newer one aren't outdated"
+      },
+      {
+        "day": "2026-10-06",
+        "kind": "counting",
+        "text": "nixpkgs-update logs read anew: a failed request is an update failure"
+      },
+      {
+        "day": "2026-10-06",
+        "from": "0.11.0",
+        "kind": "nixkeeper",
+        "version": "0.12.0"
+      },
+      {
+        "day": "2026-10-07",
+        "kind": "counting",
+        "text": "versions ordered as Repology orders them: a pre-release before its release"
+      },
+      {
+        "day": "2026-10-07",
+        "from": "0.12.0",
+        "kind": "nixkeeper",
+        "version": "0.13.0"
+      },
+      {
+        "day": "2026-10-08",
+        "from": "0.13.0",
+        "kind": "nixkeeper",
+        "version": "0.14.1"
+      },
+      {
+        "day": "2026-10-09",
+        "kind": "counting",
+        "text": "GitHub releases checked for every package fetched from GitHub: newer ones Repology hasn't seen count as outdated"
+      },
+      {
+        "day": "2026-10-09",
+        "from": "0.14.1",
+        "kind": "nixkeeper",
+        "version": "0.15.0"
+      },
+      {
+        "day": "2026-10-11",
+        "from": "0.15.0",
+        "kind": "nixkeeper",
+        "version": "0.16.0"
+      },
+      {
+        "day": "2026-10-14",
+        "from": "0.16.0",
+        "kind": "nixkeeper",
+        "version": "0.17.0"
+      },
+      {
+        "day": "2026-10-14",
+        "from": "0.17.0",
+        "kind": "nixkeeper",
+        "version": "0.18.0"
+      },
+      {
+        "day": "2026-10-15",
+        "kind": "counting",
+        "text": "kept series: coq's aren't devel variants, and a release kept only beside its own beta (firefox) counts as the main line"
+      },
+      {
+        "day": "2026-10-15",
+        "kind": "counting",
+        "text": "kept series behind in their own series count as outdated (glibmm_2_4 2.66.8, 2.66.10 out)"
+      },
+      {
+        "day": "2026-10-15",
+        "kind": "counting",
+        "text": "one distribution's snapshot of a release isn't a newer version (mintotp 0.3.0, SlackBuilds' 0.3.0.20240120)"
+      },
+      {
+        "day": "2026-10-16",
+        "from": "0.18.0",
+        "kind": "nixkeeper",
+        "version": "0.19.0"
+      },
+      {
+        "day": "2026-10-16",
+        "kind": "staging-next",
+        "pr": 571813,
+        "title": "staging-next 2026-10-08"
+      },
+      {
+        "day": "2026-10-20",
+        "from": "0.19.0",
+        "kind": "nixkeeper",
+        "version": "0.20.0"
+      },
+      {
+        "day": "2026-10-21",
+        "from": "0.20.0",
+        "kind": "nixkeeper",
+        "version": "0.21.0"
+      },
+      {
+        "day": "2026-10-23",
+        "from": "0.21.0",
+        "kind": "nixkeeper",
+        "version": "0.22.0"
+      },
+      {
+        "day": "2026-11-02",
+        "kind": "staging-next",
+        "pr": 582199,
+        "title": "cocogitto: un-vendor libgit2 and libz, enable __structuredAttrs"
+      },
+      {
+        "day": "2026-11-07",
+        "kind": "staging-next",
+        "pr": 580394,
+        "title": "staging-next 2026-10-29"
+      },
+      {
+        "day": "2026-11-20",
+        "kind": "counting",
+        "text": "a failed update the bot no longer tries again, on a package that isn't outdated, isn't an update failure"
+      },
+      {
+        "day": "2026-11-23",
+        "kind": "counting",
+        "text": "an update script that finds no version to update to, on a package that isn't outdated, isn't an update failure"
+      },
+      {
+        "day": "2026-11-23",
+        "kind": "staging-next",
+        "pr": 588926,
+        "title": "staging-next 2026-11-16"
+      },
+      {
+        "day": "2026-11-29",
+        "from": "0.22.0",
+        "kind": "nixkeeper",
+        "version": "0.23.0"
+      },
+      {
+        "day": "2026-12-07",
+        "from": "0.23.0",
+        "kind": "nixkeeper",
+        "version": "0.24.0"
+      },
+      {
+        "day": "2026-12-12",
+        "kind": "staging-next",
+        "pr": 597473,
+        "title": "staging-next 2026-12-04 (not a full one)"
+      }
+    ],
+    "fixed": [
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "bot",
+        "name": "immich",
+        "since": "2026-12-06T00:00:00+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "bot",
+        "name": "libxcb-render-util",
+        "since": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "family": "134bb45d",
+        "kind": "bot",
+        "name": "nixf",
+        "since": "2026-12-06T00:00:00+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "bot",
+        "name": "noise-repellent",
+        "since": "2026-11-26T00:00:00+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "build",
+        "name": "pa-dlna",
+        "since": "2026-12-10T00:07:13+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "bot",
+        "name": "playit",
+        "since": "2026-12-11T00:00:00+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "bot",
+        "name": "postgresql15Packages.postgis",
+        "since": "2026-11-13T00:00:00+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "bot",
+        "name": "python313Packages.base58",
+        "since": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "bot",
+        "name": "python313Packages.basiciw",
+        "since": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "bot",
+        "name": "python313Packages.bthome-ble",
+        "since": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "bot",
+        "name": "python313Packages.flask-allowed-hosts",
+        "since": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "build",
+        "name": "python313Packages.funsor",
+        "since": "2026-12-09T23:17:06+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "bot",
+        "name": "python313Packages.pyfaup-rs",
+        "since": "2026-12-06T00:00:00+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "bot",
+        "name": "python313Packages.rpds-py",
+        "since": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "bot",
+        "name": "python313Packages.univers",
+        "since": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "bot",
+        "name": "python313Packages.watchdog-gevent",
+        "since": "2026-12-05T00:00:00+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "bot",
+        "name": "rockstarlang",
+        "since": "2026-11-02T00:00:00+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "build",
+        "name": "rtk",
+        "since": "2026-12-08T19:44:00+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "bot",
+        "name": "solanum",
+        "since": "2026-12-07T00:00:00+00:00"
+      },
+      {
+        "at": "2026-12-16T18:16:31.549800+00:00",
+        "kind": "bot",
+        "name": "spirv-headers",
+        "since": "2026-11-12T00:00:00+00:00"
+      }
+    ],
+    "points": [
+      {
+        "broken": 641,
+        "buildFailures": 873,
+        "day": "2026-11-17",
+        "failed": 5332,
+        "outdated": 10636,
+        "tracked": 48737,
+        "updateFailures": 4637,
+        "vulnerable": 651
+      },
+      {
+        "broken": 643,
+        "buildFailures": 876,
+        "day": "2026-11-18",
+        "failed": 5363,
+        "outdated": 10267,
+        "tracked": 48851,
+        "updateFailures": 4657,
+        "vulnerable": 637
+      },
+      {
+        "broken": 642,
+        "buildFailures": 861,
+        "day": "2026-11-19",
+        "failed": 5383,
+        "outdated": 10645,
+        "tracked": 48824,
+        "updateFailures": 4688,
+        "vulnerable": 662
+      },
+      {
+        "broken": 641,
+        "buildFailures": 801,
+        "day": "2026-11-20",
+        "failed": 5236,
+        "outdated": 10497,
+        "tracked": 48875,
+        "updateFailures": 4582,
+        "vulnerable": 655
+      },
+      {
+        "broken": 642,
+        "buildFailures": 825,
+        "day": "2026-11-21",
+        "failed": 5267,
+        "outdated": 10177,
+        "tracked": 48947,
+        "updateFailures": 4588,
+        "vulnerable": 665
+      },
+      {
+        "broken": 640,
+        "buildFailures": 792,
+        "day": "2026-11-22",
+        "failed": 5245,
+        "outdated": 10337,
+        "tracked": 48892,
+        "updateFailures": 4597,
+        "vulnerable": 662
+      },
+      {
+        "broken": 640,
+        "buildFailures": 761,
+        "day": "2026-11-23",
+        "failed": 4877,
+        "outdated": 10618,
+        "tracked": 48871,
+        "updateFailures": 4247,
+        "vulnerable": 658
+      },
+      {
+        "broken": 640,
+        "buildFailures": 818,
+        "day": "2026-11-24",
+        "failed": 4937,
+        "outdated": 10841,
+        "tracked": 48873,
+        "updateFailures": 4268,
+        "vulnerable": 658
+      },
+      {
+        "broken": 640,
+        "buildFailures": 775,
+        "day": "2026-11-25",
+        "failed": 4945,
+        "outdated": 11089,
+        "tracked": 48873,
+        "updateFailures": 4311,
+        "vulnerable": 677
+      },
+      {
+        "broken": 640,
+        "buildFailures": 746,
+        "day": "2026-11-26",
+        "failed": 4921,
+        "outdated": 11269,
+        "tracked": 48871,
+        "updateFailures": 4309,
+        "vulnerable": 685
+      },
+      {
+        "broken": 640,
+        "buildFailures": 743,
+        "day": "2026-11-27",
+        "failed": 4920,
+        "outdated": 11399,
+        "tracked": 48844,
+        "updateFailures": 4311,
+        "vulnerable": 698
+      },
+      {
+        "broken": 642,
+        "buildFailures": 693,
+        "day": "2026-11-28",
+        "failed": 4898,
+        "outdated": 10201,
+        "tracked": 48959,
+        "updateFailures": 4325,
+        "vulnerable": 655
+      },
+      {
+        "broken": 651,
+        "buildFailures": 696,
+        "day": "2026-11-29",
+        "failed": 4875,
+        "outdated": 10113,
+        "tracked": 49022,
+        "updateFailures": 4303,
+        "vulnerable": 653
+      },
+      {
+        "broken": 651,
+        "buildFailures": 693,
+        "day": "2026-11-30",
+        "failed": 4855,
+        "outdated": 10339,
+        "tracked": 49006,
+        "updateFailures": 4289,
+        "vulnerable": 656
+      },
+      {
+        "broken": 651,
+        "buildFailures": 689,
+        "day": "2026-12-01",
+        "failed": 4871,
+        "outdated": 10766,
+        "tracked": 49005,
+        "updateFailures": 4307,
+        "vulnerable": 816
+      },
+      {
+        "broken": 684,
+        "buildFailures": 679,
+        "day": "2026-12-02",
+        "failed": 4912,
+        "outdated": 10617,
+        "tracked": 49123,
+        "updateFailures": 4356,
+        "vulnerable": 1053
+      },
+      {
+        "broken": 684,
+        "buildFailures": 688,
+        "day": "2026-12-03",
+        "failed": 4930,
+        "outdated": 10941,
+        "tracked": 49131,
+        "updateFailures": 4365,
+        "vulnerable": 679
+      },
+      {
+        "broken": 684,
+        "buildFailures": 697,
+        "day": "2026-12-04",
+        "failed": 4940,
+        "outdated": 11152,
+        "tracked": 49122,
+        "updateFailures": 4362,
+        "vulnerable": 679
+      },
+      {
+        "broken": 684,
+        "buildFailures": 702,
+        "day": "2026-12-05",
+        "failed": 4942,
+        "outdated": 11298,
+        "tracked": 49122,
+        "updateFailures": 4356,
+        "vulnerable": 680
+      },
+      {
+        "broken": 681,
+        "buildFailures": 680,
+        "day": "2026-12-06",
+        "failed": 4905,
+        "outdated": 11587,
+        "tracked": 49095,
+        "updateFailures": 4340,
+        "vulnerable": 679
+      },
+      {
+        "broken": 681,
+        "buildFailures": 635,
+        "day": "2026-12-07",
+        "failed": 4854,
+        "outdated": 11570,
+        "tracked": 49096,
+        "updateFailures": 4328,
+        "vulnerable": 672
+      },
+      {
+        "broken": 681,
+        "buildFailures": 662,
+        "day": "2026-12-08",
+        "failed": 4840,
+        "outdated": 11682,
+        "tracked": 49096,
+        "updateFailures": 4295,
+        "vulnerable": 714
+      },
+      {
+        "broken": 648,
+        "buildFailures": 672,
+        "day": "2026-12-09",
+        "failed": 4850,
+        "outdated": 11177,
+        "tracked": 49064,
+        "updateFailures": 4295,
+        "vulnerable": 706
+      },
+      {
+        "broken": 644,
+        "buildFailures": 683,
+        "day": "2026-12-10",
+        "failed": 4836,
+        "outdated": 11106,
+        "tracked": 49054,
+        "updateFailures": 4274,
+        "vulnerable": 694
+      },
+      {
+        "broken": 1299,
+        "buildFailures": 684,
+        "day": "2026-12-11",
+        "failed": 4838,
+        "outdated": 11003,
+        "tracked": 49097,
+        "updateFailures": 4271,
+        "vulnerable": 709
+      },
+      {
+        "broken": 1299,
+        "buildFailures": 658,
+        "day": "2026-12-12",
+        "failed": 4791,
+        "outdated": 11203,
+        "tracked": 49092,
+        "updateFailures": 4259,
+        "vulnerable": 755
+      },
+      {
+        "broken": 1293,
+        "buildFailures": 667,
+        "day": "2026-12-13",
+        "failed": 4777,
+        "outdated": 10955,
+        "tracked": 49039,
+        "updateFailures": 4242,
+        "vulnerable": 743
+      },
+      {
+        "broken": 1288,
+        "buildFailures": 668,
+        "day": "2026-12-14",
+        "failed": 4777,
+        "outdated": 11134,
+        "tracked": 49018,
+        "updateFailures": 4243,
+        "vulnerable": 743
+      },
+      {
+        "broken": 1278,
+        "buildFailures": 658,
+        "day": "2026-12-15",
+        "failed": 4790,
+        "outdated": 11374,
+        "tracked": 49032,
+        "updateFailures": 4257,
+        "vulnerable": 719
+      },
+      {
+        "broken": 1280,
+        "buildFailures": 644,
+        "day": "2026-12-16",
+        "failed": 4784,
+        "outdated": 11164,
+        "tracked": 49007,
+        "updateFailures": 4262,
+        "vulnerable": 707
+      }
+    ]
+  },
+  "index": {
+    "allPackages": true,
+    "blockers": {
+      "count": 232,
+      "packages": 746,
+      "stagingNext": {
+        "count": 31,
+        "eval": 1832969,
+        "evaluatedAt": "2026-12-16T20:36:49Z",
+        "packages": 92,
+        "top": [
+          ["crubit-0-unstable-2026-09-09", false, 10, 11],
+          ["pylint", true, 9, 9],
+          ["wasmtime", true, 8, 8],
+          ["python313Packages.langchain-openai", true, 7, 7],
+          ["gnustep-base", true, 6, 7],
+          ["python313Packages.pytest-test-utils", true, 6, 6],
+          ["libsecret", true, 5, 5],
+          ["python313Packages.typecode-libmagic", true, 5, 5]
+        ]
+      },
+      "top": [
+        ["dotnet-stage0-sdk-wrapped-10.0.115", false, 124, 151],
+        ["dotnet-stage0-vmr-8.0.34", false, 79, 88],
+        ["notmuch", true, 16, 18],
+        ["haskellPackages.hasql-mapping", true, 15, 45],
+        ["haskellPackages.hydra-kernel", true, 15, 45],
+        ["python313Packages.pytest-check", true, 15, 16],
+        ["haskellPackages.fin", true, 14, 41],
+        ["haskellPackages.changeset", true, 13, 39]
+      ]
+    },
+    "causes": {
+      "bot": {
+        "build": 687,
+        "buildBackend": 159,
+        "dependency": 356,
+        "hash": 51,
+        "noLog": 95,
+        "other": 339,
+        "patch": 461,
+        "pyprojectBound": 77,
+        "pythonBounds": 140,
+        "request": 2,
+        "source": 956,
+        "tests": 203,
+        "unavailable": 288,
+        "updateScript": 448
+      },
+      "builds": [
+        {
+          "about": "kernel drivers",
+          "count": 43,
+          "key": "5d33b03c83",
+          "line": "chipsec_km.c:897:9: error: implicit declaration of function \u2018wrmsr_on_cpu\u2019; did you mean \u2018wrmsr_on_cpus\u2019? [-Wimplicit-function-declaration]",
+          "reason": "compile",
+          "signature": "<file>: error: implicit declaration of function '\u2026'; did you mean '\u2026'? [-Wimplicit-function-declaration]",
+          "title": "Kernel driver vs. a newer kernel's API"
+        },
+        {
+          "count": 16,
+          "key": "05220358c0",
+          "line": "cbmbasic.c:7665:30: error: use of undeclared identifier 'bool'",
+          "reason": "compile",
+          "signature": "<file>: error: use of undeclared identifier '\u2026'"
+        },
+        {
+          "about": "compiler",
+          "count": 10,
+          "key": "5332b8281c",
+          "line": "usr.sbin/acme-client/main.c:74:25: error: implicit declaration of function 'explicit_bzero' [-Wimplicit-function-declaration]",
+          "reason": "compile",
+          "signature": "<file>: error: implicit declaration of function '\u2026' [-Wimplicit-function-declaration]",
+          "title": "Implicit function declarations (C23 by default)"
+        },
+        {
+          "about": "dependency",
+          "count": 9,
+          "key": "9204d4b907",
+          "line": "/nix/store/l1s6gkxp0kfjnhj9q39jvcw23wki0nip-glibc-2.44-79-dev/include/asm/ptrace.h:268:9: error: unknown type name '__u128'; did you mean '__u32'?",
+          "reason": "compile",
+          "signature": "<store>/<file>: error: unknown type name '\u2026'; did you mean '\u2026'?",
+          "title": "Errors in glibc's files"
+        },
+        {
+          "about": "dependency",
+          "count": 8,
+          "key": "2ba90c743d",
+          "line": "/nix/store/ar0ac2cmr4h111880nynmgm8dm1rl21p-libcxx-22.1.6+apple-sdk-27.0/include/c++/v1/__configuration/availability.h:204:4: error: \"The selected platform is no longer supported by libc++.\" [-Werror,",
+          "reason": "compile",
+          "signature": "<store>/<file>: error: '\u2026' [-Werror,",
+          "title": "Errors in libcxx's files"
+        },
+        {
+          "count": 7,
+          "key": "aeda8c8e23",
+          "line": "error: failed to run custom build command for `tikv-jemalloc-sys v0.5.4+5.3.0-patched`",
+          "reason": "other",
+          "signature": "error: failed to run custom build command for '\u2026'"
+        },
+        {
+          "count": 5,
+          "key": "4fb2185519",
+          "line": "/build/source/os_dep/linux/usb_intf.c:359:17: error: 'struct usb_driver' has no member named 'drvwrap'",
+          "reason": "compile",
+          "signature": "<file>: error: '\u2026' has no member named '\u2026'"
+        },
+        {
+          "count": 5,
+          "key": "97552e9df3",
+          "line": "../src/overview.cpp:213:13: error: 'id' was not declared in this scope; did you mean 'hide'?",
+          "reason": "compile",
+          "signature": "<file>: error: '\u2026' was not declared in this scope; did you mean '\u2026'?"
+        }
+      ],
+      "groups": 18,
+      "packages": 138
+    },
+    "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+    "close": {
+      "bot": 111,
+      "init": 55,
+      "prs": 137
+    },
+    "fixed": {
+      "bot": {
+        "count": 368,
+        "newest": [
+          [
+            "imgproxy",
+            "2026-12-16T18:16:31.549800+00:00",
+            null,
+            null,
+            null,
+            "2026-09-28T00:00:00+00:00"
+          ],
+          [
+            "pgagroal",
+            "2026-12-16T12:16:45.062488+00:00",
+            null,
+            null,
+            null,
+            "2026-09-28T00:00:00+00:00"
+          ],
+          [
+            "scaleway-cli",
+            "2026-12-16T12:16:45.062488+00:00",
+            null,
+            null,
+            null,
+            "2026-09-28T00:00:00+00:00"
+          ],
+          [
+            "antora",
+            "2026-12-16T00:16:46.929967+00:00",
+            null,
+            null,
+            null,
+            "2026-09-28T00:00:00+00:00"
+          ],
+          [
+            "marktext",
+            "2026-12-16T00:16:46.929967+00:00",
+            null,
+            null,
+            null,
+            "2026-09-28T00:00:00+00:00"
+          ],
+          [
+            "qucs-s",
+            "2026-12-15T21:16:41.309781+00:00",
+            null,
+            null,
+            null,
+            "2026-09-28T00:00:00+00:00"
+          ],
+          [
+            "python313Packages.bayespy",
+            "2026-12-15T12:16:41.051265+00:00",
+            null,
+            null,
+            null,
+            "2026-09-28T00:00:00+00:00"
+          ],
+          [
+            "vault-tasks",
+            "2026-12-15T09:16:45.441281+00:00",
+            null,
+            null,
+            null,
+            "2026-09-28T00:00:00+00:00"
+          ]
+        ]
+      },
+      "build": {
+        "count": 241,
+        "newest": [
+          [
+            "glances",
+            "2026-12-15T15:16:53.642314+00:00",
+            null,
+            null,
+            {
+              "author": "r-ryantm",
+              "likely": true,
+              "mergedBy": "onny",
+              "pr": 594728
+            },
+            "2026-02-24T04:25:58+00:00"
+          ],
+          [
+            "s3fs",
+            "2026-12-15T15:16:53.642314+00:00",
+            null,
+            null,
+            {
+              "author": "r-ryantm",
+              "likely": true,
+              "mergedBy": "mattpolzin",
+              "pr": 601742
+            },
+            "2026-05-23T04:28:46+00:00"
+          ],
+          [
+            "mathemagix",
+            "2026-12-16T15:16:32.193139+00:00",
+            null,
+            null,
+            null,
+            "2026-09-14T08:51:43+00:00"
+          ],
+          [
+            "rojo",
+            "2026-12-12T09:16:28.782042+00:00",
+            null,
+            null,
+            null,
+            "2026-09-14T08:51:48+00:00"
+          ],
+          [
+            "pdi",
+            "2026-12-12T06:16:32.768203+00:00",
+            null,
+            null,
+            {
+              "author": "imnotpoz",
+              "likely": true,
+              "mergedBy": "GaetanLepage",
+              "pr": 600633
+            },
+            "2026-09-16T17:30:06+00:00"
+          ],
+          [
+            "brewtarget",
+            "2026-12-12T09:16:28.782042+00:00",
+            null,
+            null,
+            null,
+            "2026-09-28T18:09:03+00:00"
+          ],
+          [
+            "bicep",
+            "2026-12-16T15:16:32.193139+00:00",
+            null,
+            null,
+            null,
+            "2026-10-14T18:56:15+00:00"
+          ],
+          [
+            "python313Packages.devpi-web",
+            "2026-12-14T06:16:25.793843+00:00",
+            null,
+            null,
+            null,
+            "2026-10-14T18:53:50+00:00"
+          ]
+        ]
+      },
+      "days": 7,
+      "update": {
+        "count": 2308,
+        "newest": [
+          [
+            "vassal",
+            "2026-12-15T15:16:53.642314+00:00",
+            "3.8.0",
+            "3.8.4",
+            null,
+            "2026-10-04T16:08:20.681069+00:00"
+          ],
+          [
+            "vengi-tools",
+            "2026-12-15T15:16:53.642314+00:00",
+            "0.4.0",
+            "0.7.1",
+            null,
+            "2026-10-04T16:08:20.681069+00:00"
+          ],
+          [
+            "cyclone",
+            "2026-12-16T12:16:45.062488+00:00",
+            "0.9.3",
+            "0.9.4",
+            {
+              "author": "r-ryantm",
+              "mergedBy": "nixpkgs-ci",
+              "pr": 602041
+            },
+            "2026-10-05T15:29:57.616989+00:00"
+          ],
+          [
+            "duplicity",
+            "2026-12-16T12:16:45.062488+00:00",
+            "3.0.7",
+            "3.2.2",
+            {
+              "author": "corngood",
+              "mergedBy": "corngood",
+              "pr": 586336
+            },
+            "2026-10-05T15:29:57.616989+00:00"
+          ],
+          [
+            "libhdhomerun",
+            "2026-12-16T12:16:45.062488+00:00",
+            "20250506",
+            "20261212",
+            {
+              "author": "r-ryantm",
+              "mergedBy": "nixpkgs-ci",
+              "pr": 501936
+            },
+            "2026-10-05T15:29:57.616989+00:00"
+          ],
+          [
+            "maa-assistant-arknights",
+            "2026-12-16T12:16:45.062488+00:00",
+            "5.24.2",
+            "6.23.4",
+            {
+              "author": "wangl-cc",
+              "mergedBy": "keenanweaver",
+              "pr": 575756
+            },
+            "2026-10-05T15:29:57.616989+00:00"
+          ],
+          [
+            "ocamlPackages.ppx_deriving",
+            "2026-12-16T12:16:45.062488+00:00",
+            "6.1.1",
+            "6.2.0",
+            null,
+            "2026-10-05T15:29:57.616989+00:00"
+          ],
+          [
+            "python313Packages.django-cte",
+            "2026-12-16T12:16:45.062488+00:00",
+            "3.0.0",
+            "5.0.1",
+            {
+              "author": "r-ryantm",
+              "mergedBy": "FliegendeWurst",
+              "pr": 561212
+            },
+            "2026-10-05T15:29:57.616989+00:00"
+          ]
+        ]
+      }
+    },
+    "highlights": {
+      "failing": {
+        "count": 644,
+        "newest": [
+          ["openvswitch-dpdk", "2026-12-16T00:42:50+00:00", "f"],
+          ["python313Packages.daft", "2026-12-15T16:09:36+00:00", "f"],
+          ["liberaforms", "2026-12-14T22:40:17+00:00", "f"],
+          ["frama-c-gui", "2026-12-14T22:38:10+00:00", "f"],
+          ["python313Packages.nats-py", "2026-12-14T22:28:40+00:00", "f"],
+          ["python313Packages.tinygrad", "2026-12-14T22:25:27+00:00", "f"],
+          ["welle-io", "2026-12-14T06:48:04+00:00", "f"],
+          ["python313Packages.torchrl", "2026-12-13T23:39:57+00:00", "f"]
+        ],
+        "oldest": [
+          ["tauon", "2023-06-08T13:55:44+00:00", "f"],
+          ["quickwit", "2023-11-17T14:24:59+00:00", "f"],
+          ["keeperrl", "2024-12-21T09:25:23+00:00", "f"],
+          ["remarkable-toolchain", "2025-01-19T11:00:30+00:00", "f"],
+          ["remarkable2-toolchain", "2025-01-20T05:18:22+00:00", "f"],
+          ["linuxKernel.packages.linux_6_1.universal-pidff", "2025-02-06T15:20:07+00:00", "f"],
+          ["obitools3", "2025-05-16T06:01:30+00:00", "f"],
+          ["python313Packages.python-prctl", "2025-05-16T10:28:21+00:00", "f"]
+        ]
+      },
+      "outdated": {
+        "count": 11164,
+        "newest": [
+          ["autobrr", "2026-12-16T18:16:31.549800+00:00", "o"],
+          ["bazecor", "2026-12-16T18:16:31.549800+00:00", "o"],
+          ["betteralign", "2026-12-16T18:16:31.549800+00:00", "o"],
+          ["bind", "2026-12-16T18:16:31.549800+00:00", "o"],
+          ["cgreen", "2026-12-16T18:16:31.549800+00:00", "o"],
+          ["claude-monitor", "2026-12-16T18:16:31.549800+00:00", "o"],
+          ["cohomcalg", "2026-12-16T18:16:31.549800+00:00", "o"],
+          ["cqlsh-rs", "2026-12-16T18:16:31.549800+00:00", "o"]
+        ],
+        "oldest": [
+          ["stepmania", "2026-09-30T06:32:57.699202+00:00", "o"],
+          ["anarch", "2026-10-02T21:12:02.420637+00:00", "o"],
+          ["zaparoo", "2026-10-04T13:20:01.223885+00:00", "o"],
+          ["tracy", "2026-10-04T16:08:20.681069+00:00", "o"],
+          ["unityhub", "2026-10-04T16:08:20.681069+00:00", "o"],
+          ["vanilla-wiiu", "2026-10-04T16:08:20.681069+00:00", "o"],
+          ["vdrift", "2026-10-04T16:08:20.681069+00:00", "o"],
+          ["wibo", "2026-10-04T16:08:20.681069+00:00", "o"]
+        ]
+      },
+      "updateFailing": {
+        "count": 4262,
+        "newest": [
+          ["caelestia-shell", "2026-12-16T00:00:00+00:00", "f"],
+          ["codex", "2026-12-16T00:00:00+00:00", "f"],
+          ["ethtool", "2026-12-16T00:00:00+00:00", "f"],
+          ["graphest", "2026-12-16T00:00:00+00:00", "f"],
+          ["home-assistant-custom-components.moonraker", "2026-12-16T00:00:00+00:00", "f"],
+          ["ioquake3", "2026-12-16T00:00:00+00:00", "fv"],
+          ["jameica", "2026-12-16T00:00:00+00:00", "f"],
+          ["kilo", "2026-12-16T00:00:00+00:00", "f"]
+        ],
+        "oldest": [
+          ["csound-manual", "2026-01-11T00:00:00+00:00", "f"],
+          [
+            "mopsa",
+            "2026-01-20T00:00:00+00:00",
+            "f",
+            {
+              "label": "mopsa",
+              "more": 1
+            }
+          ],
+          ["ocamlPackages.ocaml_libvirt", "2026-01-20T00:00:00+00:00", "f"],
+          ["s-tar", "2026-02-11T00:00:00+00:00", "f"],
+          ["screen-pipe", "2026-03-02T00:00:00+00:00", "f"],
+          ["espeak-classic", "2026-05-27T00:00:00+00:00", "f"],
+          ["ocamlPackages.rio", "2026-07-06T00:00:00+00:00", "f"],
+          ["ocamlPackages.lablgtk3", "2026-08-11T00:00:00+00:00", "f"]
+        ]
+      }
+    },
+    "merge": {
+      "maintainers": 933,
+      "over90": 194,
+      "prs": 1259
+    },
+    "numbers": {
+      "behind": 757,
+      "blocked": 1483,
+      "builds": 217792,
+      "failing": 2584,
+      "unfinished": 68,
+      "unmaintained": 13093,
+      "upstream": {
+        "archived": 813,
+        "gone": 47,
+        "moved": 182,
+        "renamed": 43
+      }
+    },
+    "profiles": {
+      "akkuPackages": {
+        "link": "https://github.com/NixOS/nixpkgs/tree/master/pkgs/tools/package-management/akku",
+        "name": "Akku",
+        "short": "Akku import",
+        "updatedBy": "the Akku index import (update.sh)"
+      },
+      "azure-cli-extensions": {
+        "link": "https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/az/azure-cli",
+        "name": "Azure CLI extensions",
+        "short": "extensions-tool",
+        "updatedBy": "the extension index import (extensions-tool.py)"
+      },
+      "chickenPackages_5": {
+        "link": "https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/compilers/chicken/common/update.sh",
+        "name": "CHICKEN 5",
+        "short": "egg import",
+        "updatedBy": "the egg import (update.sh 5)"
+      },
+      "chickenPackages_6": {
+        "link": "https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/compilers/chicken/common/update.sh",
+        "name": "CHICKEN 6",
+        "short": "egg import",
+        "updatedBy": "the egg import (update.sh 6)"
+      },
+      "emacsPackages": {
+        "link": "https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/editors/emacs/elisp-packages",
+        "name": "Emacs",
+        "short": "ELPA/MELPA",
+        "updatedBy": "the ELPA, NonGNU ELPA and MELPA update scripts"
+      },
+      "gnomeExtensions": {
+        "link": "https://github.com/NixOS/nixpkgs/tree/master/pkgs/desktops/gnome/extensions",
+        "name": "GNOME Shell extensions",
+        "short": "extensions import",
+        "updatedBy": "the extensions.gnome.org import (update-extensions.py)"
+      },
+      "haskellPackages": {
+        "branch": "haskell-updates",
+        "link": "https://github.com/NixOS/nixpkgs/tree/master/maintainers/scripts/haskell/regenerate-hackage-packages.sh",
+        "name": "Haskell",
+        "short": "hackage2nix",
+        "updatedBy": "hackage2nix, on the haskell-updates branch"
+      },
+      "rPackages": {
+        "link": "https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/r-modules",
+        "name": "R",
+        "short": "CRAN import",
+        "updatedBy": "the CRAN and Bioconductor import (generate-r-packages.R)"
+      },
+      "rubyPackages": {
+        "link": "https://github.com/NixOS/nixpkgs/tree/master/maintainers/scripts/update-ruby-packages",
+        "name": "Ruby gems",
+        "short": "gem import",
+        "updatedBy": "the gem set import (update-ruby-packages)"
+      },
+      "sbclPackages": {
+        "link": "https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/lisp-modules",
+        "name": "Common Lisp",
+        "short": "Quicklisp import",
+        "updatedBy": "the Quicklisp import (ql-import.lisp)"
+      },
+      "texlivePackages": {
+        "link": "https://github.com/NixOS/nixpkgs/tree/master/pkgs/tools/typesetting/tex/texlive/UPGRADING.md",
+        "name": "TeX Live",
+        "short": "TeX Live snapshot",
+        "updatedBy": "a snapshot of TeX Live's package database (tlpdb.nix)"
+      },
+      "typstPackages": {
+        "link": "https://github.com/NixOS/nixpkgs/tree/master/maintainers/scripts/update-typst-packages.py",
+        "name": "Typst",
+        "short": "Typst Universe import",
+        "updatedBy": "the Typst Universe import (update-typst-packages.py)"
+      }
+    },
+    "sources": {
+      "branch:haskell-updates": {
+        "at": "2026-12-16T04:15:18+00:00",
+        "eval": 1832844,
+        "jobs": 8868,
+        "used": true
+      },
+      "branch:staging-next": {
+        "at": "2026-12-16T21:15:14+00:00",
+        "eval": 1832969,
+        "evaluatedAt": "2026-12-16T20:36:49Z",
+        "jobs": 196280,
+        "used": true
+      },
+      "cran": {
+        "annotation": 928,
+        "at": "2026-12-16T16:15:41+00:00",
+        "bioc": 2385,
+        "biocVersion": "3.23",
+        "cran": 26088,
+        "experiment": 434,
+        "used": true
+      },
+      "emacs": {
+        "at": "2026-12-16T16:15:41+00:00",
+        "gnu": 517,
+        "melpa": 6368,
+        "melpaStable": 3520,
+        "nongnu": 295,
+        "used": true
+      },
+      "hydra": {
+        "at": "2026-12-16T16:15:13+00:00",
+        "eval": 1832956,
+        "used": true
+      },
+      "nixpkgs": {
+        "revision": "0e38b80e89954d74990f056730ca713b6d95cdd6",
+        "used": true
+      },
+      "osv": {
+        "advisories": 451,
+        "at": "2026-12-16T21:15:16+00:00",
+        "packages": 240,
+        "used": true
+      },
+      "prs": {
+        "at": "2026-12-16T21:20:40+00:00",
+        "issues": 9946,
+        "merged": 303,
+        "prs": 13603,
+        "staging": 391,
+        "used": true
+      },
+      "queue": {
+        "at": "2026-12-16T18:14:01+00:00",
+        "cycleDays": 10.5,
+        "used": true
+      },
+      "registries": {
+        "at": "2026-12-16T16:15:41+00:00",
+        "crates.io": 218,
+        "rubygems": 428,
+        "used": true
+      },
+      "releases": {
+        "at": "2026-12-16T16:15:41+00:00",
+        "elsewhere": 1505,
+        "packages": 35661,
+        "pins": 5088,
+        "used": true
+      },
+      "sets": {
+        "akkuPackages": 437,
+        "at": "2026-12-16T16:15:41+00:00",
+        "azure-cli-extensions": 233,
+        "chickenPackages_5": 641,
+        "chickenPackages_6": 363,
+        "gnomeExtensions": 3539,
+        "used": true
+      },
+      "stackage": {
+        "at": "2026-12-16T16:15:41+00:00",
+        "nixpkgs": "nightly-2026-09-13",
+        "packages": 3555,
+        "snapshot": "nightly-2026-12-16",
+        "used": true
+      },
+      "tracker": {
+        "at": "2026-12-16T21:15:16+00:00",
+        "packages": 2482,
+        "release": "26.11",
+        "suggestions": 6563,
+        "used": true
+      },
+      "typst": {
+        "at": "2026-12-16T16:15:41+00:00",
+        "packages": 1847,
+        "used": true
+      },
+      "updates": {
+        "at": "2026-12-16T18:17:50+00:00",
+        "pending": 32,
+        "used": true
+      },
+      "versions": {
+        "at": "2026-12-16T16:15:41+00:00",
+        "projects": 121306,
+        "used": true
+      }
+    },
+    "verdicts": 1,
+    "version": "0.24.0"
+  },
+  "rows": [
+    {
+      "attrs": ["allegro", "allegro4"],
+      "builds": [
+        {
+          "attr": "allegro",
+          "build": 356962567,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "allegro-4.4.3.1",
+          "status": "ok",
+          "system": "x86_64-linux",
+          "version": "4.4.3.1"
+        },
+        {
+          "attr": "allegro",
+          "build": 356962566,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "allegro-4.4.3.1",
+          "status": "ok",
+          "system": "aarch64-linux",
+          "version": "4.4.3.1"
+        },
+        {
+          "attr": "allegro4",
+          "build": 356962569,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "allegro-4.4.3.1",
+          "status": "ok",
+          "system": "x86_64-linux",
+          "version": "4.4.3.1"
+        },
+        {
+          "attr": "allegro4",
+          "build": 356962568,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "allegro-4.4.3.1",
+          "status": "ok",
+          "system": "aarch64-linux",
+          "version": "4.4.3.1"
+        }
+      ],
+      "countedAt": "2026-12-16T21:16:34.467688+00:00",
+      "dataFile": "allegro4.json",
+      "devel": false,
+      "homepage": "https://liballeg.org/",
+      "lists": ["gaming"],
+      "maintainers": ["7c6f434c"],
+      "name": "allegro",
+      "nixStatus": "newest",
+      "nixVersion": "4.4.3.1",
+      "nixVulnerable": false,
+      "openIssues": 0,
+      "openPRs": 0,
+      "otherPRs": [
+        {
+          "number": 579243,
+          "title": "treewide: convert rec to finalAttrs"
+        }
+      ],
+      "platforms": {
+        "darwin": false,
+        "linux": true
+      },
+      "project": "allegro4",
+      "queued": {
+        "by": "2026-12-21",
+        "candidates": [["5.2.11.3", "https://github.com/liballeg/allegro5/releases"]]
+      },
+      "recentFixes": [
+        {
+          "at": "2026-12-01T00:16:28.814097+00:00",
+          "kind": "bot",
+          "since": "2026-10-03T00:00:00+00:00"
+        }
+      ],
+      "refVersion": "4.4.3.1",
+      "repoCount": 74,
+      "repologyCheckedAt": "2026-12-11T00:00:00+00:00",
+      "searchShowsMore": ["pr"],
+      "searchTerm": "allegro",
+      "source": "https://github.com/NixOS/nixpkgs/blob/0e38b80e89954d74990f056730ca713b6d95cdd6/pkgs/by-name/al/allegro4/package.nix#L74",
+      "teams": ["Gaming"],
+      "teamsByList": ["Gaming"],
+      "update": {
+        "attr": "allegro",
+        "date": "2026-12-10",
+        "excerpt": ["Derivation file opts-out of auto-updates"],
+        "from": "4.4.3.1",
+        "log": "https://nixpkgs-update-logs.nixos.org/allegro/2026-12-10.log",
+        "outcome": "skipped",
+        "parser": 5,
+        "to": "5.2.11.3",
+        "was": "4.4.3.1"
+      },
+      "updateFailure": false,
+      "upstream": {
+        "checkedAt": "2026-12-16T00:16:46.929967+00:00",
+        "community": true,
+        "label": "liballeg/allegro5 tags",
+        "newer": false,
+        "repo": "liballeg/allegro5",
+        "rule": "85b0a7ccd14b",
+        "url": "https://github.com/liballeg/allegro5/tags",
+        "version": "4.4.3.1"
+      }
+    },
+    {
+      "attrs": ["androidenv.androidPkgs.all.packages.ndk.v30_0_16138531-rc3"],
+      "builds": [],
+      "countedAt": "2026-12-16T21:16:34.467688+00:00",
+      "dataFile": "unlisted_androidenv.androidPkgs.all.packages.ndk.v30_0_16138531-rc3.json",
+      "devel": false,
+      "homepage": "https://developer.android.com/tools",
+      "lists": [],
+      "maintainers": ["RossComputerGuy", "numinit", "johnrtitor", "adrian-gierakowski", "hadilq"],
+      "name": "androidenv.androidPkgs.all.packages.ndk.v30_0_16138531-rc3",
+      "nixStatus": "unlisted",
+      "nixVersion": "30.0.16138531-rc3",
+      "nixVulnerable": false,
+      "nonTeamMaintainers": [],
+      "onlyNixpkgs": true,
+      "openIssues": 0,
+      "openPRs": 0,
+      "platforms": {
+        "darwin": true,
+        "linux": true
+      },
+      "project": null,
+      "refVersion": null,
+      "repoCount": 0,
+      "searchTerm": "androidenv.androidPkgs.all.packages.ndk.v30_0_16138531-rc3",
+      "source": "https://github.com/NixOS/nixpkgs/blob/0e38b80e89954d74990f056730ca713b6d95cdd6/pkgs/development/mobile/androidenv/default.nix#L36",
+      "teams": ["Android"],
+      "unfree": true,
+      "update": null,
+      "updateFailure": false
+    },
+    {
+      "attrs": ["bitwarden-menu"],
+      "builds": [
+        {
+          "attr": "bitwarden-menu",
+          "build": 356967464,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "bitwarden-menu-0.6.0",
+          "status": "ok",
+          "system": "x86_64-linux",
+          "version": "0.6.0"
+        },
+        {
+          "attr": "bitwarden-menu",
+          "build": 356967476,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "bitwarden-menu-0.6.0",
+          "status": "ok",
+          "system": "aarch64-linux",
+          "version": "0.6.0"
+        },
+        {
+          "attr": "bitwarden-menu",
+          "build": 356967460,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "bitwarden-menu-0.6.0",
+          "status": "ok",
+          "system": "aarch64-darwin",
+          "version": "0.6.0"
+        }
+      ],
+      "countedAt": "2026-12-16T21:16:34.467688+00:00",
+      "dataFile": "bitwarden-menu.json",
+      "devel": false,
+      "homepage": "https://github.com/firecat53/bitwarden-menu",
+      "lists": [],
+      "maintainers": ["Aman9das"],
+      "name": "bitwarden-menu",
+      "nixStatus": "newest",
+      "nixVersion": "0.6.0",
+      "nixVulnerable": false,
+      "openIssues": 0,
+      "openPRs": 1,
+      "platforms": {
+        "darwin": true,
+        "linux": true
+      },
+      "project": "bitwarden-menu",
+      "queued": {
+        "by": "2026-12-26",
+        "script": true
+      },
+      "refVersion": "0.6.0",
+      "repoCount": 7,
+      "repologyCheckedAt": "2026-12-11T00:00:00+00:00",
+      "searchTerm": "bitwarden-menu",
+      "source": "https://github.com/NixOS/nixpkgs/blob/0e38b80e89954d74990f056730ca713b6d95cdd6/pkgs/by-name/bi/bitwarden-menu/package.nix#L32",
+      "update": {
+        "attr": "bitwarden-menu",
+        "date": "2026-12-16",
+        "from": "0",
+        "log": "https://nixpkgs-update-logs.nixos.org/bitwarden-menu/2026-12-16.log",
+        "outcome": "noChange",
+        "parser": 5,
+        "to": "1",
+        "was": "bitwarden-menu-0.6.0"
+      },
+      "updateFailure": false
+    },
+    {
+      "attrs": ["bookorbit"],
+      "builds": [
+        {
+          "attr": "bookorbit",
+          "build": 356967886,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "bookorbit-3.10.0",
+          "status": "ok",
+          "system": "x86_64-linux",
+          "version": "3.10.0"
+        },
+        {
+          "attr": "bookorbit",
+          "build": 356967876,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "bookorbit-3.10.0",
+          "status": "ok",
+          "system": "aarch64-linux",
+          "version": "3.10.0"
+        },
+        {
+          "attr": "bookorbit",
+          "build": 356967883,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "bookorbit-3.10.0",
+          "status": "ok",
+          "system": "aarch64-darwin",
+          "version": "3.10.0"
+        }
+      ],
+      "countedAt": "2026-12-16T21:16:34.467688+00:00",
+      "dataFile": "bookorbit.json",
+      "devel": false,
+      "homepage": "https://github.com/bookorbit/bookorbit",
+      "lists": [],
+      "maintainers": ["iv-nn"],
+      "name": "bookorbit",
+      "nixStatus": "unique",
+      "nixVersion": "3.10.0",
+      "nixVulnerable": false,
+      "onlyNixpkgs": true,
+      "openIssues": 0,
+      "openPR": {
+        "base": "master",
+        "draft": false,
+        "facts": {
+          "behind": "3.13.0",
+          "blocksBot": "2026-12-22"
+        },
+        "from": "3.10.0",
+        "number": 600080,
+        "title": "bookorbit: 3.10.0 -> 3.12.0",
+        "to": "3.12.0",
+        "url": "https://github.com/NixOS/nixpkgs/pull/600080"
+      },
+      "openPRs": 1,
+      "outdatedSince": "2026-12-13T06:16:32.275142+00:00",
+      "platforms": {
+        "darwin": true,
+        "linux": true
+      },
+      "project": "bookorbit",
+      "queued": {
+        "by": "2026-12-22",
+        "candidates": [["3.12.0", "https://github.com/bookorbit/bookorbit/releases"]],
+        "script": true
+      },
+      "recentFixes": [
+        {
+          "at": "2026-12-09T06:16:12.178194+00:00",
+          "author": "dstengele",
+          "from": "3.9.0",
+          "kind": "update",
+          "mergedBy": "pbsds",
+          "pr": 594647,
+          "since": "2026-11-29T06:16:23.446613+00:00",
+          "to": "3.10.0"
+        },
+        {
+          "at": "2026-11-26T18:16:20.744365+00:00",
+          "author": "r-ryantm",
+          "from": "3.8.0",
+          "kind": "update",
+          "mergedBy": "nixpkgs-ci",
+          "pr": 591023,
+          "since": "2026-11-21T21:16:19.363836+00:00",
+          "to": "3.9.0"
+        },
+        {
+          "at": "2026-11-23T15:16:26.380817+00:00",
+          "kind": "build",
+          "since": "2026-11-20T16:06:23+00:00"
+        }
+      ],
+      "refVersion": "3.13.0",
+      "repoCount": 1,
+      "repologyCheckedAt": "2026-12-11T00:00:00+00:00",
+      "repologyVerdict": {
+        "status": "unique"
+      },
+      "searchShowsMore": ["pr"],
+      "searchTerm": "bookorbit",
+      "source": "https://github.com/NixOS/nixpkgs/blob/0e38b80e89954d74990f056730ca713b6d95cdd6/pkgs/by-name/bo/bookorbit/package.nix#L138",
+      "update": {
+        "attr": "bookorbit",
+        "date": "2026-12-11",
+        "excerpt": [
+          "nix_update.errors.UpdateError: failed to retrieve hash when trying to update bookorbit.pnpmDeps",
+          "--- nix stderr (last 20 lines) ---",
+          "\"sideEffectsCache\": false,"
+        ],
+        "failedBecause": "updateScript",
+        "from": "3.10.0",
+        "log": "https://nixpkgs-update-logs.nixos.org/bookorbit/2026-12-11.log",
+        "outcome": "failed",
+        "parser": 5,
+        "to": "3.12.0",
+        "was": "3.10.0"
+      },
+      "updateFailingSince": "2026-12-11T00:00:00+00:00",
+      "updateFailure": true,
+      "upstream": {
+        "checkedAt": "2026-12-16T00:00:00+00:00",
+        "digest": "releases",
+        "inferred": true,
+        "label": "bookorbit/bookorbit releases",
+        "newer": true,
+        "repo": "bookorbit/bookorbit",
+        "url": "https://github.com/bookorbit/bookorbit/releases",
+        "version": "3.13.0"
+      }
+    },
+    {
+      "attrs": ["chez-srfi"],
+      "builds": [
+        {
+          "attr": "chez-srfi",
+          "build": 356970514,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "chez-srfi-1.1",
+          "status": "ok",
+          "system": "x86_64-linux",
+          "version": "1.1"
+        },
+        {
+          "attr": "chez-srfi",
+          "build": 356970507,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "chez-srfi-1.1",
+          "status": "ok",
+          "system": "aarch64-linux",
+          "version": "1.1"
+        },
+        {
+          "attr": "chez-srfi",
+          "build": 356970505,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "chez-srfi-1.1",
+          "status": "ok",
+          "system": "aarch64-darwin",
+          "version": "1.1"
+        }
+      ],
+      "countedAt": "2026-12-16T21:16:34.467688+00:00",
+      "dataFile": "chez-srfi.json",
+      "devel": false,
+      "homepage": "https://github.com/fedeinthemix/chez-srfi/",
+      "lists": [],
+      "maintainers": [],
+      "name": "chez-srfi",
+      "nixStatus": "outdated",
+      "nixVersion": "1.1",
+      "nixVulnerable": false,
+      "openIssues": 0,
+      "openPRs": 0,
+      "outdatedSince": "2026-10-05T15:29:57.616989+00:00",
+      "platforms": null,
+      "project": "chez-srfi",
+      "queued": {
+        "by": "2026-12-24",
+        "candidates": [["1.2", "https://repology.org/project/chez-srfi/versions"]]
+      },
+      "refVersion": "1.2",
+      "repoCount": 30,
+      "repologyCheckedAt": "2026-12-16T00:00:00+00:00",
+      "searchShowsMore": ["pr"],
+      "searchTerm": "chez-srfi",
+      "source": "https://github.com/NixOS/nixpkgs/blob/0e38b80e89954d74990f056730ca713b6d95cdd6/pkgs/by-name/ch/chez-srfi/package.nix#L29",
+      "update": {
+        "attr": "chez-srfi",
+        "date": "2026-12-13",
+        "excerpt": [
+          "curl: (22) The requested URL returned error: 404",
+          "Warning: Problem (retrying all errors). Retrying in 1 second. 3 retries left.",
+          "0      0   0      0   0      0      0      0                              0"
+        ],
+        "failedBecause": "source",
+        "from": "1.1",
+        "log": "https://nixpkgs-update-logs.nixos.org/chez-srfi/2026-12-13.log",
+        "outcome": "failed",
+        "parser": 5,
+        "to": "1.2",
+        "was": "1.1"
+      },
+      "updateFailingSince": "2026-10-06T00:00:00+00:00",
+      "updateFailure": true
+    },
+    {
+      "attrs": ["chickenPackages_5.chickenEggs.generics"],
+      "builds": [
+        {
+          "attr": "chickenPackages_5.chickenEggs.generics",
+          "build": 356971076,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "chicken-generics-2.0.3",
+          "status": "ok",
+          "system": "x86_64-linux",
+          "version": "2.0.3"
+        },
+        {
+          "attr": "chickenPackages_5.chickenEggs.generics",
+          "build": 356971077,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "chicken-generics-2.0.3",
+          "status": "ok",
+          "system": "aarch64-linux",
+          "version": "2.0.3"
+        },
+        {
+          "attr": "chickenPackages_5.chickenEggs.generics",
+          "build": 356971079,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "chicken-generics-2.0.3",
+          "status": "ok",
+          "system": "aarch64-darwin",
+          "version": "2.0.3"
+        }
+      ],
+      "dataFile": "chicken_generics.json",
+      "devel": false,
+      "feed": {
+        "name": "CHICKEN 5 eggs",
+        "url": "https://wiki.call-cc.org/eggref/5/generics",
+        "version": "2.0.3"
+      },
+      "homepage": "https://wiki.call-cc.org/eggref/5/generics",
+      "lists": [],
+      "maintainers": ["corngood", "nagy", "konst-aa", "Xophmeister"],
+      "name": "chickenPackages_5.chickenEggs.generics",
+      "nixStatus": "newest",
+      "nixVersion": "2.0.3",
+      "nixVulnerable": false,
+      "onlyNixpkgs": true,
+      "platforms": {
+        "darwin": true,
+        "linux": true
+      },
+      "project": "chicken:generics",
+      "refVersion": "2.0.3",
+      "repoCount": 6,
+      "repologyCheckedAt": "2026-12-11T00:00:00+00:00",
+      "repologyVerdict": {
+        "newest": "2.0.3",
+        "status": "unique"
+      },
+      "searchTerm": "chickenPackages_5.chickenEggs.generics",
+      "set": "chickenPackages_5",
+      "source": "https://github.com/NixOS/nixpkgs/blob/0e38b80e89954d74990f056730ca713b6d95cdd6/pkgs/development/compilers/chicken/common/default.nix#L130",
+      "update": null,
+      "updateFailure": false
+    },
+    {
+      "attrs": ["haskellPackages.Gleam"],
+      "brokenOn": ["aarch64-darwin", "aarch64-linux", "x86_64-linux"],
+      "builds": [],
+      "dataFile": "haskell_gleam.json",
+      "devel": false,
+      "homepage": "https://hackage.haskell.org/package/Gleam",
+      "lists": [],
+      "maintainers": [],
+      "markedBroken": true,
+      "name": "haskellPackages.Gleam",
+      "nixStatus": "newest",
+      "nixVersion": "0.1.1.0",
+      "nixVulnerable": false,
+      "platforms": {
+        "darwin": true,
+        "linux": true
+      },
+      "project": "haskell:gleam",
+      "refVersion": "0.1.1.0",
+      "repoCount": 7,
+      "repologyCheckedAt": "2026-12-12T00:00:00+00:00",
+      "searchTerm": "haskellPackages.Gleam",
+      "set": "haskellPackages",
+      "source": "https://github.com/NixOS/nixpkgs/blob/0e38b80e89954d74990f056730ca713b6d95cdd6/pkgs/development/haskell-modules/hackage-packages.nix#L16566",
+      "update": null,
+      "updateFailure": false
+    },
+    {
+      "attrs": ["i3altlayout"],
+      "builds": [
+        {
+          "attr": "i3altlayout",
+          "blockedBy": [
+            {
+              "name": "python313Packages.easyprocess",
+              "row": true
+            }
+          ],
+          "build": 357020675,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "lastSuccess": "2026-12-10T05:25:13+00:00",
+          "lastSuccessBuild": 356903274,
+          "lastSuccessName": "i3altlayout-0.3",
+          "lastSuccessVersion": "0.3",
+          "name": "i3altlayout-0.3",
+          "status": "dependency",
+          "system": "x86_64-linux",
+          "version": "0.3"
+        },
+        {
+          "attr": "i3altlayout",
+          "build": 357020524,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "i3altlayout-0.3",
+          "status": "ok",
+          "system": "aarch64-linux",
+          "version": "0.3"
+        }
+      ],
+      "countedAt": "2026-12-16T21:16:34.467688+00:00",
+      "dataFile": "i3altlayout.json",
+      "devel": false,
+      "homepage": "https://github.com/deadc0de6/i3altlayout",
+      "lists": [],
+      "maintainers": ["magnetophon"],
+      "name": "i3altlayout",
+      "nixStatus": "outdated",
+      "nixVersion": "0.3",
+      "nixVulnerable": false,
+      "openIssues": 0,
+      "openPR": {
+        "base": "master",
+        "draft": true,
+        "from": "0.3",
+        "number": 281959,
+        "title": "i3altlayout: 0.3 -> 1.1.5",
+        "to": "1.1.5",
+        "url": "https://github.com/NixOS/nixpkgs/pull/281959"
+      },
+      "openPRs": 1,
+      "outdatedSince": "2026-10-05T15:29:57.616989+00:00",
+      "platforms": {
+        "darwin": false,
+        "linux": true
+      },
+      "project": "i3altlayout",
+      "queued": {
+        "by": "2026-12-17",
+        "candidates": [
+          ["1.1.5", "https://github.com/deadc0de6/i3altlayout/releases"],
+          ["1.1.2", "https://repology.org/project/i3altlayout/versions"]
+        ],
+        "script": true
+      },
+      "refVersion": "1.1.2",
+      "repoCount": 7,
+      "repologyCheckedAt": "2026-12-16T00:00:00+00:00",
+      "searchTerm": "i3altlayout",
+      "source": "https://github.com/NixOS/nixpkgs/blob/0e38b80e89954d74990f056730ca713b6d95cdd6/pkgs/by-name/i3/i3altlayout/package.nix#L34",
+      "update": {
+        "attr": "i3altlayout",
+        "date": "2026-12-07",
+        "from": "0.3",
+        "log": "https://nixpkgs-update-logs.nixos.org/i3altlayout/2026-12-07.log",
+        "outcome": "branchExists",
+        "parser": 5,
+        "to": "1.1.5",
+        "was": "0.3"
+      },
+      "updateFailure": false
+    },
+    {
+      "attrs": ["libssh2"],
+      "builds": [
+        {
+          "attr": "libssh2",
+          "build": 357029935,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "libssh2-1.11.1",
+          "status": "ok",
+          "system": "x86_64-linux",
+          "version": "1.11.1"
+        },
+        {
+          "attr": "libssh2",
+          "build": 357029934,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "libssh2-1.11.1",
+          "status": "ok",
+          "system": "aarch64-linux",
+          "version": "1.11.1"
+        },
+        {
+          "attr": "libssh2",
+          "build": 357029932,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "libssh2-1.11.1",
+          "status": "ok",
+          "system": "aarch64-darwin",
+          "version": "1.11.1"
+        }
+      ],
+      "countedAt": "2026-12-16T21:16:34.467688+00:00",
+      "dataFile": "libssh2.json",
+      "devel": false,
+      "homepage": "https://www.libssh2.org",
+      "lists": ["crypto"],
+      "maintainers": [],
+      "name": "libssh2",
+      "nixStatus": "newest",
+      "nixVersion": "1.11.1",
+      "nixVulnerable": true,
+      "openIssues": 1,
+      "openPRs": 1,
+      "otherPRs": [
+        {
+          "number": 413275,
+          "title": "libssh2: build with cmake to generate cmake files"
+        }
+      ],
+      "platforms": {
+        "darwin": true,
+        "linux": true
+      },
+      "project": "libssh2",
+      "refVersion": "1.11.1",
+      "repoCount": 150,
+      "repologyCheckedAt": "2026-12-13T00:00:00+00:00",
+      "searchTerm": "libssh2",
+      "source": "https://github.com/NixOS/nixpkgs/blob/0e38b80e89954d74990f056730ca713b6d95cdd6/pkgs/by-name/li/libssh2/package.nix#L132",
+      "update": null,
+      "updateFailure": false,
+      "vulnerabilities": [
+        {
+          "github": "https://github.com/NixOS/nixpkgs/issues/532920",
+          "id": "CVE-2026-55200",
+          "issue": "NIXPKGS-2026-1940",
+          "releases": {
+            "release-26.05": "unknown",
+            "release-26.11": "patched"
+          },
+          "score": 9.2,
+          "severity": "critical",
+          "source": "tracker",
+          "summary": "libssh2 - Out-of-Bounds Write via Unchecked packet_length in transport.c",
+          "verdict": "patched"
+        },
+        {
+          "github": "https://github.com/NixOS/nixpkgs/issues/533226",
+          "id": "CVE-2025-15661",
+          "issue": "NIXPKGS-2026-1953",
+          "releases": {
+            "release-26.05": "unknown",
+            "release-26.11": "patched"
+          },
+          "score": 8.3,
+          "severity": "high",
+          "source": "tracker",
+          "summary": "libssh2 - Heap Buffer Over-read via sftp_symlink() in sftp.c",
+          "verdict": "patched"
+        },
+        {
+          "github": "https://github.com/NixOS/nixpkgs/issues/532920",
+          "id": "CVE-2026-55199",
+          "issue": "NIXPKGS-2026-1940",
+          "releases": {
+            "release-26.05": "unknown",
+            "release-26.11": "patched"
+          },
+          "score": 8.2,
+          "severity": "high",
+          "source": "tracker",
+          "summary": "libssh2 - Pre-Authentication DoS via SSH_MSG_EXT_INFO Handler",
+          "verdict": "patched"
+        },
+        {
+          "github": "https://github.com/NixOS/nixpkgs/issues/537002",
+          "id": "CVE-2026-58050",
+          "issue": "NIXPKGS-2026-2024",
+          "releases": {
+            "release-25.11": "affected",
+            "release-26.05": "affected",
+            "release-26.11": "patched"
+          },
+          "score": 8.3,
+          "severity": "high",
+          "source": "tracker",
+          "summary": "libssh2 - Integer Overflow in publickey Subsystem Attribute Allocation",
+          "verdict": "patched"
+        },
+        {
+          "github": "https://github.com/NixOS/nixpkgs/issues/537001",
+          "id": "CVE-2026-58051",
+          "issue": "NIXPKGS-2026-2023",
+          "releases": {
+            "release-25.11": "affected",
+            "release-26.05": "affected",
+            "release-26.11": "patched"
+          },
+          "score": 8.3,
+          "severity": "high",
+          "source": "tracker",
+          "summary": "libssh2 - Free of Uninitialized Pointer in publickey List Cleanup",
+          "verdict": "patched"
+        },
+        {
+          "github": "https://github.com/NixOS/nixpkgs/issues/545668",
+          "id": "CVE-2026-66032",
+          "issue": "NIXPKGS-2026-2272",
+          "releases": {
+            "release-26.05": "unknown",
+            "release-26.11": "patched"
+          },
+          "score": 8.7,
+          "severity": "high",
+          "source": "tracker",
+          "summary": "libssh2 Double-Free Heap Corruption via sftp_open()",
+          "verdict": "patched"
+        },
+        {
+          "github": "https://github.com/NixOS/nixpkgs/issues/545668",
+          "id": "CVE-2026-66033",
+          "issue": "NIXPKGS-2026-2272",
+          "releases": {
+            "release-26.05": "unknown",
+            "release-26.11": "patched"
+          },
+          "score": 8.7,
+          "severity": "high",
+          "source": "tracker",
+          "summary": "libssh2 Integer Underflow DoS via AES-GCM Cipher Negotiation",
+          "verdict": "patched"
+        },
+        {
+          "github": "https://github.com/NixOS/nixpkgs/issues/545668",
+          "id": "CVE-2026-66034",
+          "issue": "NIXPKGS-2026-2272",
+          "releases": {
+            "release-26.05": "unknown",
+            "release-26.11": "patched"
+          },
+          "score": 7.7,
+          "severity": "high",
+          "source": "tracker",
+          "summary": "libssh2 Heap Out-of-Bounds Read via publickey subsystem",
+          "verdict": "patched"
+        },
+        {
+          "github": "https://github.com/NixOS/nixpkgs/issues/545668",
+          "id": "CVE-2026-66035",
+          "issue": "NIXPKGS-2026-2272",
+          "releases": {
+            "release-26.05": "unknown",
+            "release-26.11": "patched"
+          },
+          "score": 7.7,
+          "severity": "high",
+          "source": "tracker",
+          "summary": "libssh2 Heap Buffer Overflow via ETM Cipher Negotiation",
+          "verdict": "patched"
+        },
+        {
+          "github": "https://github.com/NixOS/nixpkgs/issues/515848",
+          "id": "CVE-2026-7598",
+          "issue": "NIXPKGS-2026-1366",
+          "releases": {
+            "release-25.11": "unknown",
+            "release-26.11": "patched"
+          },
+          "score": 7.3,
+          "severity": "high",
+          "source": "tracker",
+          "summary": "libssh2 userauth.c userauth_password integer overflow",
+          "verdict": "patched"
+        }
+      ]
+    },
+    {
+      "attrs": ["opentyrian"],
+      "builds": [],
+      "countedAt": "2026-12-16T21:16:34.467688+00:00",
+      "dataFile": "opentyrian.json",
+      "devel": false,
+      "homepage": "https://github.com/opentyrian/opentyrian",
+      "lists": ["maintained", "gaming"],
+      "maintainers": ["iedame", "keenanweaver"],
+      "name": "opentyrian",
+      "nixStatus": "newest",
+      "nixVersion": "2.1.20260913",
+      "nixVulnerable": false,
+      "openIssues": 0,
+      "openPRs": 0,
+      "platforms": {
+        "darwin": true,
+        "linux": true
+      },
+      "project": "opentyrian",
+      "queued": {
+        "by": "2026-12-21",
+        "script": true
+      },
+      "refVersion": "2.1.20260913",
+      "repoCount": 59,
+      "repologyCheckedAt": "2026-12-13T00:00:00+00:00",
+      "searchTerm": "opentyrian",
+      "source": "https://github.com/NixOS/nixpkgs/blob/0e38b80e89954d74990f056730ca713b6d95cdd6/pkgs/by-name/op/opentyrian/package.nix#L62",
+      "teams": ["Gaming"],
+      "teamsByList": ["Gaming"],
+      "unfree": true,
+      "update": {
+        "attr": "opentyrian",
+        "date": "2026-12-10",
+        "from": "0",
+        "log": "https://nixpkgs-update-logs.nixos.org/opentyrian/2026-12-10.log",
+        "outcome": "noChange",
+        "parser": 5,
+        "to": "1",
+        "was": "opentyrian-2.1.20260913"
+      },
+      "updateFailure": false,
+      "upstream": {
+        "checkedAt": "2026-12-16T00:00:00+00:00",
+        "digest": "releases",
+        "inferred": true,
+        "label": "opentyrian/opentyrian releases",
+        "newer": false,
+        "repo": "opentyrian/opentyrian",
+        "url": "https://github.com/opentyrian/opentyrian/releases",
+        "version": "2.1.20260913"
+      }
+    },
+    {
+      "attrs": ["python313Packages.bodhi-client", "python314Packages.bodhi-client"],
+      "builds": [
+        {
+          "attr": "python313Packages.bodhi-client",
+          "build": 357400246,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "python3.13-bodhi-client-26.11.0",
+          "status": "ok",
+          "system": "x86_64-linux"
+        },
+        {
+          "attr": "python313Packages.bodhi-client",
+          "build": 357400253,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "python3.13-bodhi-client-26.11.0",
+          "status": "ok",
+          "system": "aarch64-linux"
+        },
+        {
+          "attr": "python313Packages.bodhi-client",
+          "build": 357400260,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "failedBecause": "other",
+          "failedExcerpt": "Running phase: pythonMetadataCheckPhase\nExecuting pythonMetadataCheckPhase\n/nix/store/rvym1w8frvign32376ixlcqvf73m4j5k-python-metadata-check-hook.sh/nix-support/setup-hook: line 24: /nix/store/liznzg76cc387nhszz034aihbqmc0g71-python3-3.13.18-env/bin/python3.13: No such file ",
+          "failedLog": "https://build-logs.nixkeeper.com/python313Packages.bodhi-client/2026-12-13T1415-aarch64-darwin-357400260.log",
+          "lastSuccess": "2026-12-12T05:32:29+00:00",
+          "lastSuccessBuild": 357080987,
+          "lastSuccessName": "python3.13-bodhi-client-26.11.0",
+          "name": "python3.13-bodhi-client-26.11.0",
+          "status": "failed",
+          "system": "aarch64-darwin"
+        },
+        {
+          "attr": "python314Packages.bodhi-client",
+          "build": 357400872,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "python3.14-bodhi-client-26.11.0",
+          "status": "ok",
+          "system": "x86_64-linux"
+        },
+        {
+          "attr": "python314Packages.bodhi-client",
+          "build": 357400874,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "python3.14-bodhi-client-26.11.0",
+          "status": "ok",
+          "system": "aarch64-linux"
+        },
+        {
+          "attr": "python314Packages.bodhi-client",
+          "build": 357400873,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "python3.14-bodhi-client-26.11.0",
+          "status": "ok",
+          "system": "aarch64-darwin"
+        }
+      ],
+      "countedAt": "2026-12-16T21:16:34.467688+00:00",
+      "dataFile": "python_bodhi-client.json",
+      "devel": false,
+      "failingSince": "2026-12-12T05:32:29+00:00",
+      "homepage": "https://github.com/fedora-infra/bodhi",
+      "lists": [],
+      "maintainers": ["katexochen"],
+      "name": "python313Packages.bodhi-client",
+      "nixStatus": "newest",
+      "nixVersion": "26.11.0",
+      "nixVulnerable": false,
+      "openIssues": 0,
+      "openPRs": 0,
+      "platforms": {
+        "darwin": true,
+        "linux": true
+      },
+      "project": "python:bodhi-client",
+      "queued": {
+        "by": "2026-12-17",
+        "script": true
+      },
+      "recentFixes": [
+        {
+          "at": "2026-11-18T09:16:29.886483+00:00",
+          "author": "r-ryantm",
+          "from": "26.4.0",
+          "kind": "update",
+          "mergedBy": "katexochen",
+          "pr": 588291,
+          "since": "2026-11-07T18:16:26.466743+00:00",
+          "to": "26.11.0"
+        }
+      ],
+      "refVersion": "26.11.0",
+      "repoCount": 2,
+      "repologyCheckedAt": "2026-12-14T00:00:00+00:00",
+      "searchTerm": "python3Packages.bodhi-client",
+      "source": "https://github.com/NixOS/nixpkgs/blob/0e38b80e89954d74990f056730ca713b6d95cdd6/pkgs/development/python-modules/bodhi-client/default.nix#L39",
+      "update": {
+        "attr": "python313Packages.bodhi-client",
+        "date": "2026-12-06",
+        "from": "0",
+        "log": "https://nixpkgs-update-logs.nixos.org/python3Packages.bodhi-client/2026-12-06.log",
+        "outcome": "noChange",
+        "parser": 5,
+        "to": "1",
+        "was": "python3.14-bodhi-client-26.11.0"
+      },
+      "updateFailure": false
+    },
+    {
+      "attrs": ["python313Packages.pyls-flake8", "python314Packages.pyls-flake8"],
+      "builds": [
+        {
+          "attr": "python313Packages.pyls-flake8",
+          "build": 357099148,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "python3.13-pyls-flake8-0.4.0",
+          "status": "ok",
+          "system": "x86_64-linux"
+        },
+        {
+          "attr": "python313Packages.pyls-flake8",
+          "build": 357099159,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "python3.13-pyls-flake8-0.4.0",
+          "status": "ok",
+          "system": "aarch64-linux"
+        },
+        {
+          "attr": "python313Packages.pyls-flake8",
+          "build": 357099145,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "python3.13-pyls-flake8-0.4.0",
+          "status": "ok",
+          "system": "aarch64-darwin"
+        },
+        {
+          "attr": "python314Packages.pyls-flake8",
+          "build": 357133253,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "python3.14-pyls-flake8-0.4.0",
+          "status": "ok",
+          "system": "x86_64-linux"
+        },
+        {
+          "attr": "python314Packages.pyls-flake8",
+          "build": 357133254,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "python3.14-pyls-flake8-0.4.0",
+          "status": "ok",
+          "system": "aarch64-linux"
+        },
+        {
+          "attr": "python314Packages.pyls-flake8",
+          "build": 357133246,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "python3.14-pyls-flake8-0.4.0",
+          "status": "ok",
+          "system": "aarch64-darwin"
+        }
+      ],
+      "countedAt": "2026-12-16T21:16:34.467688+00:00",
+      "dataFile": "python_pyls-flake8.json",
+      "devel": false,
+      "dropPR": {
+        "number": 466565,
+        "proposed": "no activity since 2026-06-06",
+        "title": "python3Packages.pyls-flake8: drop"
+      },
+      "homepage": "https://github.com/emanspeaks/pyls-flake8",
+      "lists": [],
+      "maintainers": ["cpcloud"],
+      "name": "python313Packages.pyls-flake8",
+      "nixStatus": "newest",
+      "nixVersion": "0.4.0",
+      "nixVulnerable": false,
+      "openIssues": 0,
+      "openPRs": 1,
+      "otherPRs": [
+        {
+          "kind": "drop",
+          "number": 466565,
+          "proposed": "no activity since 2026-06-06",
+          "title": "python3Packages.pyls-flake8: drop"
+        }
+      ],
+      "platforms": {
+        "darwin": true,
+        "linux": true
+      },
+      "project": "python:pyls-flake8",
+      "queued": {
+        "by": "2026-12-21",
+        "script": true
+      },
+      "refVersion": "0.4.0",
+      "repoCount": 8,
+      "repologyCheckedAt": "2026-12-14T00:00:00+00:00",
+      "searchTerm": "python3Packages.pyls-flake8",
+      "source": "https://github.com/NixOS/nixpkgs/blob/0e38b80e89954d74990f056730ca713b6d95cdd6/pkgs/development/python-modules/pyls-flake8/default.nix#L28",
+      "update": {
+        "attr": "python313Packages.pyls-flake8",
+        "date": "2026-12-10",
+        "from": "0",
+        "log": "https://nixpkgs-update-logs.nixos.org/python3Packages.pyls-flake8/2026-12-10.log",
+        "outcome": "noChange",
+        "parser": 5,
+        "to": "1",
+        "was": "python3.14-pyls-flake8-0.4.0"
+      },
+      "updateFailure": false,
+      "upstreamRepo": {
+        "archived": true,
+        "repo": "emanspeaks/pyls-flake8"
+      }
+    },
+    {
+      "archived": true,
+      "attrs": ["rPackages.FuzzyStatProb"],
+      "brokenOn": ["aarch64-darwin", "aarch64-linux", "x86_64-linux"],
+      "builds": [],
+      "dataFile": "r_fuzzystatprob.json",
+      "devel": false,
+      "homepage": "https://cran.r-project.org/web/packages/FuzzyStatProb/",
+      "lists": [],
+      "maintainers": [],
+      "markedBroken": true,
+      "name": "rPackages.FuzzyStatProb",
+      "nixStatus": "unique",
+      "nixVersion": "2.0.4",
+      "nixVulnerable": false,
+      "onlyNixpkgs": true,
+      "platforms": {
+        "darwin": true,
+        "linux": true
+      },
+      "project": "r:fuzzystatprob",
+      "refVersion": "2.0.4",
+      "repoCount": 6,
+      "repologyCheckedAt": "2026-12-15T00:00:00+00:00",
+      "searchTerm": "rPackages.FuzzyStatProb",
+      "set": "rPackages",
+      "source": "https://github.com/NixOS/nixpkgs/blob/0e38b80e89954d74990f056730ca713b6d95cdd6/pkgs/development/r-modules/default.nix#L64",
+      "unfree": true,
+      "update": null,
+      "updateFailure": false
+    },
+    {
+      "attrs": ["rogue"],
+      "builds": [
+        {
+          "attr": "rogue",
+          "build": 357148628,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "rogue-5.4.5",
+          "status": "ok",
+          "system": "x86_64-linux",
+          "version": "5.4.5"
+        },
+        {
+          "attr": "rogue",
+          "build": 357148425,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "rogue-5.4.5",
+          "status": "ok",
+          "system": "aarch64-linux",
+          "version": "5.4.5"
+        },
+        {
+          "attr": "rogue",
+          "build": 357148424,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "rogue-5.4.5",
+          "status": "ok",
+          "system": "aarch64-darwin",
+          "version": "5.4.5"
+        }
+      ],
+      "countedAt": "2026-12-16T21:16:34.467688+00:00",
+      "dataFile": "rogue.json",
+      "devel": false,
+      "homepage": null,
+      "lists": ["maintained", "gaming"],
+      "maintainers": ["iedame"],
+      "name": "rogue",
+      "nixStatus": "newest",
+      "nixVersion": "5.4.5",
+      "nixVulnerable": false,
+      "openIssues": 1,
+      "openPRs": 0,
+      "platforms": {
+        "darwin": true,
+        "linux": true
+      },
+      "project": "rogue",
+      "queued": {
+        "by": "2026-12-24",
+        "candidates": [["5.4.5a", "https://repology.org/project/rogue/versions"]]
+      },
+      "recentFixes": [
+        {
+          "at": "2026-11-28T15:16:31.762801+00:00",
+          "author": "iedame",
+          "from": "5.4.4",
+          "kind": "update",
+          "mergedBy": "keenanweaver",
+          "pr": 591039,
+          "since": "2026-10-05T15:29:57.616989+00:00",
+          "to": "5.4.5"
+        }
+      ],
+      "refVersion": null,
+      "repoCount": 27,
+      "repologyCheckedAt": "2026-12-16T00:00:00+00:00",
+      "repologyVerdict": {
+        "newest": "5.4.5a",
+        "status": "outdated"
+      },
+      "searchTerm": "rogue",
+      "source": "https://github.com/NixOS/nixpkgs/blob/0e38b80e89954d74990f056730ca713b6d95cdd6/pkgs/by-name/ro/rogue/package.nix#L47",
+      "teams": ["Gaming"],
+      "teamsByList": ["Gaming"],
+      "upToDate": {
+        "community": true,
+        "newest": "5.4.5a",
+        "reason": "5.4.5a (Homebrew) is the name of 5.4.5's source tarball, rogue5.4.5a-src.tar.gz, which nixpkgs builds too; Fedora's packages and the others call it 5.4.5.",
+        "ruleNewest": "5.4.5a",
+        "status": "outdated"
+      },
+      "update": {
+        "attr": "rogue",
+        "date": "2026-12-14",
+        "excerpt": ["Derivation file opts-out of auto-updates"],
+        "from": "5.4.5",
+        "log": "https://nixpkgs-update-logs.nixos.org/rogue/2026-12-14.log",
+        "outcome": "skipped",
+        "parser": 5,
+        "to": "5.4.5a",
+        "was": "5.4.5"
+      },
+      "updateFailure": false
+    },
+    {
+      "attrs": ["wesnoth"],
+      "builds": [
+        {
+          "attr": "wesnoth",
+          "build": 357176238,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "wesnoth-1.18.8",
+          "status": "ok",
+          "system": "x86_64-linux",
+          "version": "1.18.8"
+        },
+        {
+          "attr": "wesnoth",
+          "build": 357176237,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "wesnoth-1.18.8",
+          "status": "ok",
+          "system": "aarch64-linux",
+          "version": "1.18.8"
+        },
+        {
+          "attr": "wesnoth",
+          "build": 357176250,
+          "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+          "name": "wesnoth-1.18.8",
+          "status": "ok",
+          "system": "aarch64-darwin",
+          "version": "1.18.8"
+        }
+      ],
+      "countedAt": "2026-12-16T21:16:34.467688+00:00",
+      "dataFile": "wesnoth.json",
+      "devel": false,
+      "homepage": "https://www.wesnoth.org/",
+      "lists": ["maintained", "gaming"],
+      "maintainers": ["niklaskorz", "iedame"],
+      "name": "wesnoth",
+      "nixStatus": "newest",
+      "nixVersion": "1.18.8",
+      "nixVulnerable": false,
+      "openIssues": 0,
+      "openPRs": 0,
+      "platforms": {
+        "darwin": true,
+        "linux": true
+      },
+      "project": "wesnoth",
+      "queued": {
+        "by": "2026-12-23",
+        "script": true
+      },
+      "refVersion": "1.18.8",
+      "repoCount": 101,
+      "repologyCheckedAt": "2026-12-10T00:00:00+00:00",
+      "searchTerm": "wesnoth",
+      "source": "https://github.com/NixOS/nixpkgs/blob/0e38b80e89954d74990f056730ca713b6d95cdd6/pkgs/by-name/we/wesnoth/package.nix#L166",
+      "teams": ["Gaming"],
+      "teamsByList": ["Gaming"],
+      "update": {
+        "attr": "wesnoth",
+        "date": "2026-12-12",
+        "from": "0",
+        "log": "https://nixpkgs-update-logs.nixos.org/wesnoth/2026-12-12.log",
+        "outcome": "noChange",
+        "parser": 5,
+        "to": "1",
+        "was": "wesnoth-1.18.8"
+      },
+      "updateFailure": false,
+      "upstream": {
+        "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+        "community": true,
+        "label": "wesnoth/wesnoth tags",
+        "newer": false,
+        "repo": "wesnoth/wesnoth",
+        "rule": "03a02f6c81de",
+        "url": "https://github.com/wesnoth/wesnoth/tags",
+        "version": "1.18.8"
+      }
+    }
+  ]
+}
