@@ -76,6 +76,16 @@ async function audit(browser, base, view, viewport, out) {
     blockedHosts.add(new URL(url).host);
     return route.abort('blockedbyclient');
   });
+  // WebSockets pass by the route too, and have their own (ws: and wss:
+  // addresses, so by host): refused the same way, never connected.
+  const ownHost = new URL(origin).host;
+  await context.routeWebSocket(
+    (url) => url.host !== ownHost,
+    (ws) => {
+      blockedHosts.add(new URL(ws.url()).host);
+      ws.close();
+    },
+  );
   const page = await context.newPage();
   // The route sees a request's first address only: where a redirect takes
   // it off the site, the browser goes, and the summary says where.
@@ -140,9 +150,13 @@ async function audit(browser, base, view, viewport, out) {
 
 const options = args(process.argv.slice(2));
 fs.mkdirSync(options.out, { recursive: true });
-// Nothing left from an earlier run to be taken for this one's.
-for (const file of fs.readdirSync(options.out))
-  if (file === 'problems.txt' || file.endsWith('.png')) fs.rmSync(path.join(options.out, file));
+// Nothing left from an earlier run to be taken for this one's: its report
+// and the screenshots it names the same way, nothing else in the folder.
+const views = readViews(options.views);
+const ours = new Set(['problems.txt']);
+for (const view of views)
+  for (const viewport of VIEWPORTS) ours.add(`${view.name}-${viewport.name}.png`);
+for (const file of ours) fs.rmSync(path.join(options.out, file), { force: true });
 const browser = await chromium.launch({ channel: 'chromium' });
 const found = [];
 const blockedHosts = new Set();
@@ -150,7 +164,7 @@ const redirectedHosts = new Set();
 const site = new URL(options.url).origin;
 const links = new Set();
 try {
-  for (const view of readViews(options.views)) {
+  for (const view of views) {
     for (const viewport of VIEWPORTS) {
       const result = await audit(browser, options.url, view, viewport, options.out);
       for (const problem of result.problems)
