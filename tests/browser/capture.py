@@ -63,6 +63,9 @@ WANTED = {
     "unmaintained": lambda r: not r.get("maintainers") and not r.get("teams"),
     "a team's": lambda r: bool(r.get("teams")),
 }
+# How many of the merge view's PRs to keep (views/merge.json, a file the
+# sync keeps for the maintainers' pages): its sampled rows', else the first.
+MERGE_KEPT = 10
 # What the index keeps of the live one: everything but what the writer works
 # out again from the rows (views, counts, the shards).
 INDEX_DROPPED = {"format", "packageCount", "shardCount", "views", "counts"}
@@ -83,7 +86,8 @@ def capture(data_url=DATA_URL):
     """Read the rows and the index from data_url, and pick the sample.
 
     Returns:
-        {"index", "history", "rows", "entries"}: what sample.json holds.
+        {"index", "history", "rows", "entries", "kept"}: what sample.json
+        holds (kept: the files the sync keeps as they are, views/merge.json).
     """
     data_url = data_url.rstrip("/") + "/"
     index = _get(data_url + "index.json")
@@ -102,6 +106,10 @@ def capture(data_url=DATA_URL):
     if missing:
         print(f"No row found for: {', '.join(sorted(missing))}", file=sys.stderr)
     history = _get(data_url + "history.json")
+    merge = _get(data_url + "views/merge.json")
+    names = set(picked)
+    prs = [p for p in merge.get("prs") or [] if names & set(p.get("packages") or [])]
+    prs = (prs or merge.get("prs") or [])[:MERGE_KEPT]
     rows, entries = [], {}
     for row in sorted(picked.values(), key=lambda r: r["name"]):
         repology = row.pop("repology", None)
@@ -117,6 +125,7 @@ def capture(data_url=DATA_URL):
         },
         "rows": rows,
         "entries": entries,
+        "kept": {"views/merge.json": {**merge, "prs": prs}},
     }
 
 

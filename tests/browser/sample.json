@@ -5136,6 +5136,107 @@
     "verdicts": 1,
     "version": "0.24.0"
   },
+  "kept": {
+    "views/merge.json": {
+      "checkedAt": "2026-12-16T21:16:34.467688+00:00",
+      "prs": [
+        {
+          "author": "r-ryantm",
+          "base": "master",
+          "behind": "2026.12.14.00",
+          "created": "2024-12-17T16:02:26Z",
+          "number": 365932,
+          "packages": ["edencommon"],
+          "title": "edencommon: 2026.07.27.00 -> 2026.12.07.00",
+          "who": ["emilazy", "kylesferrazza", "techknowlogick"]
+        },
+        {
+          "author": "tie",
+          "base": "master",
+          "created": "2025-01-24T04:11:07Z",
+          "number": 376295,
+          "packages": ["ansible-cmdb"],
+          "title": "ansible-cmdb: add a patch to use importlib instead of imp module",
+          "who": ["tie"]
+        },
+        {
+          "author": "FliegendeWurst",
+          "base": "staging",
+          "created": "2025-04-08T08:09:09Z",
+          "number": 397033,
+          "packages": ["mercurial"],
+          "title": "mercurial: fix cross build",
+          "who": ["lukegb", "pacien", "techknowlogick"]
+        },
+        {
+          "author": "Prince213",
+          "base": "master",
+          "created": "2025-09-14T07:21:09Z",
+          "number": 442828,
+          "packages": ["wmctrl"],
+          "title": "wmctrl: update src hash & meta",
+          "who": ["Anton-Latukha"]
+        },
+        {
+          "author": "r-ryantm",
+          "base": "master",
+          "created": "2025-09-16T06:25:26Z",
+          "number": 443347,
+          "packages": ["ncnn"],
+          "title": "ncnn: 20250503 -> 20261020",
+          "vulnerable": true,
+          "who": ["TilCreator"]
+        },
+        {
+          "author": "r-ryantm",
+          "base": "master",
+          "behind": "14.0.0",
+          "created": "2025-09-30T16:37:22Z",
+          "number": 447527,
+          "packages": ["openvdb"],
+          "title": "openvdb: 12.1.0 -> 13.2.0",
+          "who": ["guibou"]
+        },
+        {
+          "author": "06kellyjac",
+          "base": "master",
+          "created": "2025-10-03T15:07:00Z",
+          "number": 448257,
+          "packages": ["deno"],
+          "title": "deno: fix upgrade removal patch",
+          "who": ["06kellyjac", "Mynacol", "ap-1", "ofalvai"]
+        },
+        {
+          "approvedBy": ["booxter", "ethancedwards8"],
+          "author": "winterqt",
+          "base": "master",
+          "created": "2025-10-20T22:03:26Z",
+          "number": 454009,
+          "packages": ["podman"],
+          "title": "podman: add man to inputs to avoid command not found messages during build",
+          "who": ["saschagrunert", "vdemeester"]
+        },
+        {
+          "author": "Prince213",
+          "base": "master",
+          "created": "2025-10-22T08:59:05Z",
+          "number": 454489,
+          "packages": ["qqmusic"],
+          "title": "qqmusic: init darwin at 10.9.6.2",
+          "who": ["xddxdd"]
+        },
+        {
+          "author": "r-ryantm",
+          "base": "master",
+          "created": "2025-11-18T20:07:47Z",
+          "number": 462989,
+          "packages": ["icingaweb2-ipl"],
+          "title": "icingaweb2-ipl: 0.17.0 -> 1.2.2",
+          "who": ["helsinki-Jo"]
+        }
+      ]
+    }
+  },
   "rows": [
     {
       "attrs": ["allegro", "allegro4"],

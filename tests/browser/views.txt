@@ -1,0 +1,21 @@
+# The views the browser audit opens (audit.mjs), each at a phone's size and
+# a desktop's: a name (its screenshots' file names), then the address after
+# the page's own. They answer from the sample data (sample.json): its rows'
+# names, lists, team, maintainers, sets and failure causes.
+overview            /
+attention           /?view=attention
+blocked             /?view=blocked
+upstream            /?view=upstream
+maintainers         /?view=maintainers
+list                /?list=gaming
+team                /?team=Gaming
+maintainer          /?maintainer=iedame
+set                 /?set=haskellPackages
+search              /?q=is:outdated
+status              /?status=outdated
+update-failed       /?updateFailed=source
+build-failed        /?buildFailed=other
+package-vulnerable  /?pkg=libssh2
+package-update      /?pkg=chez-srfi
+package-build       /?pkg=python313Packages.bodhi-client
+package-in-a-set    /?pkg=haskellPackages.Gleam

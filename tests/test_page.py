@@ -1,6 +1,7 @@
 """The page shipped with nixkeeper: `nixkeeper page` (a folder to host) and
 `nixkeeper serve` (on this computer)."""
 
+import concurrent.futures
 import io
 import json
 import os
@@ -147,6 +148,16 @@ class Serve(unittest.TestCase):
         self.assertIn("<title>nixkeeper", body)
         kind, _ = self.get("/app.js")
         self.assertEqual(kind, "text/javascript")  # a module script needs it
+
+    def test_many_requests_at_once(self):
+        """A browser asks for the page's scripts together: none is refused
+        (the standard library's queue of 5 reset them on macOS)."""
+        httpd = page.server(0, "127.0.0.1", data=self.data)
+        self.addCleanup(httpd.server_close)
+        self.assertGreaterEqual(httpd.request_queue_size, 32)
+        with concurrent.futures.ThreadPoolExecutor(30) as pool:
+            kinds = list(pool.map(lambda _: self.get("/app.js")[0], range(30)))
+        self.assertEqual(kinds, ["text/javascript"] * 30)
 
     def test_the_data_where_it_is(self):
         _, body = self.get("/data/index.json?cache=no")

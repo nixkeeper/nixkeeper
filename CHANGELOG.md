@@ -31,6 +31,11 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
 
 ### Fixed
 
+- **`nixkeeper serve` answers the page's scripts all at once.** Its server
+  queued only 5 waiting connections, so a browser asking for the page's
+  ~20 scripts together saw some refused (connection resets, on macOS), and
+  the page could fail to load. It queues 64 now. Found by the new browser
+  audit of the page (`nix run .#browser-audit`).
 - **No size warning when every package is tracked.** With
   `--all-packages`, the lists' packages are a small part of a sync that
   reads every other package in bulk anyway, so the list check no longer
