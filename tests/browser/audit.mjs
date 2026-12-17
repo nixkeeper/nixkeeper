@@ -7,9 +7,12 @@
 //   - on the phone, the page wider than the screen;
 //   - a link on the page's own site that doesn't answer (each checked once,
 //     at most LINKS_CHECKED of them).
+// Requests to other sites are refused, so the result doesn't depend on the
+// network (the build sandbox has none); the summary names their hosts.
 //
-// Run by browser-audit.sh, which serves the page and its data (or names a
-// live site), with Playwright and its Chromium from nixpkgs:
+// Run by nixkeeper-browser-audit (nix/browser-audit.nix), which serves the
+// page and its data (or names a live site), with Playwright and its Chromium
+// from nixpkgs:
 //   node audit.mjs --url <base> --views <file> --out <folder>
 
 import fs from 'node:fs';
@@ -60,10 +63,24 @@ async function audit(browser, base, view, viewport, out) {
     isMobile: viewport.isMobile,
     hasTouch: viewport.hasTouch,
   });
+  // Off-site requests (GitHub avatars and the like) are refused, here and
+  // in the build sandbox alike, which has no network: the audit checks the
+  // site, not the places it links to. Their hosts are listed in the summary.
+  const offSite = (url) => !url.startsWith('data:') && new URL(url).origin !== origin;
+  await context.route('**/*', (route) => {
+    const url = route.request().url();
+    if (!offSite(url)) return route.continue();
+    blockedHosts.add(new URL(url).host);
+    return route.abort('blockedbyclient');
+  });
   const page = await context.newPage();
   page.on('pageerror', (e) => problems.push(`exception: ${e.message}`));
   page.on('console', (m) => {
-    if (m.type() === 'error') problems.push(`console error: ${m.text()}`);
+    const where = m.location()?.url;
+    if (m.type() !== 'error') return;
+    // The console's own line for a refused off-site request.
+    if (where && offSite(where) && m.text().startsWith('Failed to load resource')) return;
+    problems.push(`console error: ${m.text()}`);
   });
   // A request that got its answer isn't a failure, whatever follows:
   // Chromium reports the page's HEAD probe of index.json (page/data.js) as
@@ -117,6 +134,7 @@ const options = args(process.argv.slice(2));
 fs.mkdirSync(options.out, { recursive: true });
 const browser = await chromium.launch({ channel: 'chromium' });
 const found = [];
+const blockedHosts = new Set();
 const links = new Set();
 try {
   for (const view of readViews(options.views)) {
@@ -140,6 +158,9 @@ for (const link of [...links].slice(0, LINKS_CHECKED)) {
 const summary = found.length
   ? `${found.length} problem${found.length > 1 ? 's' : ''}:\n${found.map((p) => `  ${p}`).join('\n')}`
   : 'No problems.';
-fs.writeFileSync(path.join(options.out, 'problems.txt'), `${summary}\n`);
-console.log(summary);
+const blocked = blockedHosts.size
+  ? `\nOff-site requests refused: ${[...blockedHosts].sort().join(', ')}.`
+  : '';
+fs.writeFileSync(path.join(options.out, 'problems.txt'), `${summary}${blocked}\n`);
+console.log(`${summary}${blocked}`);
 process.exit(found.length ? 1 : 0);
