@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 from nixkeeper import datastore, shape
+from nixkeeper.naming import slug
 from tests.browser import capture, fixture
 
 
@@ -46,11 +47,19 @@ class Folder(unittest.TestCase):
         for name in ("names.json", "facets.json", "maintainers.json", "history.json"):
             with self.subTest(file=name):
                 self.assertTrue(os.path.exists(os.path.join(self.out, name)))
-        for view in index["views"].values():
-            path = view.get("file") if isinstance(view, dict) else None
-            if path:
-                with self.subTest(view=path):
-                    self.assertTrue(os.path.exists(os.path.join(self.out, path)))
+        views = index["views"]
+        paths = [
+            f"views/{name}.json"
+            for name, size in views.items()
+            if isinstance(size, int) and size
+        ]
+        paths += [f"views/team/{slug(team)}.json" for team in views["teams"]]
+        paths += [f"views/list/{slug(name)}.json" for name in views["lists"]]
+        paths += [f"views/set/{name}.json" for name in views["sets"]]
+        self.assertTrue(paths)
+        for path in paths:
+            with self.subTest(view=path):
+                self.assertTrue(os.path.exists(os.path.join(self.out, path)))
         names = json.dumps(self.read("names.json"))
         for row in self.sample["rows"]:
             with self.subTest(row=row["name"]):
