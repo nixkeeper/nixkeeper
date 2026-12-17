@@ -27,6 +27,7 @@ const VIEWPORTS = [
 ];
 const LOAD_SECONDS = 20;
 const LINKS_CHECKED = 300;
+const REDIRECTS_FOLLOWED = 5;
 
 function args(argv) {
   const out = { views: null, url: null, out: 'browser-audit' };
@@ -151,9 +152,27 @@ try {
 }
 // The links, each once: only whether the site answers (the page's own views
 // all answer with index.html; what they show is the views' job above).
+// Redirects are followed by hand, on the site only: one to another site
+// counts as an answer, and its host is listed with the refused ones.
+async function answer(link) {
+  let url = link;
+  for (let hops = 0; hops <= REDIRECTS_FOLLOWED; hops++) {
+    const res = await fetch(url, { method: 'HEAD', redirect: 'manual' }).catch((e) => ({
+      status: e.message,
+    }));
+    const next = res.headers?.get('location');
+    if (!(res.status >= 300 && res.status < 400 && next)) return res.status;
+    url = new URL(next, url).href;
+    if (new URL(url).origin !== new URL(link).origin) {
+      blockedHosts.add(new URL(url).host);
+      return res.status;
+    }
+  }
+  return `more than ${REDIRECTS_FOLLOWED} redirects`;
+}
 for (const link of [...links].slice(0, LINKS_CHECKED)) {
-  const res = await fetch(link, { method: 'HEAD' }).catch((e) => ({ status: e.message }));
-  if (!(res.status < 400)) found.push(`link: ${link} answered ${res.status}`);
+  const status = await answer(link);
+  if (!(status < 400)) found.push(`link: ${link} answered ${status}`);
 }
 const summary = found.length
   ? `${found.length} problem${found.length > 1 ? 's' : ''}:\n${found.map((p) => `  ${p}`).join('\n')}`
