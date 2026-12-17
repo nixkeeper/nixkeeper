@@ -24,7 +24,13 @@ happen. For what nixkeeper does and how to set up your own, see the
   (`scripts/cloudflare.sh`), against a fake wrangler. `tests/browser/` holds
   the page's sample data: `sample.json`, a few rows of each kind taken from
   nixkeeper.com's data by `capture.py` (run by hand, to renew it), and
-  `fixture.py`, which writes a data folder from it with the sync's own writer
+  `fixture.py`, which writes a data folder from it with the sync's own writer.
+  The browser audit opens the views in `views.txt` with that data, in
+  headless Chromium at a phone's size and a desktop's (`audit.mjs`), and
+  fails on exceptions, console errors, failed requests, a view stuck loading
+  or showing an error, a phone's page wider than the screen and dead links:
+  `nix run .#browser-audit` (`-- --url <site>` for a live one; screenshots
+  in `browser-audit/`). CI runs it as `checks.browser-audit` (Linux)
 - `nix/package.nix`: nixkeeper's package, in nixpkgs' by-name style (the
   flake builds it from the checkout; see [Releasing](#releasing))
 - `nix/module.nix`: the NixOS module (`nixosModules.default`).

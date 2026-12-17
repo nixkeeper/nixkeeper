@@ -127,6 +127,17 @@ class _Handler(http.server.SimpleHTTPRequestHandler):
         return super().translate_path(path)
 
 
+class _Server(http.server.ThreadingHTTPServer):
+    """The page's server, with room for the page's requests at once.
+
+    A browser asks for the page's ~20 scripts together, and the standard
+    library's queue of 5 waiting connections refuses the rest (on macOS,
+    as connection resets).
+    """
+
+    request_queue_size = 64
+
+
 def server(port, bind, page=None, data=None):
     """Make an HTTP server for the page and its data, not yet serving.
 
@@ -139,7 +150,7 @@ def server(port, bind, page=None, data=None):
     handler = functools.partial(
         _Handler, page=page or page_dir(), data=os.path.abspath(config.data_dir(data))
     )
-    return http.server.ThreadingHTTPServer((bind, port), handler)
+    return _Server((bind, port), handler)
 
 
 def serve(port, bind):

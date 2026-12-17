@@ -19,7 +19,7 @@ SAMPLE = os.path.join(os.path.dirname(__file__), "sample.json")
 
 
 def load(path=SAMPLE):
-    """Return the sample: {"index", "history", "rows", "entries"}."""
+    """Return the sample: {"index", "history", "rows", "entries", "kept"}."""
     with open(path) as f:
         return json.load(f)
 
@@ -35,6 +35,7 @@ def write(out_dir, sample=None):
         history=history["points"],
         fixed=history["fixed"],
         events=history["events"],
+        kept=sample.get("kept"),
     )
 
 
