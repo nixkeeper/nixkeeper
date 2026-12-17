@@ -162,6 +162,7 @@ async function answer(link) {
     }));
     const next = res.headers?.get('location');
     if (!(res.status >= 300 && res.status < 400 && next)) return res.status;
+    if (!URL.canParse(next, url)) return `${res.status} to a bad address (${next})`;
     url = new URL(next, url).href;
     if (new URL(url).origin !== new URL(link).origin) {
       blockedHosts.add(new URL(url).host);
