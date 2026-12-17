@@ -63,6 +63,8 @@ async function audit(browser, base, view, viewport, out) {
     viewport: { width: viewport.width, height: viewport.height },
     isMobile: viewport.isMobile,
     hasTouch: viewport.hasTouch,
+    // A service worker's requests would pass by the route below.
+    serviceWorkers: 'block',
   });
   // Off-site requests (GitHub avatars and the like) are refused, here and
   // in the build sandbox alike, which has no network: the audit checks the
@@ -75,6 +77,11 @@ async function audit(browser, base, view, viewport, out) {
     return route.abort('blockedbyclient');
   });
   const page = await context.newPage();
+  // The route sees a request's first address only: where a redirect takes
+  // it off the site, the browser goes, and the summary says where.
+  page.on('request', (r) => {
+    if (r.redirectedFrom() && offSite(r.url())) redirectedHosts.add(new URL(r.url()).host);
+  });
   page.on('pageerror', (e) => problems.push(`exception: ${e.message}`));
   page.on('console', (m) => {
     const where = m.location()?.url;
@@ -133,9 +140,14 @@ async function audit(browser, base, view, viewport, out) {
 
 const options = args(process.argv.slice(2));
 fs.mkdirSync(options.out, { recursive: true });
+// Nothing left from an earlier run to be taken for this one's.
+for (const file of fs.readdirSync(options.out))
+  if (file === 'problems.txt' || file.endsWith('.png')) fs.rmSync(path.join(options.out, file));
 const browser = await chromium.launch({ channel: 'chromium' });
 const found = [];
 const blockedHosts = new Set();
+const redirectedHosts = new Set();
+const site = new URL(options.url).origin;
 const links = new Set();
 try {
   for (const view of readViews(options.views)) {
@@ -143,7 +155,7 @@ try {
       const result = await audit(browser, options.url, view, viewport, options.out);
       for (const problem of result.problems)
         found.push(`${view.name} (${viewport.name}): ${problem}`);
-      for (const link of result.links) links.add(link);
+      for (const link of result.links) if (new URL(link).origin === site) links.add(link);
       console.log(`${result.problems.length ? '✗' : '✓'} ${view.name} (${viewport.name})`);
     }
   }
@@ -164,7 +176,7 @@ async function answer(link) {
     if (!(res.status >= 300 && res.status < 400 && next)) return res.status;
     if (!URL.canParse(next, url)) return `${res.status} to a bad address (${next})`;
     url = new URL(next, url).href;
-    if (new URL(url).origin !== new URL(link).origin) {
+    if (new URL(url).origin !== site) {
       blockedHosts.add(new URL(url).host);
       return res.status;
     }
@@ -178,9 +190,10 @@ for (const link of [...links].slice(0, LINKS_CHECKED)) {
 const summary = found.length
   ? `${found.length} problem${found.length > 1 ? 's' : ''}:\n${found.map((p) => `  ${p}`).join('\n')}`
   : 'No problems.';
-const blocked = blockedHosts.size
-  ? `\nOff-site requests refused: ${[...blockedHosts].sort().join(', ')}.`
-  : '';
+const hosts = (what, set) => (set.size ? `\n${what}: ${[...set].sort().join(', ')}.` : '');
+const blocked =
+  hosts('Off-site requests refused', blockedHosts) +
+  hosts('Off-site addresses reached by a redirect', redirectedHosts);
 fs.writeFileSync(path.join(options.out, 'problems.txt'), `${summary}${blocked}\n`);
 console.log(`${summary}${blocked}`);
 process.exit(found.length ? 1 : 0);
