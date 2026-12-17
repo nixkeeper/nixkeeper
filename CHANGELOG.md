@@ -9,6 +9,16 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-17
+
+Shorter problems for package lists, which now also reject an entry inside
+a package. Python packages' update failures say **which version bound**
+stopped them; "Marked broken" counts **per platform** for every package;
+and the sync's estimates are measured again (2 minutes a day for 1,500
+packages, not 12). For contributors: the page is opened **in a browser**
+in CI, which found `nixkeeper serve` refusing the page's scripts, and
+coverage goes to Codecov.
+
 ### Added
 
 - **Python's version bounds told apart in update failures.** Of the
@@ -19,6 +29,16 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
   `pyproject.toml` no longer matches) and **build backend** (it builds
   with another Python build backend now). Worked out from the excerpts
   nixkeeper already has: 146, 83 and 166 failures on 2026-12-07.
+- **The page checked in a browser.** `nix run .#browser-audit` opens the
+  page's views in headless Chromium (Playwright from nixpkgs), at a
+  phone's size and a desktop's, on sample data the sync's own writer
+  writes, and fails on an exception, a console error, a failed request, a
+  view stuck loading, a page wider than the phone or a dead link;
+  `-- --url <site>` checks a live site. `nix flake check` runs it on
+  Linux. Requests to other sites are refused, so it needs no network.
+- **Coverage on Codecov.** CI sends the Python tests' coverage and the
+  page's to Codecov, and `nix flake check` fails if a page file has no
+  test at all without being listed as untested.
 
 ### Changed
 
@@ -28,6 +48,10 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
   nixpkgs' index doesn't have (an alias, like python3Packages) gets the
   hint to use the versioned set (python313Packages). Status issues,
   the page and the sync's log show it; `nix flake check` says the same.
+- **No list entries inside a package.** An entry like
+  `dwarf-fortress_0_47_05.dfhack` is an attribute of a package, which
+  the sync can't look into; the list check says so and suggests the
+  package or a top-level attribute of the same package.
 
 ### Fixed
 
@@ -53,7 +77,6 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
   wasn't marked broken anywhere. Every package is evaluated now, about a
   minute once a channel commit: 1,127 packages outside the sets are
   marked broken on Darwin and 597 on aarch64-linux (2026-12-11).
-
 - **Marked broken on a platform is marked broken there.** With a
   platform picked, "Marked broken" (its count, its list, "Not marked
   broken" and the row's badge) kept packages marked broken anywhere and
@@ -61,6 +84,10 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
   of them not broken on Darwin. It now keeps those nixpkgs' `meta.broken`
   marks broken on that platform, with or without a Hydra job there
   (`brokenOn`).
+- **allegro and rogue up to date.** allegro (4.4) was compared with
+  allegro5's releases, so it read as outdated against 5.2; its newest
+  version comes from 4.4's tags now. rogue 5.4.5 counts as up to date:
+  5.4.5a is only its source tarball's name (community rules).
 
 ## [0.24.0] - 2026-12-07
 
@@ -2839,7 +2866,8 @@ to its restructuring into a Python package.
   packages removed from the lists don't leave files behind.
 - The sync script is a Python package (`nixkeeper/`) with tests in `tests/`.
 
-[unreleased]: https://github.com/nixkeeper/nixkeeper/compare/v0.24.0...HEAD
+[unreleased]: https://github.com/nixkeeper/nixkeeper/compare/v0.25.0...HEAD
+[0.25.0]: https://github.com/nixkeeper/nixkeeper/compare/v0.24.0...v0.25.0
 [0.24.0]: https://github.com/nixkeeper/nixkeeper/compare/v0.23.0...v0.24.0
 [0.23.0]: https://github.com/nixkeeper/nixkeeper/compare/v0.22.0...v0.23.0
 [0.22.0]: https://github.com/nixkeeper/nixkeeper/compare/v0.21.0...v0.22.0
