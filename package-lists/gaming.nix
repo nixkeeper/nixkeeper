@@ -205,6 +205,7 @@
   "crossfire-jxclient"
   "crossfire-maps"
   "crossfire-server"
+  "crossover"
   "crosspatch"
   "crosswords"
   "crrcsim"
