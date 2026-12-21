@@ -76,7 +76,8 @@ def write(folder):
 
     Raises:
         Problem: There's no data yet, folder is neither empty nor an
-            earlier page, or this nixkeeper was built without the page.
+            earlier page, folder is in the page's own folder, or this
+            nixkeeper was built without the page.
     """
     data = _existing_data_dir()
     folder = os.path.abspath(folder)
@@ -85,12 +86,24 @@ def write(folder):
             f"{folder} isn't empty and isn't a nixkeeper page: give `page` a new "
             "or empty folder."
         )
+    source = os.path.realpath(page_dir())
+    if os.path.commonpath([os.path.realpath(folder), source]) == source:
+        # Each write would copy the last one into itself, a level deeper.
+        raise Problem(
+            f"{folder} is in nixkeeper's page: give `page` a folder outside it."
+        )
     os.makedirs(folder, exist_ok=True)
-    source = page_dir()
-    for name in os.listdir(source):
-        target = os.path.join(folder, name)
-        shutil.copyfile(os.path.join(source, name), target)
-        os.chmod(target, 0o644)  # read-only when copied from the Nix store
+    # Its folders too (fonts/), each made writable: in the Nix store they
+    # and their files are read-only, and the next `page` writes over them.
+    for here, _, files in os.walk(source):
+        there = os.path.normpath(os.path.join(folder, os.path.relpath(here, source)))
+        if there != folder:  # the folder given is left as it is
+            os.makedirs(there, exist_ok=True)
+            os.chmod(there, 0o755)
+        for name in files:
+            target = os.path.join(there, name)
+            shutil.copyfile(os.path.join(here, name), target)
+            os.chmod(target, 0o644)
     # The data is copied aside, then swapped in as the sync swaps its own
     # (datastore.swap_in): a host never serves half of it, and finds none
     # only between two renames. A write cut short between them is tidied

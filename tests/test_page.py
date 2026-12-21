@@ -54,6 +54,41 @@ class Page(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(site, name)), name)
         with open(os.path.join(site, "data", "index.json")) as f:
             self.assertEqual(json.load(f)["packages"][0]["name"], "unciv")
+        with open(os.path.join(site, "fonts.css")) as f:
+            fonts = re.findall(r'url\("([^"]+)"\)', f.read())
+        self.assertTrue(fonts)
+        for name in fonts:
+            self.assertTrue(os.path.exists(os.path.join(site, name)), name)
+
+    def test_again_from_a_read_only_page(self):
+        # As from the Nix store: every folder and file read-only.
+        source = os.path.join(self.dir.name, "store-page")
+        shutil.copytree(page.page_dir(), source)
+        for here, _, files in os.walk(source):
+            for name in files:
+                os.chmod(os.path.join(here, name), 0o444)
+        for here, _, _ in os.walk(source, topdown=False):
+            os.chmod(here, 0o555)
+        self.addCleanup(
+            lambda: [os.chmod(here, 0o755) for here, _, _ in os.walk(source)]
+        )
+        site = os.path.join(self.dir.name, "site")
+        with mock.patch.object(page, "page_dir", return_value=source):
+            page.write(site)
+            page.write(site)
+        self.assertTrue(
+            os.path.exists(os.path.join(site, "fonts", "JetBrainsMono-OFL.txt"))
+        )
+
+    def test_never_into_the_page_itself(self):
+        # Each write would copy the last into itself, a level deeper.
+        source = os.path.join(self.dir.name, "page-copy")
+        shutil.copytree(page.page_dir(), source)
+        with mock.patch.object(page, "page_dir", return_value=source):
+            for folder in (os.path.join(source, "site"), source):
+                with self.assertRaises(page.Problem):
+                    page.write(folder)
+        self.assertFalse(os.path.exists(os.path.join(source, "site")))
 
     def test_again_replaces_the_data(self):
         site = os.path.join(self.dir.name, "site")
