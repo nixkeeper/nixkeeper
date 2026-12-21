@@ -76,7 +76,8 @@ def write(folder):
 
     Raises:
         Problem: There's no data yet, folder is neither empty nor an
-            earlier page, or this nixkeeper was built without the page.
+            earlier page, folder is in the page's own folder, or this
+            nixkeeper was built without the page.
     """
     data = _existing_data_dir()
     folder = os.path.abspath(folder)
@@ -85,8 +86,13 @@ def write(folder):
             f"{folder} isn't empty and isn't a nixkeeper page: give `page` a new "
             "or empty folder."
         )
+    source = os.path.realpath(page_dir())
+    if os.path.commonpath([os.path.realpath(folder), source]) == source:
+        # Each write would copy the last one into itself, a level deeper.
+        raise Problem(
+            f"{folder} is in nixkeeper's page: give `page` a folder outside it."
+        )
     os.makedirs(folder, exist_ok=True)
-    source = page_dir()
     # Its folders too (fonts/), each made writable: in the Nix store they
     # and their files are read-only, and the next `page` writes over them.
     for here, _, files in os.walk(source):

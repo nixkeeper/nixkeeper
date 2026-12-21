@@ -44,7 +44,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
     cp community/*.nix nixkeeper/community/
   '';
 
+  # The installed page must be page/ whole: package-data in pyproject.toml
+  # picks its files by pattern, and a folder it misses is left out quietly.
   postInstall = ''
+    diff -r page $out/${python3Packages.python.sitePackages}/nixkeeper/page
     mkdir -p $out/share/nixkeeper
     ln -s $out/${python3Packages.python.sitePackages}/nixkeeper/page $out/share/nixkeeper/www
   '';

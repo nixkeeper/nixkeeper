@@ -80,6 +80,16 @@ class Page(unittest.TestCase):
             os.path.exists(os.path.join(site, "fonts", "JetBrainsMono-OFL.txt"))
         )
 
+    def test_never_into_the_page_itself(self):
+        # Each write would copy the last into itself, a level deeper.
+        source = os.path.join(self.dir.name, "page-copy")
+        shutil.copytree(page.page_dir(), source)
+        with mock.patch.object(page, "page_dir", return_value=source):
+            for folder in (os.path.join(source, "site"), source):
+                with self.assertRaises(page.Problem):
+                    page.write(folder)
+        self.assertFalse(os.path.exists(os.path.join(source, "site")))
+
     def test_again_replaces_the_data(self):
         site = os.path.join(self.dir.name, "site")
         page.write(site)
