@@ -28,7 +28,8 @@ happen. For what nixkeeper does and how to set up your own, see the
   The browser audit opens the views in `views.txt` with that data, in
   headless Chromium at a phone's size and a desktop's (`audit.mjs`), and
   fails on exceptions, console errors, failed requests, a view stuck loading
-  or showing an error, a phone's page wider than the screen and dead links:
+  or showing an error, a phone's page wider than the screen, dead links and
+  requests to other sites (but for maintainers' avatars, from GitHub):
   `nix run .#browser-audit` (`-- --url <site>` for a live one; screenshots
   in `browser-audit/`). CI runs it as `checks.browser-audit` (Linux)
 - `nix/package.nix`: nixkeeper's package, in nixpkgs' by-name style (the
@@ -56,7 +57,7 @@ happen. For what nixkeeper does and how to set up your own, see the
   `CHANGELOG.md` and `LICENSE` stay at the root, where GitHub looks for them
 - `page/`: the page (`index.html`, `app.js`, and `style-*.css`, a file per
   part of the page, loaded in `index.html`'s order: later files override
-  earlier ones), reading `data/` from the `data` branch. Its rules are in
+  earlier ones; the fonts in `fonts/`, declared in `fonts.css`), reading `data/` from the `data` branch. Its rules are in
   modules that never touch the page, so they can be tested, and that import
   only each other: `markup.js` (HTML from data, escaped), `versions.js`
   (comparing versions), `dates.js`

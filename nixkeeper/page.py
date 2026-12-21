@@ -87,10 +87,17 @@ def write(folder):
         )
     os.makedirs(folder, exist_ok=True)
     source = page_dir()
-    for name in os.listdir(source):
-        target = os.path.join(folder, name)
-        shutil.copyfile(os.path.join(source, name), target)
-        os.chmod(target, 0o644)  # read-only when copied from the Nix store
+    # Its folders too (fonts/), each made writable: in the Nix store they
+    # and their files are read-only, and the next `page` writes over them.
+    for here, _, files in os.walk(source):
+        there = os.path.normpath(os.path.join(folder, os.path.relpath(here, source)))
+        if there != folder:  # the folder given is left as it is
+            os.makedirs(there, exist_ok=True)
+            os.chmod(there, 0o755)
+        for name in files:
+            target = os.path.join(there, name)
+            shutil.copyfile(os.path.join(here, name), target)
+            os.chmod(target, 0o644)
     # The data is copied aside, then swapped in as the sync swaps its own
     # (datastore.swap_in): a host never serves half of it, and finds none
     # only between two renames. A write cut short between them is tidied

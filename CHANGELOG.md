@@ -9,6 +9,14 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
 
 ## [Unreleased]
 
+### Changed
+
+- **The page's fonts come with the page.** Instrument Sans and JetBrains
+  Mono were loaded from Google Fonts, so every visit to the page told
+  Google; they're served with the page now (`page/fonts/`, 107 KB in all, the
+  files Google Fonts served), and the browser audit fails if a view asks
+  another site for anything but maintainers' avatars.
+
 ## [0.25.0] - 2026-12-17
 
 Shorter problems for package lists, which now also reject an entry inside

@@ -6,7 +6,10 @@
 //   - the page still loading after LOAD_SECONDS, or showing its error box;
 //   - on the phone, the page wider than the screen;
 //   - a link on the page's own site that doesn't answer (each checked once,
-//     at most LINKS_CHECKED of them).
+//     at most LINKS_CHECKED of them);
+//   - a request to another site, but for OFF_SITE_EXPECTED's (the page's
+//     fonts came from Google Fonts until December 2026: every visit told
+//     Google).
 // Requests to other sites are refused, so the result doesn't depend on the
 // network (the build sandbox has none); the summary names their hosts.
 //
@@ -28,6 +31,9 @@ const VIEWPORTS = [
 const LOAD_SECONDS = 20;
 const LINKS_CHECKED = 300;
 const REDIRECTS_FOLLOWED = 5;
+// The other sites the page asks on purpose: maintainers' avatars
+// (github.com/<handle>.png, in a package's panel).
+const OFF_SITE_EXPECTED = new Set(['github.com']);
 
 function args(argv) {
   const out = { views: null, url: null, out: 'browser-audit' };
@@ -58,6 +64,7 @@ function readViews(file) {
 // One view at one size: its problems, and the links it has to its own site.
 async function audit(browser, base, view, viewport, out) {
   const problems = [];
+  const unexpected = new Set();
   const origin = new URL(base).origin;
   const context = await browser.newContext({
     viewport: { width: viewport.width, height: viewport.height },
@@ -73,7 +80,9 @@ async function audit(browser, base, view, viewport, out) {
   await context.route('**/*', (route) => {
     const url = route.request().url();
     if (!offSite(url)) return route.continue();
-    blockedHosts.add(new URL(url).host);
+    const host = new URL(url).host;
+    blockedHosts.add(host);
+    if (!OFF_SITE_EXPECTED.has(host)) unexpected.add(host);
     return route.abort('blockedbyclient');
   });
   // WebSockets pass by the route too, and have their own (ws: and wss:
@@ -82,7 +91,9 @@ async function audit(browser, base, view, viewport, out) {
   await context.routeWebSocket(
     (url) => url.host !== ownHost,
     (ws) => {
-      blockedHosts.add(new URL(ws.url()).host);
+      const host = new URL(ws.url()).host;
+      blockedHosts.add(host);
+      if (!OFF_SITE_EXPECTED.has(host)) unexpected.add(host);
       ws.close();
     },
   );
@@ -145,6 +156,7 @@ async function audit(browser, base, view, viewport, out) {
   );
   await page.screenshot({ path: path.join(out, `${view.name}-${viewport.name}.png`) });
   await context.close();
+  for (const host of [...unexpected].sort()) problems.push(`asked another site: ${host}`);
   return { problems, links };
 }
 
