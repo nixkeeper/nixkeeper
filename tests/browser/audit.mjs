@@ -7,9 +7,11 @@
 //   - on the phone, the page wider than the screen;
 //   - a link on the page's own site that doesn't answer (each checked once,
 //     at most LINKS_CHECKED of them);
-//   - a request to another site, or a redirect to one, but for maintainers'
-//     avatars (expectedOffSite; the page's fonts came from Google Fonts
-//     until December 2026: every visit told Google).
+//   - a request to another site, or a redirect of one to another site, but
+//     for maintainers' avatars (expectedOffSite; the page's fonts came from
+//     Google Fonts until December 2026: every visit told Google). A link
+//     that redirects to another site is fine: it's followed only when
+//     clicked.
 // Requests to other sites are refused, so the result doesn't depend on the
 // network (the build sandbox has none); the summary names their hosts.
 //

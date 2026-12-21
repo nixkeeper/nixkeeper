@@ -29,8 +29,8 @@ happen. For what nixkeeper does and how to set up your own, see the
   headless Chromium at a phone's size and a desktop's (`audit.mjs`), and
   fails on exceptions, console errors, failed requests, a view stuck loading
   or showing an error, a phone's page wider than the screen, dead links and
-  requests or redirects to other sites (but for maintainers' avatars, from
-  GitHub):
+  requests or redirects to other sites as the page loads (but for
+  maintainers' avatars, from GitHub; a link may redirect elsewhere):
   `nix run .#browser-audit` (`-- --url <site>` for a live one; screenshots
   in `browser-audit/`). CI runs it as `checks.browser-audit` (Linux)
 - `nix/package.nix`: nixkeeper's package, in nixpkgs' by-name style (the
