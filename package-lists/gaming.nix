@@ -276,6 +276,7 @@
   "dwarf-fortress"
   "dwarf-fortress-full"
   "dwarf-fortress-packages.dwarf-fortress-original"
+  "dwarf-fortress-packages.dwarf-fortress_0_44_12"
   "dwarf-therapist"
   "dwproton-bin"
   "dxvk"
