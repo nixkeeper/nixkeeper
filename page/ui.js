@@ -63,6 +63,11 @@ export const BUILD_FAILED = {
     text: 'CMake 4 refuses projects asking for CMake older than 3.5 (cmake_minimum_required)',
   },
   cmake: { short: 'CMake', text: 'CMake failed to configure it' },
+  configure: {
+    short: 'configure',
+    text: "configure, Meson or pkg-config stopped, usually at a library it didn't find",
+  },
+  compilerCrash: { short: 'compiler crash', text: 'the compiler itself crashed' },
   boost: { short: 'Boost 1.89', text: "CMake couldn't use Boost 1.89" },
   pythonImport: { short: 'Python import', text: "a Python module it imports isn't there" },
   pythonDeps: {
@@ -72,13 +77,33 @@ export const BUILD_FAILED = {
   pythonBuild: { short: 'Python build', text: 'the Python build backend or setup failed' },
   pythonMetadata: {
     short: 'Python metadata',
-    text: "the package's metadata doesn't match nixpkgs' (its version or name)",
+    text: "the version in the package's metadata isn't the one nixpkgs gives it",
+  },
+  pythonName: {
+    short: 'Python name',
+    text: "its pname in nixpkgs isn't the project's name in its metadata",
+  },
+  flit4: {
+    short: 'flit_core 4',
+    text: 'it asks for an older flit_core, or still uses [tool.flit.metadata], which flit_core 4 dropped',
+  },
+  pyo3: {
+    short: 'PyO3',
+    text: "the PyO3 it uses doesn't support this Python version yet",
+  },
+  pytest: {
+    short: 'pytest setup',
+    text: "pytest stopped before running a test: a plugin or its configuration doesn't work with this pytest",
   },
   haskellDeps: {
     short: 'Haskell dependencies',
     text: 'a Haskell dependency is missing, or the wrong version',
   },
-  npm: { short: 'npm', text: "npm couldn't install its dependencies" },
+  cargoDeps: {
+    short: 'Cargo dependencies',
+    text: "Cargo can't use a dependency or a feature as asked: a version that isn't vendored, or one that isn't there",
+  },
+  npm: { short: 'npm', text: "npm or pnpm couldn't install its dependencies" },
   lisp: { short: 'Lisp', text: 'the Lisp build (SBCL) failed' },
   home: {
     short: 'writes to $HOME',
@@ -95,6 +120,7 @@ export const BUILD_FAILED = {
     text: 'a text substitution in nixpkgs no longer finds what it replaces',
   },
   missingFile: { short: 'missing file', text: 'a file the build expects is missing' },
+  missingTool: { short: 'missing tool', text: "a program the build runs isn't there" },
   symlinks: { short: 'broken symlinks', text: 'it installs symlinks that point nowhere' },
   patchelf: {
     short: 'missing libraries',

@@ -55,6 +55,40 @@ class ErrorLine(unittest.TestCase):
 
 
 class Groups(unittest.TestCase):
+    def test_python_causes_named_whatever_the_package(self):
+        """Excerpts from Hydra's logs (2026-12-24): one group each, though
+        the lines name the package or its own version bounds."""
+        for title, excerpts in (
+            (
+                "pname isn't the Python project's name",
+                [
+                    (
+                        f"No package metadata was found for {name}",
+                        "This usually means that the derivation's pname does not "
+                        "correspond to the project name, as found on PyPI",
+                    )
+                    for name in ("pex-entysec", "glueviz", "aider-chat")
+                ],
+            ),
+            (
+                "Not ready for flit_core 4",
+                [
+                    ("\tflit_core<4,>=3.4", "\t\twanted: <4", "\t\tfound: 4.2.0"),
+                    ("\tflit_scm -> flit-core~=3.5", "\t\tfound: 4.2.0"),
+                    (
+                        "flit_core.config.ConfigError: The [tool.flit.metadata] "
+                        "table is no longer supported. Switch to [project]",
+                    ),
+                ],
+            ),
+        ):
+            with self.subTest(title=title):
+                rows = [failing(f"p{i}", *e) for i, e in enumerate(excerpts)]
+                groups = causes.build_groups(rows)
+                self.assertEqual(
+                    [(g["title"], g["count"]) for g in groups], [(title, 3)]
+                )
+
     def test_the_same_error_grouped_titled_the_biggest_first(self):
         rows = (
             [

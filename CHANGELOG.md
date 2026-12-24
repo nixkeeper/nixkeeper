@@ -9,6 +9,15 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
 
 ## [Unreleased]
 
+### Added
+
+- **More reasons why a build failed**, from digest-builds' new rules: a
+  Python `pname` that isn't the project's name, flit_core 4, a PyO3 older
+  than its Python, pytest stopping before its first test, a compiler
+  crash, configure, Cargo's dependencies and a missing tool. More than a
+  third of the failures were "other"; on the same logs, 6% are now. The
+  first three are also named among the overview's common causes.
+
 ### Changed
 
 - **The page's fonts come with the page.** Instrument Sans and JetBrains

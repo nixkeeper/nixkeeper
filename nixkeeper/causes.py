@@ -73,6 +73,22 @@ TITLE_PATTERNS = (
         "Version doesn't match the package's metadata",
         "python",
     ),
+    (
+        r"No package metadata was found for|derivation's pname does not correspond",
+        "pname isn't the Python project's name",
+        "python",
+    ),
+    (
+        r"\[tool\.flit\.metadata\] table is no longer supported"
+        r"|flit[-_]core\s*[^\s]*(?:<\s*4|[~=]=\s*3)",
+        "Not ready for flit_core 4",
+        "python",
+    ),
+    (
+        r"newer than PyO3's maximum supported version",
+        "PyO3 too old for this Python",
+        "python",
+    ),
     (r"No module named '([\w.]+)'", "Python module missing: {}", "python"),
     (r"ModuleNotFoundError|No module named", "A Python module is missing", "python"),
     (
