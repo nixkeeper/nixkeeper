@@ -919,7 +919,7 @@ function moreMatchesHtml() {
       // Shown whenever one is picked, even for one match: else a filter
       // from an earlier search would hide it, with no way to undo it.
       total > 1 || narrowed
-        ? html`<div class="refine match-filters" role="group" aria-label="Narrow the matches"><label class="refine-age" title="Only one package set, by the attribute's first part (python313Packages, vimPlugins), or the top-level packages: the list above too. Each with how many match.">In <select data-in><option value="">any set</option>${setChoices.map(
+        ? html`<div class="refine match-filters" role="group" aria-label="Narrow the matches"><label class="refine-age" title="Only one package set, by the attribute's first part (python314Packages, vimPlugins), or the top-level packages: the list above too. Each with how many match.">In <select data-in><option value="">any set</option>${setChoices.map(
             ([v, n]) => facetOption(v, setLabel(v), n, state.inFilter),
           )}</select></label><label class="refine-age" title="Only the matches with this status, as their dot says. Each with how many match.">Status <select data-status><option value="">any status</option>${statusChoices.map(
             ([v, n]) => facetOption(v, NAME_STATUSES[v], n, state.statusFilter),

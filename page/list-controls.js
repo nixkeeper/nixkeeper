@@ -250,7 +250,7 @@ export function refineHtml() {
     facetOption(key, p.label, facets.platforms[key], state.platformFilter),
   )}</select></label>${
     sets.length > 1 || state.inFilter
-      ? html`<label class="refine-age" title="Only one package set, by the attribute's first part (python313Packages, vimPlugins), or the top-level packages. Each with how many it would show.">In <select data-in><option value="">any set</option>${sets.map(
+      ? html`<label class="refine-age" title="Only one package set, by the attribute's first part (python314Packages, vimPlugins), or the top-level packages. Each with how many it would show.">In <select data-in><option value="">any set</option>${sets.map(
           ([v]) => facetOption(v, v === TOP_LEVEL ? 'top level' : v, setCount(v), state.inFilter),
         )}</select></label>`
       : ''

@@ -240,7 +240,7 @@ class Facts(unittest.TestCase):
         self.assertEqual([i["number"] for i in found["issues"]["wine"]], [7])
         # By Python's versioned set, as rows are named.
         self.assertEqual(
-            found["issues"]["python313packages.foo"][0],
+            found["issues"]["python314packages.foo"][0],
             {
                 "number": 9,
                 "title": "Update request: python3Packages.foo 1 → 2",
@@ -259,7 +259,7 @@ class Facts(unittest.TestCase):
             "openPR": {"number": 1, "to": "10.16"},
             "fixPRs": [{"number": 99}],  # the last sync's: replaced
         }
-        foo = {"name": "python313Packages.foo", "attrs": ["python313Packages.foo"]}
+        foo = {"name": "python314Packages.foo", "attrs": ["python314Packages.foo"]}
         prs_digest.add_facts([wine, foo], digest)
         self.assertEqual(wine["openPR"]["facts"]["mergeBot"], "ready")
         self.assertNotIn("fixesBuild", wine["openPR"]["facts"])
@@ -547,7 +547,7 @@ class Mergeable(unittest.TestCase):
 
     ROWS = [
         {"name": "wine"},
-        {"name": "python313Packages.rq", "attrs": ["python313Packages.rq"]},
+        {"name": "python314Packages.rq", "attrs": ["python314Packages.rq"]},
     ]
 
     def pr(self, n, **kw):
@@ -587,7 +587,7 @@ class Mergeable(unittest.TestCase):
             },
         )
         # Python's alias, as the row's versioned set.
-        self.assertEqual(found[1]["packages"], ["python313Packages.rq"])
+        self.assertEqual(found[1]["packages"], ["python314Packages.rq"])
 
     def test_left_out(self):
         prs = [
@@ -775,13 +775,13 @@ class MarkSuperseded(unittest.TestCase):
     def test_on_the_rows(self):
         rows = [
             {"name": "ocamlPackages.trace", "attrs": ["ocamlPackages.trace"]},
-            {"name": "python313Packages.rq", "attrs": ["python313Packages.rq"]},
+            {"name": "python314Packages.rq", "attrs": ["python314Packages.rq"]},
             {"name": "wine", "supersededPRs": [{"number": 1}]},  # an earlier sync's
         ]
         prs = [
             self.pr(3, "ocamlPackages.trace", author="someone", draft=True),
             self.pr(2, "ocamlPackages.trace"),
-            self.pr(4, "python3Packages.rq"),  # the alias: python313Packages
+            self.pr(4, "python3Packages.rq"),  # the alias: python314Packages
             self.pr(5, "wine", state="overtaken"),  # needs a rebase, not closing
             self.pr(6, "elsewhere"),
         ]
