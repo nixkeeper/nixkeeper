@@ -26,6 +26,13 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
   files Google Fonts served), and the browser audit fails if a view asks
   another site for anything but maintainers' avatars.
 
+### Fixed
+
+- **Python packages have their PRs and issues again.** A title's
+  `python3Packages.foo` was looked up as `python313Packages.foo`, which
+  nixpkgs no longer indexes; it's `python314Packages.foo` now, and a check
+  fails when nixpkgs changes its default Python again.
+
 ## [0.25.0] - 2026-12-17
 
 Shorter problems for package lists, which now also reject an entry inside

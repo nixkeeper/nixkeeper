@@ -284,6 +284,7 @@
           # The code: linters, the scripts' and the page's tests, the brand files.
           lint = callCheck ./nix/checks/lint.nix { inherit linters; };
           scripts = callCheck ./nix/checks/scripts.nix { };
+          python-alias = callCheck ./nix/checks/python-alias.nix { };
           page = callCheck ./nix/checks/page.nix { };
           # Every page file has tests, or is listed as not yet.
           page-untested = callCheck ./nix/checks/page-untested.nix { inherit pageCoverage; };

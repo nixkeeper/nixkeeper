@@ -58,8 +58,9 @@ REMOVAL = re.compile(
     re.IGNORECASE,
 )
 # PR titles name Python packages by their alias (python3Packages), rows by
-# the versioned set it points to.
-PYTHON_ALIAS = ("python3packages.", "python313packages.")
+# the versioned set it points to: nixpkgs' default Python
+# (nix/checks/python-alias.nix checks it's still this one).
+PYTHON_ALIAS = ("python3packages.", "python314packages.")
 
 
 def package_key(name):
