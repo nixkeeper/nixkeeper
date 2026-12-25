@@ -55,6 +55,13 @@ class ErrorLine(unittest.TestCase):
 
 
 class Groups(unittest.TestCase):
+    def test_a_package_not_installed_is_not_a_wrong_pname(self):
+        line = (
+            "importlib.metadata.PackageNotFoundError: No package metadata was "
+            "found for setuptools-scm"
+        )
+        self.assertEqual(causes.title_of(line), (None, None))
+
     def test_python_causes_named_whatever_the_package(self):
         """Excerpts from Hydra's logs (2026-12-24): one group each, though
         the lines name the package or its own version bounds."""

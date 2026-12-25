@@ -74,7 +74,9 @@ TITLE_PATTERNS = (
         "python",
     ),
     (
-        r"No package metadata was found for|derivation's pname does not correspond",
+        # At the line's start: importlib's PackageNotFoundError says the same
+        # of a package that isn't installed.
+        r"^No package metadata was found for|derivation's pname does not correspond",
         "pname isn't the Python project's name",
         "python",
     ),
