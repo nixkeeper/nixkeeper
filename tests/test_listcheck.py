@@ -40,7 +40,7 @@ class Problems(unittest.TestCase):
             found,
             [
                 "extraPackages.games: python3Packages.requests isn't in nixpkgs "
-                "(a set's package needs the versioned set, like python313Packages)"
+                "(a set's package needs the versioned set, like python314Packages)"
             ],
         )
 

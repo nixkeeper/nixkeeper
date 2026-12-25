@@ -10,8 +10,8 @@
 let
   inherit (pkgs) lib;
 
-  # Sets the channel index descends into (path: [ "python313Packages" ]):
-  # python313Packages yes, python3Packages (an alias for the default version)
+  # Sets the channel index descends into (path: [ "python314Packages" ]):
+  # python314Packages yes, python3Packages (an alias for the default version)
   # no, and never a package's own attributes (dwarf-fortress_0_47_05.dfhack).
   indexed =
     path:
@@ -350,7 +350,7 @@ rec {
         else if inside != null then
           "inside the package ${lib.concatStringsSep "." (lib.take inside path)}, which the sync can't look into; list it, or a top-level attribute of the same package"
         else if builtins.length path > 1 && lib.hasAttrByPath path pkgs then
-          "${builtins.head path} is an alias the sync can't see; use the versioned set (e.g. python313Packages)"
+          "${builtins.head path} is an alias the sync can't see; use the versioned set (e.g. python314Packages)"
         else
           "not in nixpkgs (removed or renamed?)";
     in
