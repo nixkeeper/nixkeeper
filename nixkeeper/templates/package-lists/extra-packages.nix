@@ -3,5 +3,5 @@
 # package with it. For example:
 #
 #   "firefox"
-#   "python313Packages.requests"
+#   "python314Packages.requests"
 [ ]

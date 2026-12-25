@@ -11,7 +11,7 @@
     extraPackages = [
       "opentyrian"
       "haskellPackages.pandoc"
-      "python313Packages.requests"
+      "python314Packages.requests"
       "python3Packages.requests"
       "nosuchpkg-nixkeeper"
       "cataclysmDDA" # a set of packages, not a package
@@ -93,7 +93,7 @@
   reasons = {
     "nosuchpkg-nixkeeper" = "not in nixpkgs (removed or renamed?)";
     "python3Packages.requests" =
-      "python3Packages is an alias the sync can't see; use the versioned set (e.g. python313Packages)";
+      "python3Packages is an alias the sync can't see; use the versioned set (e.g. python314Packages)";
     "dwarf-fortress-packages.dwarf-fortress_0_47_05.dfhack" =
       "inside the package dwarf-fortress-packages.dwarf-fortress_0_47_05, which the sync can't look into; list it, or a top-level attribute of the same package";
   };

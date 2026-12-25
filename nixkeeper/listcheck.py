@@ -55,7 +55,7 @@ def problems(lists, nixpkgs, tracked, listed=None):
                 "maintainer (a typo?)"
             )
     pnames = by_pname(nixpkgs)
-    # The sets the package index has (python313Packages, haskellPackages):
+    # The sets the package index has (python314Packages, haskellPackages):
     # a name in another one is most often in an alias of a set
     # (python3Packages), which the index doesn't have.
     sets = {attr.rpartition(".")[0] for attr in nixpkgs if "." in attr}
@@ -64,7 +64,7 @@ def problems(lists, nixpkgs, tracked, listed=None):
             if not extra_attrs(name, nixpkgs, pnames):
                 in_set = name.rpartition(".")[0]
                 why = (
-                    "a set's package needs the versioned set, like python313Packages"
+                    "a set's package needs the versioned set, like python314Packages"
                     if in_set and in_set not in sets
                     else "removed or renamed?"
                 )
