@@ -32,6 +32,11 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
   `python3Packages.foo` was looked up as `python313Packages.foo`, which
   nixpkgs no longer indexes; it's `python314Packages.foo` now, and a check
   fails when nixpkgs changes its default Python again.
+- **A short GitHub outage no longer costs a sync.** The versions digest is
+  tried for about four minutes, not 20 seconds, before the sync does
+  without it. Then it looks packages up on Repology for ten minutes at
+  most, and the rest keep their last versions: on 2026-12-27 it looked
+  them all up, ran into the workflow's hour and published nothing.
 
 ## [0.25.0] - 2026-12-17
 

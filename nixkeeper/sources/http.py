@@ -107,7 +107,15 @@ def retry_wait(planned, err, host):
     return max(planned, asked)
 
 
-def get(url, accept=None, safe=False, compressed=False, headers=None, fail_on=()):
+def get(
+    url,
+    accept=None,
+    safe=False,
+    compressed=False,
+    headers=None,
+    fail_on=(),
+    delays=None,
+):
     """Return url's body as text, or None on a 404.
 
     The request is retried after RETRY_DELAYS seconds. It raises once every
@@ -127,17 +135,20 @@ def get(url, accept=None, safe=False, compressed=False, headers=None, fail_on=()
         fail_on: HTTP status codes not worth retrying, such as a 403 for a
             token the server refuses: the HTTPError is raised at once, with
             the answer's body still readable (err.read()).
+        delays: The seconds before each retry, instead of RETRY_DELAYS.
     """
-    return _fetch(url, accept, safe, compressed, extra=headers, fail_on=fail_on)[0]
+    return _fetch(
+        url, accept, safe, compressed, extra=headers, fail_on=fail_on, delays=delays
+    )[0]
 
 
-def get_bytes(url):
+def get_bytes(url, delays=None):
     """Return url's body as bytes, or None on a 404.
 
     That's for files such as compressed digests. The request is retried as
-    get's is, with longer to arrive (DOWNLOAD_DEADLINE_SECONDS).
+    get's is (delays too), with longer to arrive (DOWNLOAD_DEADLINE_SECONDS).
     """
-    return _fetch(url, raw=True)[0]
+    return _fetch(url, raw=True, delays=delays)[0]
 
 
 def _read(resp, deadline, limit=None):
@@ -226,7 +237,14 @@ def get_page(url, cached=None, safe=False):
 
 
 def _fetch(
-    url, accept=None, safe=False, compressed=False, extra=None, raw=False, fail_on=()
+    url,
+    accept=None,
+    safe=False,
+    compressed=False,
+    extra=None,
+    raw=False,
+    fail_on=(),
+    delays=None,
 ):
     """Fetch url as get does, also returning the answer's headers.
 
@@ -240,6 +258,7 @@ def _fetch(
         raw: Whether to return the body's bytes instead of text
             (get_bytes).
         fail_on: As in get: HTTP status codes raised at once.
+        delays: As in get: the seconds before each retry.
 
     Returns:
         (text, headers). text is None on a 404 (headers then None too), or
@@ -253,8 +272,10 @@ def _fetch(
         headers["Accept-Encoding"] = "gzip"
     host = urllib.parse.urlsplit(url).netloc
     allowed = config.DOWNLOAD_DEADLINE_SECONDS if raw else config.FETCH_DEADLINE_SECONDS
+    if delays is None:
+        delays = config.RETRY_DELAYS
     last_err = None
-    for attempt, delay in enumerate([0, *config.RETRY_DELAYS]):
+    for attempt, delay in enumerate([0, *delays]):
         if attempt:
             delay = retry_wait(delay, last_err, host)
             log.info(f"  retrying in {delay}s...")

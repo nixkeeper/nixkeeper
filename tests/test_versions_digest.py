@@ -2,6 +2,7 @@ import gzip
 import io
 import json
 import unittest
+import urllib.error
 from unittest import mock
 
 from nixkeeper import config, history, lookup
@@ -101,6 +102,21 @@ class Load(unittest.TestCase):
         self.assertTrue(noted["why"].startswith("couldn't be read (no digest"))
         with mock.patch.object(config, "VERSIONS_DIGEST_URL", ""):
             self.assertIsNone(versions_digest.load(["tracy"], NOW))
+
+    def test_outlasts_a_short_outage(self):
+        # raw.githubusercontent.com answered 503 for 20 seconds on 2026-12-27.
+        def down(*_, **__):
+            raise urllib.error.HTTPError("https://digest/", 503, "", {}, io.BytesIO())
+
+        with (
+            mock.patch.object(config, "VERSIONS_DIGEST_URL", "https://digest/"),
+            mock.patch("urllib.request.urlopen", side_effect=down),
+            mock.patch("time.sleep") as sleep,
+            mock.patch("sys.stderr", io.StringIO()),
+        ):
+            self.assertIsNone(versions_digest.load(["tracy"], NOW))
+        waited = [call.args[0] for call in sleep.call_args_list]
+        self.assertEqual(waited, config.VERSIONS_DIGEST_RETRY_DELAYS)
 
 
 class CollectProjects(unittest.TestCase):

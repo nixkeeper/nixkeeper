@@ -216,7 +216,7 @@ class Load(unittest.TestCase):
                 return evals
             return files.get(url.rsplit("/", 1)[1])
 
-        return get, lambda url: files.get(url.rsplit("/", 1)[1])
+        return get, lambda url, **_: files.get(url.rsplit("/", 1)[1])
 
     def load(self, meta, rows=(), evals=EVALS, logs=None):
         get, get_bytes = self.serve(meta, rows, evals, logs)
