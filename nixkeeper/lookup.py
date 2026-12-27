@@ -4,6 +4,7 @@ When a lookup fails, the nixkeeper-versions digest's versions or the last
 run's data are used instead.
 """
 
+import time
 import urllib.error
 
 from . import config, history, log, schedule
@@ -57,6 +58,7 @@ def collect_projects(
     now=None,
     digest=None,
     bulk=frozenset(),
+    lookup_seconds=None,
 ):
     """Look up every tracked package on Repology.
 
@@ -90,6 +92,10 @@ def collect_projects(
         digest: nixkeeper-versions' projects by attribute
             (versions_digest.load), or None.
         bulk: With every package tracked, the pnames not on the lists.
+        lookup_seconds: After how long to stop starting lookups. The
+            packages left keep their last versions, as if their lookups had
+            failed, except those without any, which are still looked up. A
+            lookup under way finishes. None for no limit.
 
     Returns:
         {project: {"name", "project", "attrs", "entries", "dataFile",
@@ -106,7 +112,8 @@ def collect_projects(
     }
     projects = {}
     failed = []
-    kept = from_digest = looked_up = 0
+    kept = from_digest = looked_up = skipped = 0
+    started = time.monotonic()
     # A digest that isn't current answers only what Repology can't.
     fresh = None if getattr(digest, "stale", False) else digest
     for pname, (attrs, fallback) in sorted(wanted.items()):
@@ -144,6 +151,13 @@ def collect_projects(
             kept += 1
             add(projects, pname, project, entries, attrs, checked_at)
             continue
+        if lookup_seconds is not None and time.monotonic() - started > lookup_seconds:
+            last = last_versions(pname, attrs, digest, previous, out_dir)
+            if last:  # a package with none yet is still looked up
+                project, entries, stale_since, _ = last
+                add(projects, pname, project, entries, attrs, None, stale_since)
+                skipped += 1
+                continue
         log.info(f"Resolving {pname}...")
         looked_up += 1
         try:
@@ -152,34 +166,17 @@ def collect_projects(
             )
         except (urllib.error.URLError, OSError, ValueError) as e:
             failed.append(pname)
-            if found := digest and versions_digest.answer(digest, attrs, {}):
-                # What the digest last read: as Repology had it then.
-                project, entries, day = found
-                stale_since = f"{day}T00:00:00+00:00"
-                log.info(
-                    f"  giving up on {pname} ({e}); the digest's versions from {day}"
-                )
-                add(
-                    projects,
-                    pname,
-                    project,
-                    repology.trimmed(entries),
-                    attrs,
-                    None,
-                    stale_since,
-                )
-                continue
-            reused = history.previous_project(previous, pname, attrs, out_dir)
-            if not reused:
+            last = last_versions(pname, attrs, digest, previous, out_dir)
+            if not last:
                 log.info(
                     f"  giving up on {pname} ({e}); no earlier data: shown as not "
                     "on Repology this run"
                 )
                 unlisted(projects, pname, attrs, lookup_failed=True)
                 continue
-            project, entries, stale_since = reused
+            project, entries, stale_since, source = last
             checked_at = None  # not checked this run, as with any failed lookup
-            log.info(f"  giving up on {pname} ({e}); reusing data from {stale_since}")
+            log.info(f"  giving up on {pname} ({e}); using {source} from {stale_since}")
         add(projects, pname, project, entries, attrs, checked_at, stale_since)
     if from_digest:
         log.info(f"  {from_digest} packages from the versions digest, without a lookup")
@@ -187,6 +184,11 @@ def collect_projects(
         log.info(
             f"  {kept} packages not looked up again: nothing going on, looked up "
             f"in the last {config.QUIET_DAYS} days"
+        )
+    if skipped:
+        log.warn(
+            f"Repology: no more lookups after {lookup_seconds // 60} minutes; "
+            f"{skipped:,} packages keep their last versions"
         )
 
     if failed:
@@ -204,6 +206,25 @@ def collect_projects(
             f"{', '.join(failed[:20])}" + (" ..." if len(failed) > 20 else "")
         )
     return projects
+
+
+def last_versions(pname, attrs, digest, previous, out_dir):
+    """Return a package's last known versions, for when it isn't looked up.
+
+    They're the digest's, as it has them, else the last run's.
+
+    Returns:
+        (project, entries, since, source): since is when they were read, and
+        source says where they're from, for the log. None when there are
+        none.
+    """
+    if found := digest and versions_digest.answer(digest, attrs, {}):
+        project, entries, day = found
+        since = f"{day}T00:00:00+00:00"
+        return project, repology.trimmed(entries), since, "the digest's versions"
+    if reused := history.previous_project(previous, pname, attrs, out_dir):
+        return *reused, "the last run's data"
+    return None
 
 
 def add_bulk(projects, pname, attrs, digest, previous, out_dir):

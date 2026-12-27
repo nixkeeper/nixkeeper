@@ -22,17 +22,18 @@ from . import about, http
 FAILURES = (urllib.error.URLError, OSError, ValueError, KeyError)
 
 
-def read_meta(base, expected_format):
+def read_meta(base, expected_format, delays=None):
     """Read a digest's meta.json, checking its format.
 
     Args:
         base: The digest's URL, ending in "/".
         expected_format: The format this nixkeeper reads.
+        delays: The seconds before each retry, if not the usual (http.get).
 
     Raises:
         ValueError: There's no meta.json, or it's in another format.
     """
-    meta = json.loads(http.get(base + "meta.json") or "null")
+    meta = json.loads(http.get(base + "meta.json", delays=delays) or "null")
     if not meta or meta.get("format") != expected_format:
         raise ValueError(f"no digest in a format this nixkeeper reads ({base})")
     return meta
@@ -55,18 +56,19 @@ def read_json(base, name, expected_format):
     return data
 
 
-def download(base, name, missing_ok=False):
+def download(base, name, missing_ok=False, delays=None):
     """Download one of a digest's data files, as it is (compressed).
 
     Args:
         base: The digest's URL, ending in "/".
         name: The file's name.
         missing_ok: Return None when there's no such file, rather than raise.
+        delays: The seconds before each retry, if not the usual (http.get).
 
     Raises:
         ValueError: The digest has no such file (unless missing_ok).
     """
-    body = http.get_bytes(base + name)
+    body = http.get_bytes(base + name, delays=delays)
     if body is None and not missing_ok:
         raise ValueError(f"its {name} is missing")
     return body

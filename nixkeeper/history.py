@@ -83,10 +83,13 @@ def previous_project(previous, pname, attrs, out_dir=None):
 
     Returns:
         (project, entries, stale_since), or None when there's nothing to
-        reuse.
+        reuse: no row, or one whose own lookup failed with no earlier data.
+        stale_since is when Repology's data was read.
     """
     out_dir = config.data_dir(out_dir)
     for row in previous_rows(previous, pname, attrs):
+        if row.get("lookupFailed"):
+            return None
         entries = []
         if row.get("project"):
             try:
@@ -97,7 +100,9 @@ def previous_project(previous, pname, attrs, out_dir=None):
         return (
             row.get("project"),
             entries,
-            row.get("staleSince") or previous.get("checkedAt"),
+            row.get("staleSince")
+            or row.get("repologyCheckedAt")
+            or previous.get("checkedAt"),
         )
     return None
 

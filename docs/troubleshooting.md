@@ -22,7 +22,7 @@ sync runs: [on GitHub](#on-github), [the command](#the-nixkeeper-command),
 - **"check failing"** on a row: that package's update check couldn't run
   (a moved page, a changed tag scheme). The row's details say why; fix the
   check in the update checks.
-- **"not refreshed"**: Repology couldn't be reached for that row on the
+- **"not refreshed"**: the row's Repology lookup failed, or was left out to save time, on the
   last run; it shows the previous data until the next sync works.
 
 ## On GitHub

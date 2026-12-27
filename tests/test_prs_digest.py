@@ -55,7 +55,7 @@ class Load(unittest.TestCase):
         self.noted = self.enterContext(about.collecting())
 
     def load(self, info, revision="abc"):
-        def get(url, compressed=False):
+        def get(url, compressed=False, **_):
             name = url.rsplit("/", 1)[1]
             return json.dumps(info if name == "meta.json" else FILES[name])
 

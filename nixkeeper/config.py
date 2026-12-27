@@ -301,6 +301,9 @@ _override = os.environ.get("REPOLOGY_BASE_URL")
 REPOLOGY_URLS = [_override] if _override else ["https://repology.org"]
 # Seconds before each retry of a failed request (repology.py, http.py).
 RETRY_DELAYS = [5, 15]
+# The same for the versions digest, tried for about four minutes: without it
+# the sync looks each package up on Repology, which takes far longer.
+VERSIONS_DIGEST_RETRY_DELAYS = [5, 15, 30, 60, 120]
 # The longest one answer may take to arrive in full, in seconds (http.py):
 # a request's own timeout only bounds each wait for the next bytes, so a
 # server sending a little at a time could otherwise hold a run for hours.
@@ -423,6 +426,12 @@ VERSIONS_DIGEST_URL = os.environ.get(
 # The digest is used while its outdated projects were read this recently
 # (its workflow runs daily, at 04:07 UTC).
 VERSIONS_DIGEST_MAX_AGE_HOURS = 36
+# With the digest turned on, a sync starts no more lookups on Repology after
+# this long (lookup.py): it's a few dozen lookups, or, when the digest can't be
+# read, one for each listed package, which could outlast the workflow's hour.
+# The packages left keep their last versions; those without any are still
+# looked up.
+LOOKUP_SECONDS = 600
 # nixkeeper-updates' digest of nixpkgs-update (sources/updates_digest.py):
 # the bot's latest attempt at every package, read with nixkeeper's own rules,
 # instead of reading each package's logs. NIXKEEPER_UPDATES_DIGEST="" turns

@@ -370,6 +370,7 @@ def repology(run):
         now=run.now,
         digest=digest,
         bulk=set(run.bulk),
+        lookup_seconds=config.LOOKUP_SECONDS if config.VERSIONS_DIGEST_URL else None,
     )
     return projects, rows.build_rows(projects, run.nixpkgs)
 

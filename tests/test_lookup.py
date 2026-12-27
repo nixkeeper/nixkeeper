@@ -229,6 +229,67 @@ class CollectProjects(unittest.TestCase):
         self.assertEqual(projects["a"]["entries"][0]["version"], "2")
         self.assertEqual(projects["a"]["staleSince"], "2026-09-30T00:00:00+00:00")
 
+    def test_past_the_time_limit_the_last_versions_are_kept(self):
+        previous = self.write_previous(
+            [
+                {
+                    "name": n,
+                    "project": n,
+                    "attrs": [n],
+                    "dataFile": f"{n}.json",
+                    "repologyCheckedAt": "2026-09-18T06:00:00+00:00",
+                }
+                for n in ("a", "b")
+            ]
+            # Its first lookup failed: a row, but no versions.
+            + [{"name": "d", "project": None, "attrs": ["d"], "lookupFailed": True}],
+            files={
+                "a.json": [nix("a", "1", "newest")],
+                "b.json": [nix("b", "1", "newest")],
+            },
+        )
+        digest = versions_digest.Stale(
+            {"c": ("c", [nix("c", "1", "newest")], "2026-09-30")}
+        )
+        clock = [0]
+        asked = []
+
+        def resolve(fallback, attrs, known=None):
+            asked.append(fallback)
+            clock[0] += 61
+            return fallback, [nix(fallback, "2", "newest")]
+
+        out = io.StringIO()
+        with (
+            mock.patch("time.monotonic", lambda: clock[0]),
+            mock.patch("sys.stderr", out),
+        ):
+            projects = collect_projects(
+                {n: ([n], n) for n in ("a", "b", "c", "d", "new")},
+                previous,
+                resolve,
+                self.dir.name,
+                digest=digest,
+                lookup_seconds=60,
+            )
+        # These have no versions to keep: they're looked up all the same.
+        self.assertEqual(asked, ["a", "d", "new"])
+        versions = {n: p["entries"][0]["version"] for n, p in projects.items()}
+        self.assertEqual(versions, {"a": "2", "b": "1", "c": "1", "d": "2", "new": "2"})
+        self.assertNotIn("staleSince", projects["a"])
+        # When Repology's data was read, not the last sync's time.
+        self.assertEqual(projects["b"]["staleSince"], "2026-09-18T06:00:00+00:00")
+        self.assertEqual(projects["c"]["staleSince"], "2026-09-30T00:00:00+00:00")
+        self.assertIn("2 packages keep their last versions", out.getvalue())
+
+    def test_failing_again_with_no_data_stays_not_looked_up(self):
+        previous = self.write_previous(
+            [{"name": "d", "project": None, "attrs": ["d"], "lookupFailed": True}]
+        )
+        projects = self.collect({"d": (["d"], "d")}, previous, {"d": OSError("down")})
+        self.assertTrue(projects["unlisted:d"]["lookupFailed"])
+        self.assertNotIn("staleSince", projects["unlisted:d"])
+
 
 class LookupDue(unittest.TestCase):
     NOW = "2026-10-05T06:00:00+00:00"

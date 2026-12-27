@@ -517,7 +517,7 @@ PR and issue counts:
 | `insecure` | nixpkgs itself marks it insecure (`meta.knownVulnerabilities`): it won't build unless allowed; the details give nixpkgs' reasons, their CVEs linked |
 | `vulnerable` | vulnerable, says one or more of: the NixOS security tracker (a CVE affecting the package), OSV (an advisory listing its version), Repology; hovering says who, and how many CVEs. Red for critical or high severity, orange for medium, grey for low; the vulnerable list goes worst first. The details list them, grouped by the tracker's issue: each one's severity and summary, the verdict and the release branches still affected (a fix to backport), said once when shared; the ones not counted (fixed, unconfirmed, dismissed) folded below |
 | `untrusted`, `rolling`, ... | Repology's status for a version it can't compare |
-| `not refreshed` | Repology couldn't be reached on the last sync: older data |
+| `not refreshed` | its Repology lookup failed, or was left out to save time, on the last sync: older data |
 | `check failing` | nixkeeper's own update check for it isn't working: fix it in `package-lists/update-checks.nix` |
 
 ## Build failures

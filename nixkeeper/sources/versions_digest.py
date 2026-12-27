@@ -79,8 +79,9 @@ def load(attrs, now):
     if not base:
         return None
     try:
-        meta = digests.read_meta(base, FORMAT)
-        body = digests.download(base, "projects.jsonl.gz")
+        delays = config.VERSIONS_DIGEST_RETRY_DELAYS
+        meta = digests.read_meta(base, FORMAT, delays)
+        body = digests.download(base, "projects.jsonl.gz", delays=delays)
         with gzip.open(io.BytesIO(body), "rt") as lines:
             found = projects_of(lines, set(attrs))
         if not current(meta, now):
