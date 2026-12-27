@@ -92,9 +92,10 @@ def collect_projects(
         digest: nixkeeper-versions' projects by attribute
             (versions_digest.load), or None.
         bulk: With every package tracked, the pnames not on the lists.
-        lookup_seconds: How long to look packages up for. Past it, the rest
-            keep their last versions, as if their lookups had failed, and
-            only those without any are looked up. None for no limit.
+        lookup_seconds: After how long to stop starting lookups. The
+            packages left keep their last versions, as if their lookups had
+            failed, except those without any, which are still looked up. A
+            lookup under way finishes. None for no limit.
 
     Returns:
         {project: {"name", "project", "attrs", "entries", "dataFile",
@@ -186,8 +187,8 @@ def collect_projects(
         )
     if skipped:
         log.warn(
-            f"Repology: {lookup_seconds // 60} minutes of lookups, the most a sync "
-            f"makes; {skipped:,} packages keep their last versions"
+            f"Repology: no more lookups after {lookup_seconds // 60} minutes; "
+            f"{skipped:,} packages keep their last versions"
         )
 
     if failed:

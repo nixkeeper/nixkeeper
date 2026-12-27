@@ -426,10 +426,11 @@ VERSIONS_DIGEST_URL = os.environ.get(
 # The digest is used while its outdated projects were read this recently
 # (its workflow runs daily, at 04:07 UTC).
 VERSIONS_DIGEST_MAX_AGE_HOURS = 36
-# With the digest turned on, the longest a sync looks packages up on Repology
-# (lookup.py): it's a few dozen lookups, or, without the digest, one for each
-# listed package, which could outlast the workflow's hour. The packages left
-# keep their last versions.
+# With the digest turned on, a sync starts no more lookups on Repology after
+# this long (lookup.py): it's a few dozen lookups, or, when the digest can't be
+# read, one for each listed package, which could outlast the workflow's hour.
+# The packages left keep their last versions; those without any are still
+# looked up.
 LOOKUP_SECONDS = 600
 # nixkeeper-updates' digest of nixpkgs-update (sources/updates_digest.py):
 # the bot's latest attempt at every package, read with nixkeeper's own rules,
