@@ -399,7 +399,7 @@ to the newest. And the init PRs for a package nixpkgs has now, added
 another way while they waited (`macshot: init at 4.0.4` with nixpkgs at
 4.1.2): "nixpkgs has it now". Each says who opened it, how long it's been
 open, what nixpkgs has now, and when it's a draft; oldest first, with **Hide** as
-above, and a link to all of nixpkgs' (`?view=superseded`). Snapshots are
+above (for a PR not ready to merge, until its title changes), and a link to all of nixpkgs' (`?view=superseded`). Snapshots are
 compared by their dates: a snapshot nixpkgs only renamed
 (`unstable-2023-12-06` to `0.18.1-unstable-2023-12-06`) doesn't count as
 past a PR's newer one. A package's details say it too, under On GitHub.
@@ -412,7 +412,8 @@ it was outdated against, another failing build, a new update failure,
 nixpkgs' broken mark, a new CVE; a vulnerable package comes back at the
 next sync anyway. "N hidden · show them", beside the list's count, shows
 them again, greyed, each with **Show it again** in its panel. Kept in this
-browser only (its local storage, nothing sent anywhere): another browser,
+browser only (its local storage, nothing sent anywhere), the same in all
+its tabs: another browser,
 a private window or clearing the site's data starts over. Wrong for
 everyone, not just you? Report it, or add a community rule instead.
 

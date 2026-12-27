@@ -12,10 +12,12 @@ import { currentFiltered, FILTERS, KNOWN, PLATFORMS } from './filters.js';
 import { renderLists, renderStats, searchValues, wireList } from './list.js';
 import { BY_SHOWN, facetOption, listHeaderHtml } from './list-controls.js';
 import {
-  hiddenPrPrints,
+  HIDDEN_PRS_KEY,
+  hiddenPrs,
+  listedPr,
   maintainerItem,
   maintainersHtml,
-  saveHiddenPrs,
+  pruneHiddenPrs,
   wireMaintainerView,
 } from './maintainer-view.js';
 import { appendHtml, html, NO_MARKUP, raw, setHtml } from './markup.js';
@@ -23,7 +25,15 @@ import { highlightShown, overviewHtml, wireOverview } from './overview.js';
 import { fillBuilds, fillDetail, fillUpdate } from './package-view.js';
 import { themeFor } from './palette.js';
 import { maintainerMatches, NAME_DOTS, nameMatches } from './people.js';
-import { HIDDEN_KEY, hiddenPrints, isHidden, pruneHidden, remember, stored } from './prefs.js';
+import {
+  HIDDEN_KEY,
+  hiddenPackages,
+  hidePackage,
+  isHidden,
+  pruneHidden,
+  remember,
+  stored,
+} from './prefs.js';
 import { bulkBadge, DOT_TITLE, rowHtml } from './row.js';
 import {
   matchNote,
@@ -45,7 +55,7 @@ import {
   state,
   writeState,
 } from './state.js';
-import { attentionPrint, computeStatus, prPrint } from './status.js';
+import { computeStatus, prPrint } from './status.js';
 import { store } from './store.js';
 import { timer } from './timing.js';
 import { fmt } from './ui.js';
@@ -190,22 +200,33 @@ const panelPage = {
 };
 
 function setHidden(pkg, hide) {
-  if (hide) hiddenPrints[pkg.name] = attentionPrint(pkg, store.checkedAt);
-  else delete hiddenPrints[pkg.name];
-  remember(HIDDEN_KEY, Object.keys(hiddenPrints).length ? JSON.stringify(hiddenPrints) : '');
+  if (hide) hidePackage(pkg);
+  else hiddenPackages.show(pkg.name);
   announce(hide ? `${pkg.name} hidden until it changes` : `${pkg.name} shown again`);
   update({ keepPage: true });
 }
 
-function setPrHidden(number, hide) {
-  const pr = (store.mergeList || []).find((p) => p.number === number);
+async function setPrHidden(number, hide) {
+  // The merge list says whether it's for a vulnerable package: hidden
+  // before it's in, the PR would come back once it is.
+  await store.mergeLoading;
+  const pr = listedPr(number);
   if (!pr) return;
-  if (hide) hiddenPrPrints[number] = prPrint(pr);
-  else delete hiddenPrPrints[number];
-  saveHiddenPrs();
+  if (hide) hiddenPrs.hide(number, prPrint(pr));
+  else hiddenPrs.show(number);
   announce(hide ? `#${number} hidden until it changes` : `#${number} shown again`);
   renderScope();
 }
+
+// Something hidden or shown again in another tab: the same here. (key: null
+// when the site's data was cleared.)
+window.addEventListener('storage', ({ key }) => {
+  if (key === HIDDEN_KEY || key === null) hiddenPackages.reload();
+  if (key === HIDDEN_PRS_KEY || key === null) hiddenPrs.reload();
+  // Not before the data is in: loadIndex draws the page then.
+  if (store.checkedAt && [HIDDEN_KEY, HIDDEN_PRS_KEY, null].includes(key))
+    update({ keepPage: true });
+});
 
 function applyTheme() {
   const { palette, mode } = themeFor(
@@ -332,6 +353,7 @@ async function ensureView() {
   if (store.wantedView !== path) return; // another view was asked for meanwhile
   store.packages = found.map((p) => withRunStamps(p, store.checkedAt));
   pruneHidden(store.packages);
+  pruneHiddenPrs();
   store.shownView = path;
 }
 
@@ -374,11 +396,7 @@ function loadMerge() {
   store.mergeLoading = readJson('views/merge.json', { otherwise: { prs: [] } })
     .then((data) => {
       store.mergeList = data.prs || [];
-      // Hidden PRs that changed, or left the list: not hidden anymore.
-      const now = new Map(store.mergeList.map((p) => [String(p.number), prPrint(p)]));
-      for (const number of Object.keys(hiddenPrPrints))
-        if (now.get(number) !== hiddenPrPrints[number]) delete hiddenPrPrints[number];
-      saveHiddenPrs();
+      pruneHiddenPrs();
       update({ keepPage: true });
     })
     .catch(() => {

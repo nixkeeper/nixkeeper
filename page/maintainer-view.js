@@ -6,7 +6,7 @@
 
 import { html, raw } from './markup.js';
 import { maintainerMatches } from './people.js';
-import { remember, stored } from './prefs.js';
+import { hidesIn } from './prefs.js';
 import { searchText } from './search.js';
 import { maintainerHref, scopeHref, state, teamName } from './state.js';
 import { prPrint } from './status.js';
@@ -18,28 +18,53 @@ import { fmt } from './ui.js';
 // (showHiddenPrs). app.js's buttons switch them.
 export const maintainerView = { mergeAll: false, closeAll: false, showHiddenPrs: false };
 
-// "You can merge these"'s Hide, as the packages': in this browser only,
-// each hidden PR by number with what it was then (prPrint), back as soon as
-// that differs. Entries for PRs no longer in the list are dropped once it's
-// in (loadMerge).
+// The Hide of "You can merge these" and "Can be closed", as the packages':
+// in this browser only, each hidden PR by number with what it was then
+// (prPrint), back as soon as that differs.
 export const HIDDEN_PRS_KEY = 'nixkeeper-hidden-prs';
+export const hiddenPrs = hidesIn(HIDDEN_PRS_KEY);
 
-export const hiddenPrPrints = (() => {
-  try {
-    return JSON.parse(stored(HIDDEN_PRS_KEY) || '{}') || {};
-  } catch {
-    return {};
-  }
-})();
+// The merge list's PR by number, if it's there (and the list is in).
+const mergePr = (number) => (store.mergeList || []).find((p) => p.number === number);
 
-export const isPrHidden = (pr) => hiddenPrPrints[pr.number] === prPrint(pr);
-
-export function saveHiddenPrs() {
-  remember(
-    HIDDEN_PRS_KEY,
-    Object.keys(hiddenPrPrints).length ? JSON.stringify(hiddenPrPrints) : '',
-  );
+// Only the merge list says whether a PR is for a vulnerable package: one
+// that isn't there (or not yet) stays hidden while its title is the same.
+export function isPrHidden(pr) {
+  const was = hiddenPrs.get(pr.number);
+  if (was === undefined) return false;
+  const merge = mergePr(pr.number);
+  return merge
+    ? was === prPrint(merge)
+    : [false, true].some((vulnerable) => was === prPrint({ title: pr.title, vulnerable }));
 }
+
+// The packages' PRs nixpkgs is already past, each once.
+function closablePrs(packages) {
+  const found = new Map();
+  for (const p of packages)
+    for (const pr of p.supersededPRs || [])
+      if (!found.has(pr.number)) found.set(pr.number, { ...pr, pkg: p.name });
+  return [...found.values()];
+}
+
+// The PR of either list by number, or undefined.
+export const listedPr = (number) =>
+  mergePr(number) || closablePrs(store.packages).find((p) => p.number === number);
+
+// Those of either list that changed since: not hidden anymore. The rest
+// stay: a PR in neither may be another view's.
+export const pruneHiddenPrs = () =>
+  hiddenPrs.prune(
+    [...(store.mergeList || []), ...closablePrs(store.packages)]
+      .filter((pr) => hiddenPrs.get(pr.number) !== undefined && !isPrHidden(pr))
+      .map((pr) => pr.number),
+  );
+
+// "N hidden · show them", in either list.
+const hiddenToggleHtml = (n) =>
+  n
+    ? html`<button type="button" class="merge-hidden-toggle" aria-pressed="${maintainerView.showHiddenPrs}" title="PRs you hid here, in this browser, until they change (a newer version, or a CVE)">${fmt(n)} hidden · ${maintainerView.showHiddenPrs ? 'hide them' : 'show them'}</button>`
+    : '';
 
 // views/merge.json: the PRs maintainers can merge now with the merge bot
 // (nixkeeper/sources/prs_digest.py: mergeable), for "You can merge these" in
@@ -79,9 +104,7 @@ export function mergeHtml(path, handle, loadMerge) {
   // Those hidden here (Hide), left out unless shown again, greyed.
   const hiddenN = prs.filter(isPrHidden).length;
   const listed = maintainerView.showHiddenPrs ? prs : prs.filter((p) => !isPrHidden(p));
-  const hiddenToggle = hiddenN
-    ? html`<button type="button" class="merge-hidden-toggle" aria-pressed="${maintainerView.showHiddenPrs}" title="PRs you hid here, in this browser, until they change (a newer version, or a CVE)">${fmt(hiddenN)} hidden · ${maintainerView.showHiddenPrs ? 'hide them' : 'show them'}</button>`
-    : '';
+  const hiddenToggle = hiddenToggleHtml(hiddenN);
   if (!listed.length)
     return html`<section class="merge-block merge-all-hidden"><p class="merge-how">You've hidden ${hiddenN === 1 ? 'the PR' : html`the ${fmt(hiddenN)} PRs`} ready to merge here. ${hiddenToggle}</p></section>`;
   const shown = maintainerView.mergeAll ? listed : listed.slice(0, MERGE_SHOWN);
@@ -140,16 +163,15 @@ export function closeHtml(path, handle) {
   if (!mine && !team) return '';
   const who = (handle || '').toLowerCase();
   const theirs = team && teamName();
-  const seen = new Set();
-  const prs = store.packages
-    .filter((p) => !team || !p.teamsByList?.includes(theirs))
-    .flatMap((p) => (p.supersededPRs || []).map((pr) => ({ ...pr, pkg: p.name })))
-    .filter((pr) => !seen.has(pr.number) && seen.add(pr.number))
-    .sort((a, b) => (a.created < b.created ? -1 : a.created > b.created ? 1 : 0));
+  const prs = closablePrs(
+    store.packages.filter((p) => !team || !p.teamsByList?.includes(theirs)),
+  ).sort((a, b) => (a.created < b.created ? -1 : a.created > b.created ? 1 : 0));
   if (!prs.length) return '';
   const hiddenN = prs.filter(isPrHidden).length;
   const listed = maintainerView.showHiddenPrs ? prs : prs.filter((p) => !isPrHidden(p));
-  if (!listed.length) return '';
+  const hiddenToggle = hiddenToggleHtml(hiddenN);
+  if (!listed.length)
+    return html`<section class="merge-block merge-all-hidden"><p class="merge-how">You've hidden ${hiddenN === 1 ? 'the PR' : html`the ${fmt(hiddenN)} PRs`} that can be closed here. ${hiddenToggle}</p></section>`;
   const shown = maintainerView.closeAll ? listed : listed.slice(0, CLOSE_SHOWN);
   const days = (iso) => Math.max(0, Math.floor((Date.now() - new Date(iso)) / 86400000));
   const line = (p) => {
@@ -179,7 +201,7 @@ export function closeHtml(path, handle) {
       ? html`<button type="button" class="merge-more" data-close-more>${maintainerView.closeAll ? 'Show fewer' : `Show all ${fmt(listed.length)}`}</button>`
       : '';
   return html`<section class="merge-block close-block" aria-labelledby="closeHead">
-    <h3 id="closeHead">${n === 1 ? `This ${kind} can` : html`These ${fmt(n)} ${kind}s can`} be closed <span class="scope-hint">${why}${hiddenN && !maintainerView.showHiddenPrs ? html` · ${fmt(hiddenN)} hidden` : ''}</span></h3>
+    <h3 id="closeHead">${n === 1 ? `This ${kind} can` : html`These ${fmt(n)} ${kind}s can`} be closed <span class="scope-hint">${why}</span> ${hiddenToggle}</h3>
     <ul class="merge-list">${shown.map(line)}</ul>
     ${more}
     <p class="merge-how">${
@@ -230,7 +252,7 @@ export function wireMaintainerView(page) {
     const hidePr = e.target.closest('button.merge-hide');
     if (hidePr) {
       const number = Number(hidePr.dataset.pr);
-      const pr = (store.mergeList || []).find((p) => p.number === number);
+      const pr = listedPr(number);
       if (pr) page.setPrHidden(number, !isPrHidden(pr));
       return;
     }
