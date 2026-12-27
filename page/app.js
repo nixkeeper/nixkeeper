@@ -206,7 +206,10 @@ function setHidden(pkg, hide) {
   update({ keepPage: true });
 }
 
-function setPrHidden(number, hide) {
+async function setPrHidden(number, hide) {
+  // The merge list says whether it's for a vulnerable package: hidden
+  // before it's in, the PR would come back once it is.
+  await store.mergeLoading;
   const pr = listedPr(number);
   if (!pr) return;
   if (hide) hiddenPrs.hide(number, prPrint(pr));
@@ -350,6 +353,7 @@ async function ensureView() {
   if (store.wantedView !== path) return; // another view was asked for meanwhile
   store.packages = found.map((p) => withRunStamps(p, store.checkedAt));
   pruneHidden(store.packages);
+  pruneHiddenPrs();
   store.shownView = path;
 }
 

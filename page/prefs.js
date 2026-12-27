@@ -31,11 +31,16 @@ export function hidesIn(key) {
   let prints = new Map();
   // The prints this tab had when it opened, or set itself.
   const own = new Map();
-  let kept = true;
+  // This tab's changes that couldn't be written, by id (null: removed): made
+  // again over what's stored, until a write works.
+  const unsaved = new Map();
 
-  // Read again what's stored. Without storage, this tab's own stay.
+  const change = (id, print) => {
+    if (print === null) prints.delete(id);
+    else prints.set(id, print);
+  };
+  // Read again what's stored. When it can't be, this tab's own stay.
   function reload() {
-    if (!kept) return;
     let text;
     try {
       text = localStorage.getItem(key);
@@ -47,10 +52,17 @@ export function hidesIn(key) {
     } catch {
       prints = new Map();
     }
+    for (const [id, print] of unsaved) change(id, print);
   }
-  const save = () => {
-    kept = remember(key, prints.size ? JSON.stringify(Object.fromEntries(prints)) : '');
-  };
+  // Make changes ([id, print or null] pairs) to what's stored now.
+  function save(changes) {
+    for (const [id, print] of changes) {
+      unsaved.set(id, print);
+      change(id, print);
+    }
+    const text = prints.size ? JSON.stringify(Object.fromEntries(prints)) : '';
+    if (remember(key, text)) unsaved.clear();
+  }
 
   reload();
   for (const [id, print] of prints) own.set(id, print);
@@ -60,32 +72,22 @@ export function hidesIn(key) {
     // Hide id while its print stays this one.
     hide(id, print) {
       reload();
-      prints.set(String(id), print);
       own.set(String(id), print);
-      save();
+      save([[String(id), print]]);
     },
     show(id) {
       reload();
-      prints.delete(String(id));
-      save();
+      save([[String(id), null]]);
     },
-    // Drop the entries among now ([id, print] pairs) whose print changed.
-    // Not one another tab hid since this one opened: its data may be newer.
-    prune(now) {
-      const changed = now.filter(([id, print]) => {
-        const was = prints.get(String(id));
-        return was !== undefined && was !== print;
-      });
-      if (!changed.length) return;
+    // Drop these ids: what they were hidden as changed. Not one another tab
+    // hid since this one opened: its data may be newer.
+    prune(ids) {
+      if (!ids.length) return;
       reload();
-      let dropped = false;
-      for (const [id, print] of changed) {
-        const was = prints.get(String(id));
-        if (was === undefined || was === print || was !== own.get(String(id))) continue;
-        prints.delete(String(id));
-        dropped = true;
-      }
-      if (dropped) save();
+      const dropped = ids
+        .map(String)
+        .filter((id) => prints.has(id) && prints.get(id) === own.get(id));
+      if (dropped.length) save(dropped.map((id) => [id, null]));
     },
   };
 }
@@ -104,8 +106,8 @@ export const hidePackage = (pkg) => hiddenPackages.hide(pkg.name, printNow(pkg))
 export const pruneHidden = (list) =>
   hiddenPackages.prune(
     list
-      .filter((pkg) => hiddenPackages.get(pkg.name) !== undefined)
-      .map((pkg) => [pkg.name, printNow(pkg)]),
+      .filter((pkg) => hiddenPackages.get(pkg.name) !== undefined && !isHidden(pkg))
+      .map((pkg) => pkg.name),
   );
 
 // Its print worked out only for one hidden here: the filters ask for every

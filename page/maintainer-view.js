@@ -24,31 +24,41 @@ export const maintainerView = { mergeAll: false, closeAll: false, showHiddenPrs:
 export const HIDDEN_PRS_KEY = 'nixkeeper-hidden-prs';
 export const hiddenPrs = hidesIn(HIDDEN_PRS_KEY);
 
-export const isPrHidden = (pr) => hiddenPrs.get(pr.number) === prPrint(pr);
-
-// Those of the merge list that changed since: not hidden anymore. The rest
-// stay, as "Can be closed" lists PRs the merge list doesn't have.
-export const pruneHiddenPrs = () =>
-  hiddenPrs.prune(store.mergeList.map((pr) => [pr.number, prPrint(pr)]));
-
-// The merge list's PR by number, if it's there.
+// The merge list's PR by number, if it's there (and the list is in).
 const mergePr = (number) => (store.mergeList || []).find((p) => p.number === number);
 
-// The packages' PRs nixpkgs is already past, each once. Whether one is for a
-// vulnerable package only the merge list says: without it, a PR in both
-// lists would have two prints.
+// Only the merge list says whether a PR is for a vulnerable package: one
+// that isn't there (or not yet) stays hidden while its title is the same.
+export function isPrHidden(pr) {
+  const was = hiddenPrs.get(pr.number);
+  if (was === undefined) return false;
+  const merge = mergePr(pr.number);
+  return merge
+    ? was === prPrint(merge)
+    : [false, true].some((vulnerable) => was === prPrint({ title: pr.title, vulnerable }));
+}
+
+// The packages' PRs nixpkgs is already past, each once.
 function closablePrs(packages) {
   const found = new Map();
   for (const p of packages)
     for (const pr of p.supersededPRs || [])
-      if (!found.has(pr.number))
-        found.set(pr.number, { ...pr, pkg: p.name, vulnerable: mergePr(pr.number)?.vulnerable });
+      if (!found.has(pr.number)) found.set(pr.number, { ...pr, pkg: p.name });
   return [...found.values()];
 }
 
 // The PR of either list by number, or undefined.
 export const listedPr = (number) =>
   mergePr(number) || closablePrs(store.packages).find((p) => p.number === number);
+
+// Those of either list that changed since: not hidden anymore. The rest
+// stay: a PR in neither may be another view's.
+export const pruneHiddenPrs = () =>
+  hiddenPrs.prune(
+    [...(store.mergeList || []), ...closablePrs(store.packages)]
+      .filter((pr) => hiddenPrs.get(pr.number) !== undefined && !isPrHidden(pr))
+      .map((pr) => pr.number),
+  );
 
 // "N hidden · show them", in either list.
 const hiddenToggleHtml = (n) =>

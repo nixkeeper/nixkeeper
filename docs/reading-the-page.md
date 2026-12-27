@@ -399,7 +399,7 @@ to the newest. And the init PRs for a package nixpkgs has now, added
 another way while they waited (`macshot: init at 4.0.4` with nixpkgs at
 4.1.2): "nixpkgs has it now". Each says who opened it, how long it's been
 open, what nixpkgs has now, and when it's a draft; oldest first, with **Hide** as
-above, and a link to all of nixpkgs' (`?view=superseded`). Snapshots are
+above (for a PR not ready to merge, until its title changes), and a link to all of nixpkgs' (`?view=superseded`). Snapshots are
 compared by their dates: a snapshot nixpkgs only renamed
 (`unstable-2023-12-06` to `0.18.1-unstable-2023-12-06`) doesn't count as
 past a PR's newer one. A package's details say it too, under On GitHub.

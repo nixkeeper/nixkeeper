@@ -56,11 +56,7 @@ describe('what changed since it was hidden', () => {
   test('dropped, the rest kept', () => {
     openTab().hide('one', 'v1');
     openTab().hide('two', 'v1');
-    openTab().prune([
-      ['one', 'v2'],
-      ['two', 'v1'],
-      ['three', 'v1'],
-    ]);
+    openTab().prune(['one', 'three']);
     assert.deepEqual(saved(), { two: 'v1' });
   });
 
@@ -68,9 +64,9 @@ describe('what changed since it was hidden', () => {
     openTab().hide('one', 'v1');
     const old = openTab();
     openTab().hide('one', 'v2');
-    old.prune([['one', 'v1']]);
+    old.prune(['one']);
     old.reload();
-    old.prune([['one', 'v1']]);
+    old.prune(['one']);
     assert.deepEqual(saved(), { one: 'v2' });
   });
 });
@@ -98,6 +94,26 @@ describe('without storage', () => {
     tab.hide('one', 'v1');
     tab.hide('two', 'v1');
     assert.equal(tab.get('one'), 'v1');
+  });
+
+  test("written once it can be, with the other tabs' since", () => {
+    openTab().hide('zero', 'v1');
+    const [a, b] = [openTab(), openTab()];
+    globalThis.localStorage = {
+      ...storage,
+      setItem: () => {
+        throw new Error('full');
+      },
+      removeItem: () => {
+        throw new Error('full');
+      },
+    };
+    a.hide('one', 'v1');
+    a.show('zero');
+    globalThis.localStorage = storage;
+    b.hide('two', 'v1');
+    a.hide('three', 'v1');
+    assert.deepEqual(saved(), { one: 'v1', two: 'v1', three: 'v1' });
   });
 
   test('something else stored there: nothing hidden', () => {

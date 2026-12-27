@@ -123,11 +123,27 @@ describe('Can be closed', () => {
     hiddenPrs.hide(3, prPrint(listedPr(3)));
     assert.equal(isPrHidden(pr), true);
     assert.match(shown(), /You've hidden the PR that can be closed here/);
+    // The merge list not in yet: no reason to show it meanwhile.
+    store.mergeList = null;
+    pruneHiddenPrs();
+    assert.match(shown(), /You've hidden the PR that can be closed here/);
     // A newer version in its title: back.
     store.mergeList = [{ ...pr, title: 'pkg3: 1 -> 4' }];
     pruneHiddenPrs();
     assert.equal(hiddenPrs.get(3), undefined);
     store.mergeList = [];
+  });
+
+  test('one whose title changed: back, and not hidden again by the old title', () => {
+    store.mergeList = [];
+    const before = [{ name: 'a', supersededPRs: [closable(4)] }];
+    store.packages = before;
+    hiddenPrs.hide(4, prPrint(listedPr(4)));
+    store.packages = [{ name: 'a', supersededPRs: [{ ...closable(4), title: 'pkg4: 1 -> 5' }] }];
+    pruneHiddenPrs();
+    assert.match(shown(), /#4Hide/);
+    store.packages = before;
+    assert.match(shown(), /#4Hide/);
   });
 });
 
