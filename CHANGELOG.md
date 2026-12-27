@@ -40,6 +40,11 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
   workflow's hour and published nothing.
 - **"Not refreshed" gives the date Repology's data was read**, not the last
   sync's, which could be up to three days later.
+- **What you hide stays hidden with several tabs open.** Each tab saved its
+  own copy of the list, undoing what another had hidden since it opened;
+  now a change starts from what's saved, and shows in the other tabs.
+- **Hide works on every PR of "Can be closed"**, not only on those also
+  ready to merge, with "N hidden · show them" there too.
 
 ## [0.25.0] - 2026-12-17
 

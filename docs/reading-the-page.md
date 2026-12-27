@@ -412,7 +412,8 @@ it was outdated against, another failing build, a new update failure,
 nixpkgs' broken mark, a new CVE; a vulnerable package comes back at the
 next sync anyway. "N hidden · show them", beside the list's count, shows
 them again, greyed, each with **Show it again** in its panel. Kept in this
-browser only (its local storage, nothing sent anywhere): another browser,
+browser only (its local storage, nothing sent anywhere), the same in all
+its tabs: another browser,
 a private window or clearing the site's data starts over. Wrong for
 everyone, not just you? Report it, or add a community rule instead.
 
