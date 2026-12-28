@@ -8,9 +8,9 @@
   nixkeeper,
 }:
 
+# The package's own pname stays: nixpkgs fails a Python build whose pname
+# isn't its project's name (pythonMetadataCheckHook).
 nixkeeper.overridePythonAttrs (old: {
-  pname = "nixkeeper-coverage";
-
   nativeCheckInputs = old.nativeCheckInputs ++ [ python3Packages.coverage ];
 
   # The same tests as the package's (unittestFlags), under coverage.py; its
