@@ -50,6 +50,10 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
   now a change starts from what's saved, and shows in the other tabs.
 - **Hide works on every PR of "Can be closed"**, not only on those also
   ready to merge, with "N hidden · show them" there too.
+- **Hiding a package keeps your place in the list.** Past the first 50
+  rows the page jumped up; now the next package takes the hidden one's
+  place on the screen. Showing errors, opening a group of packages and
+  "show them" no longer jump either.
 
 ## [0.25.0] - 2026-12-17
 

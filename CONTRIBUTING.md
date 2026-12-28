@@ -88,7 +88,8 @@ happen. For what nixkeeper does and how to set up your own, see the
   open a list from the overview, matchNote: what status: and ofteam: wait
   for) and its menu (suggest, wireSearchMenu; the values and counts from
   list.js's searchValues); `prefs.js` what this browser keeps (localStorage,
-  the rows hidden here); `store.js` what's loaded of the data, in one object
+  the rows hidden here); `place.js` the row held in place when one is
+  hidden; `store.js` what's loaded of the data, in one object
   (`store`); `timing.js` each redraw's parts, with `?debug=timing`; `app.js`
   imports them, changes the state, fills the store and draws the page. Each
   view wires its own controls (`wireList`, `wireOverview`,
