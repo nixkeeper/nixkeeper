@@ -21,6 +21,10 @@ describe('the row held in the place of a hidden one', () => {
     assert.equal(heldName(before, 'd', ['a', 'b', 'c']), 'c');
   });
 
+  test("the next page's first, moved up into the place of the last", () => {
+    assert.equal(heldName(before, 'd', ['a', 'b', 'c', 'e']), 'e');
+  });
+
   test('itself, while hidden ones are shown', () => {
     assert.equal(heldName(before, 'b', before), 'b');
   });

@@ -132,7 +132,7 @@ let menuValues = null;
 // Of those, drawn first, with the counts and tiles: more than a screen's
 // worth; the rest follow a moment later (update).
 const FIRST_ROWS = 50;
-// The page of the list last drawn. Drawn again in place (a package hidden, a
+// The page of the list last drawn, and its size. Drawn again in place (a package hidden, a
 // fold opened), all its rows come at once: with only the first ones, the
 // page is too short for where the reader is, and the browser moves them up.
 let drawnPage = null;
@@ -721,8 +721,9 @@ async function render(list, { keepPage = false, run = updateRun, took = timer('r
     );
     return;
   }
-  const atFirst = keepPage && state.pageNum === drawnPage ? shown.length : FIRST_ROWS;
-  drawnPage = state.pageNum;
+  const drawing = `${state.pageNum}, of ${state.pageSize} rows`;
+  const atFirst = keepPage && drawing === drawnPage ? shown.length : FIRST_ROWS;
+  drawnPage = drawing;
   setHtml(
     content,
     html`<div class="wrap"><table>
