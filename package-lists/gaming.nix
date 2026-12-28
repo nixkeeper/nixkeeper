@@ -1285,6 +1285,7 @@
   "satisfactorymodmanager"
   "sauerbraten"
   "sc-controller"
+  "sc-controller_0"
   "sc-controller_1"
   "scarab"
   "scid"
