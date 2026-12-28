@@ -20,9 +20,13 @@ from datetime import datetime
 from . import config, log
 from .changes import (
     COUNTED_VULNERABILITIES,
+    NOT_IN_NIXPKGS,
     NOTIFY,
+    QUIET,
     STALE_LABELS,
+    UPDATE_FAILURE,
     broken_builds,
+    build_failure,
     build_label,
     diff,
     failed_builds,
@@ -93,31 +97,22 @@ def vulnerability(v):
     return f"`{v['id']}`" + (f" ({', '.join(said)})" if said else "")
 
 
-def describe(row, now):
-    """Describe one package, as a bullet's text.
+def versions(row):
+    """Write an outdated package's version and the newer one."""
+    return f"{row['nixVersion']} → {row.get('refVersion') or '?'}"
 
-    The line has its versions and how long it has been outdated, its update
-    PRs, why it fails, its counted vulnerabilities, links to the logs of its
-    failed builds and update attempt, where nixpkgs marks it broken, and
-    which of its sources couldn't be refreshed.
-    """
-    text = f"`{row['name']}`"
-    if is_outdated(row):
-        text += f" {row['nixVersion']} → {row.get('refVersion') or '?'}"
-        upstream = row.get("upstream") or {}
-        if upstream.get("newer") and upstream["version"] == row.get("refVersion"):
-            text += " (found by nixkeeper's update check)"
-        if row.get("outdatedSince"):
-            text += f" · outdated {days_text(row['outdatedSince'], now)}"
-        if waiting_for_channel(row):
-            text += f" · on master ({on_master(row)}), waiting for nixos-unstable"
-            if pr := row.get("masterPR"):
-                text += f" ({pr_number(pr)})"
-        elif pr := row.get("openPR"):
-            state = "draft PR" if pr["draft"] else "PR"
-            text += f" · {state} {pr_number(pr)} open"
-    if failures(row):
-        text += " — " + ", ".join(failures(row))
+
+def update_pr(row):
+    """Say that a package's update PR is open, or return ""."""
+    pr = row.get("openPR")
+    if not pr:
+        return ""
+    return f" · {'draft PR' if pr['draft'] else 'PR'} {pr_number(pr)} open"
+
+
+def vulnerable_text(row):
+    """Say what makes a package vulnerable, or return ""."""
+    text = ""
     if counted := [
         v
         for v in row.get("vulnerabilities") or []
@@ -132,6 +127,48 @@ def describe(row, now):
         text += " — flagged vulnerable by Repology"
         if row.get("project"):
             text += f" ([known CVEs]({cves_url(row['project'])}))"
+    return text
+
+
+def stale_text(row):
+    """Say which of a package's sources couldn't be refreshed, or return ""."""
+    text = ""
+    if row.get("staleSince"):
+        text += (
+            f" — {STALE_LABELS['repology']}, showing data from {row['staleSince'][:10]}"
+        )
+    for source, info in (row.get("notRefreshed") or {}).items():
+        text += (
+            f" — {STALE_LABELS[source]} since {info['since'][:10]}: {info['reason']}"
+        )
+    return text
+
+
+def describe(row, now):
+    """Describe one package, as a bullet's text.
+
+    The line has its versions and how long it has been outdated, its update
+    PRs, why it fails, its counted vulnerabilities, links to the logs of its
+    failed builds and update attempt, where nixpkgs marks it broken, and
+    which of its sources couldn't be refreshed.
+    """
+    text = f"`{row['name']}`"
+    if is_outdated(row):
+        text += f" {versions(row)}"
+        upstream = row.get("upstream") or {}
+        if upstream.get("newer") and upstream["version"] == row.get("refVersion"):
+            text += " (found by nixkeeper's update check)"
+        if row.get("outdatedSince"):
+            text += f" · outdated {days_text(row['outdatedSince'], now)}"
+        if waiting_for_channel(row):
+            text += f" · on master ({on_master(row)}), waiting for nixos-unstable"
+            if pr := row.get("masterPR"):
+                text += f" ({pr_number(pr)})"
+        else:
+            text += update_pr(row)
+    if failures(row):
+        text += " — " + ", ".join(failures(row))
+    text += vulnerable_text(row)
     logs = [
         f"[{build_label(row, b)} log]({config.HYDRA_URL}/build/{b['build']}/log)"
         for b in failed_builds(row)
@@ -144,15 +181,7 @@ def describe(row, now):
     broken = [build_label(row, b) for b in broken_builds(row)]
     if broken:
         text += " — marked broken in nixpkgs on " + ", ".join(broken)
-    if row.get("staleSince"):
-        text += (
-            f" — {STALE_LABELS['repology']}, showing data from {row['staleSince'][:10]}"
-        )
-    for source, info in (row.get("notRefreshed") or {}).items():
-        text += (
-            f" — {STALE_LABELS[source]} since {info['since'][:10]}: {info['reason']}"
-        )
-    return text
+    return text + stale_text(row)
 
 
 def bullets(rows, now):
@@ -175,21 +204,109 @@ CHANGE_LABELS = {
 }
 
 
-def change_lines(changes, kinds, now):
-    """Write the changes of kinds as bullets, one per kind that has any.
+# The most packages listed under one heading of the changes: GitHub refuses
+# a comment over 65,536 characters.
+CHANGES_SHOWN = 100
 
-    Removed packages are named; the others are described (describe).
+
+def listed(lines):
+    """Write lines as bullets, the first CHANGES_SHOWN of them; the rest are counted."""
+    more = len(lines) - CHANGES_SHOWN
+    return "\n".join(
+        [f"- {line}" for line in lines[:CHANGES_SHOWN]]
+        + ([f"- and {more:,} more"] if more > 0 else [])
+    )
+
+
+def failure_groups(rows, new_failures):
+    """Group newly failed packages by what failed, the largest group first.
+
+    When a dependency breaks, dozens fail the same way at once: what failed
+    is said once, and each package's line is only its name and logs.
+
+    Args:
+        rows: The packages.
+        new_failures: changes.diff's "newFailures". A package's earlier
+            failures aren't news, so they're left out.
+
+    Returns:
+        [(what failed, [a line per package])]
     """
-    lines = []
-    for kind in kinds:
-        items = changes[kind]
-        if not items:
-            continue
-        names = ", ".join(
-            f"`{i}`" if isinstance(i, str) else describe(i, now) for i in items
+    groups = {}
+    for row in rows:
+        reasons = new_failures[row["name"]]
+        builds = [b for b in failed_builds(row) if build_failure(row, b) in reasons]
+        what, logs = [], []
+        text = f"`{row['name']}`"
+        if NOT_IN_NIXPKGS in reasons:
+            what.append(NOT_IN_NIXPKGS)
+        if builds:
+            what.append(
+                "build failed on " + ", ".join(sorted({b["system"] for b in builds}))
+            )
+            for b in builds:
+                # What the heading says already isn't repeated.
+                alone = len(builds) == 1 and b["attr"] == row["name"]
+                label = "log" if alone else f"{build_label(row, b)} log"
+                logs.append(f"[{label}]({config.HYDRA_URL}/build/{b['build']}/log)")
+        if UPDATE_FAILURE in reasons:
+            what.append("update failed")
+            if is_outdated(row):
+                text += f" {versions(row)}"
+            if row.get("update"):
+                label = "update log" if builds else "log"
+                logs.append(f"[{label}]({row['update']['log']})")
+        said = " and ".join(what)
+        groups.setdefault(said[:1].upper() + said[1:], []).append(
+            " · ".join([text, *logs])
         )
-        lines.append(f"- **{CHANGE_LABELS[kind]}:** {names}")
-    return lines
+    return sorted(groups.items(), key=lambda g: (-len(g[1]), g[0]))
+
+
+def change_line(kind, row):
+    """Write one package's line under its kind of change: only what's new."""
+    text = f"`{row['name']}`"
+    if kind == "outdated":
+        return f"{text} {versions(row)}{update_pr(row)}"
+    if kind == "vulnerable":
+        return text + vulnerable_text(row)
+    return text + stale_text(row)
+
+
+def change_sections(changes, level):
+    """Write the changes that notify (NOTIFY), a section per kind that has any.
+
+    Each package is on a line of its own, and those that failed are grouped
+    by what failed (failure_groups).
+
+    Args:
+        changes: changes.diff's result.
+        level: The headings' Markdown level, such as "###".
+    """
+    parts = []
+    for kind in NOTIFY:
+        rows = changes[kind]
+        if not rows:
+            continue
+        parts.append(f"{level} {CHANGE_LABELS[kind]} ({len(rows):,})")
+        if kind == "failed":
+            for what, lines in failure_groups(rows, changes["newFailures"]):
+                parts.append(f"**{what}** ({len(lines):,})\n{listed(lines)}")
+        else:
+            parts.append(listed([change_line(kind, row) for row in rows]))
+    return parts
+
+
+def quiet_lines(changes):
+    """Write the changes that don't notify (QUIET), a bullet per kind: names only."""
+    return [
+        f"- **{CHANGE_LABELS[kind]} ({len(changes[kind]):,}):** "
+        + ", ".join(
+            f"`{i if isinstance(i, str) else i['name']}`" for i in changes[kind]
+        )
+        for kind in QUIET
+        if changes[kind]
+    ]
 
 
 def status_body(rows, changes, now, page_url=None):
@@ -226,11 +343,10 @@ def status_body(rows, changes, now, page_url=None):
     for title, items in sections:
         if items:
             parts.append(f"### {title} ({len(items)})\n{bullets(items, now)}")
-    changed = change_lines(changes, CHANGE_LABELS, now)
-    parts.append(
-        "### Since the previous sync\n"
-        + ("\n".join(changed) if changed else "No changes.")
-    )
+    changed = change_sections(changes, "####")
+    if quiet := quiet_lines(changes):
+        changed += ["#### Other changes", "\n".join(quiet)]
+    parts += ["### Since the previous sync", *(changed or ["No changes."])]
     parts.append(
         "<sub>Updated by the daily sync. A comment is posted when something newly "
         "needs attention; close this issue to reset it (the next sync opens a new "
@@ -240,9 +356,21 @@ def status_body(rows, changes, now, page_url=None):
 
 
 def change_comment(changes, now):
-    """Write the comment that notifies: the changes that need attention."""
-    return "\n".join(
-        [f"**Changes in the {now[:10]} sync**", "", *change_lines(changes, NOTIFY, now)]
+    """Write the comment that notifies: the changes that need attention.
+
+    It starts with how many there are of each kind, which is what a
+    notification shows of it.
+    """
+    counts = ", ".join(
+        f"{len(changes[kind]):,} {CHANGE_LABELS[kind].lower()}"
+        for kind in NOTIFY
+        if changes[kind]
+    )
+    return "\n\n".join(
+        [
+            f"**{counts}** · {now[:16].replace('T', ' ')} UTC",
+            *change_sections(changes, "###"),
+        ]
     )
 
 

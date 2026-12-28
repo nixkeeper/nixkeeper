@@ -25,6 +25,10 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
   Google; they're served with the page now (`page/fonts/`, 107 KB in all, the
   files Google Fonts served), and the browser audit fails if a view asks
   another site for anything but maintainers' avatars.
+- **The status issues' comments are easier to read.** They were one long
+  line per kind of change. Now each starts with how much there is of each
+  kind, every package is on a line of its own, and those that failed are
+  grouped by what failed, without the failures they had before.
 
 ### Fixed
 
