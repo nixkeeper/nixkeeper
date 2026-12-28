@@ -47,6 +47,15 @@ Packages in the sets updated in bulk (R, Haskell, TeX Live, ...) aren't in
 the issues, as they aren't in the page's counts: their set's tooling updates
 them.
 
+## The comments
+
+Each sync that finds something new comments on the issue, which is what
+notifies you. The comment starts with how much there is of each kind (newly
+outdated, failed, vulnerable, not refreshed), then lists the packages, one
+a line. Those that failed are grouped by what failed ("Build failed on
+aarch64-darwin"), as a broken dependency stops many at once. Good news
+isn't commented: it's at the end of the issue itself.
+
 ## You can only add yourself
 
 Mentioning someone subscribes them, so CI checks every pull request that

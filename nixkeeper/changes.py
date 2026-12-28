@@ -211,6 +211,16 @@ def is_vulnerable(row: Row):
     )
 
 
+def build_failure(row: Row, build):
+    """Return a failed build's reason, as failures() lists it."""
+    return f"build failure on {build_label(row, build)}"
+
+
+# failures()'s reasons other than a build.
+NOT_IN_NIXPKGS = "not in nixpkgs"
+UPDATE_FAILURE = "update failure reported"
+
+
 def failures(row: Row):
     """Return why a row counts as failed, or [] when it doesn't.
 
@@ -218,11 +228,11 @@ def failures(row: Row):
     """
     reasons = []
     if row.get("nixStatus") == "missing":
-        reasons.append("not in nixpkgs")
+        reasons.append(NOT_IN_NIXPKGS)
     for build in failed_builds(row):
-        reasons.append(f"build failure on {build_label(row, build)}")
+        reasons.append(build_failure(row, build))
     if row.get("updateFailure"):
-        reasons.append("update failure reported")
+        reasons.append(UPDATE_FAILURE)
     return reasons
 
 
@@ -258,11 +268,13 @@ def diff(previous, rows):
 
     Returns:
         {kind: rows} for each kind in NOTIFY and QUIET; for "removed", the
-        names of the packages no longer tracked.
+        names of the packages no longer tracked. Also "newFailures":
+        {name: its new reasons (failures)} for the rows in "failed".
     """
     before = {row["name"]: row for row in previous["packages"]}
     names = {row["name"] for row in rows}
     changes = {kind: [] for kind in NOTIFY + QUIET}
+    changes["newFailures"] = {}
     for row in rows:
         old = before.get(row["name"])
         if old is None:
@@ -277,6 +289,7 @@ def diff(previous, rows):
         now_failing, was_failing = set(failures(row)), set(failures(old))
         if now_failing - was_failing:
             changes["failed"].append(row)
+            changes["newFailures"][row["name"]] = now_failing - was_failing
         newly_broken = {build_label(row, b) for b in broken_builds(row)} - {
             build_label(old, b) for b in broken_builds(old)
         }

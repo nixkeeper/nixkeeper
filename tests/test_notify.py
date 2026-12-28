@@ -40,8 +40,13 @@ class Text(unittest.TestCase):
         self.assertIn(
             "### Outdated (1)\n- `unciv` 4.22.1 → 4.22.4 · outdated 3 days", body
         )
-        self.assertIn("**Caught up:** `xournalpp`", body)  # quiet changes still listed
-        self.assertIn("**Now tracked:** `fzssh`", body)
+        # The changes that don't notify are listed too, apart and by name.
+        self.assertIn(
+            "#### Newly outdated (1)\n\n- `unciv` 4.22.1 → 4.22.4\n\n"
+            "#### Other changes\n\n"
+            "- **Caught up (1):** `xournalpp`\n- **Now tracked (1):** `fzssh`",
+            body,
+        )
 
     def test_build_failure_links_its_log(self):
         row = {
@@ -233,11 +238,128 @@ class Text(unittest.TestCase):
 
     def test_comment_lists_only_notifying_changes(self):
         comment = notify.change_comment(diff(BEFORE, ROWS), NOW)
-        self.assertIn(
-            "**Newly outdated:** `unciv` 4.22.1 → 4.22.4 · outdated 3 days", comment
+        # Not xournalpp (caught up) nor fzssh (newly tracked): quiet.
+        self.assertEqual(
+            comment,
+            "**1 newly outdated** · 2026-09-28 06:00 UTC\n\n"
+            "### Newly outdated (1)\n\n- `unciv` 4.22.1 → 4.22.4",
         )
-        self.assertNotIn("xournalpp", comment)  # caught up: quiet
-        self.assertNotIn("fzssh", comment)  # newly tracked: quiet
+
+    def failing(self, name, *systems, attr=None, **more):
+        return {
+            "name": name,
+            "nixStatus": "newest",
+            "nixVersion": "1",
+            "builds": [
+                {"attr": attr or name, "system": s, "status": "failed", "build": i}
+                for i, s in enumerate(systems, 1)
+            ],
+            **more,
+        }
+
+    def comment_on(self, rows, before=None):
+        """The comment when rows were fine, or as in before, the last time."""
+        fine = [{"name": r["name"], "nixStatus": "newest"} for r in rows]
+        return notify.change_comment(diff({"packages": before or fine}, rows), NOW)
+
+    def test_failures_grouped_by_what_failed(self):
+        log = "https://nixpkgs-update-logs.nixos.org/gopher64/2026-09-27.log"
+        hydra = "https://hydra.nixos.org/build"
+        rows = [
+            {
+                "name": "gopher64",
+                "nixStatus": "outdated",
+                "nixVersion": "1.2.6",
+                "refVersion": "1.2.8",
+                "updateFailure": True,
+                "update": {"log": log},
+            },
+            self.failing("libretro.fuse", "aarch64-darwin"),
+            self.failing("libretro.mgba", "aarch64-darwin"),
+            self.failing("alvr", "x86_64-linux", "aarch64-linux"),
+            self.failing("heroic", "x86_64-linux", attr="heroic-unwrapped"),
+            {"name": "gone", "nixStatus": "missing"},
+        ]
+        before = [
+            {"name": r["name"], "nixStatus": r["nixStatus"].replace("missing", "")}
+            for r in rows
+        ]
+        self.assertEqual(
+            self.comment_on(rows, before),
+            "**6 newly failed** · 2026-09-28 06:00 UTC\n\n"
+            "### Newly failed (6)\n\n"
+            "**Build failed on aarch64-darwin** (2)\n"
+            f"- `libretro.fuse` · [log]({hydra}/1/log)\n"
+            f"- `libretro.mgba` · [log]({hydra}/1/log)\n\n"
+            "**Build failed on aarch64-linux, x86_64-linux** (1)\n"
+            f"- `alvr` · [x86_64-linux log]({hydra}/1/log)"
+            f" · [aarch64-linux log]({hydra}/2/log)\n\n"
+            "**Build failed on x86_64-linux** (1)\n"
+            f"- `heroic` · [heroic-unwrapped on x86_64-linux log]({hydra}/1/log)\n\n"
+            "**Not in nixpkgs** (1)\n- `gone`\n\n"
+            "**Update failed** (1)\n"
+            f"- `gopher64` 1.2.6 → 1.2.8 · [log]({log})",
+        )
+
+    def test_a_failure_it_had_before_isnt_news(self):
+        update = {"updateFailure": True, "update": {"log": "https://log"}}
+        old = self.failing("alvr", "x86_64-linux", **update)
+        now = self.failing("alvr", "x86_64-linux", "aarch64-linux", **update)
+        comment = self.comment_on([now], [old])
+        self.assertIn(
+            "**Build failed on aarch64-linux** (1)\n- `alvr` · [log]", comment
+        )
+        self.assertNotIn("x86_64-linux", comment)
+        self.assertNotIn("Update failed", comment)
+
+    def test_a_build_and_an_update_failing_at_once(self):
+        row = self.failing(
+            "a", "x86_64-linux", updateFailure=True, update={"log": "https://log"}
+        )
+        self.assertIn(
+            "**Build failed on x86_64-linux and update failed** (1)\n- `a` · "
+            "[log](https://hydra.nixos.org/build/1/log) · [update log](https://log)",
+            self.comment_on([row]),
+        )
+
+    def test_a_very_long_list_is_cut(self):
+        # GitHub refuses a comment over 65,536 characters.
+        rows = [self.failing(f"p{i}", "x86_64-linux") for i in range(2000)]
+        comment = self.comment_on(rows)
+        self.assertIn("**2,000 newly failed**", comment)
+        self.assertTrue(comment.endswith("\n- and 1,900 more"))
+        self.assertLess(len(comment), 65536)
+
+    def test_other_kinds_say_only_whats_new(self):
+        pr = {"number": 7, "url": "https://x", "draft": False}
+        cve = {"id": "CVE-2026-1", "source": "tracker", "verdict": "affected"}
+        since = "2026-09-27T06:00:00+00:00"
+        rows = [
+            {
+                "name": "rmg",
+                "nixStatus": "outdated",
+                "nixVersion": "0.9.1",
+                "refVersion": "0.9.2",
+                "openPR": pr,
+                "outdatedSince": NOW,
+            },
+            {"name": "aspell", "nixStatus": "newest", "vulnerabilities": [cve]},
+            {
+                "name": "bbedit",
+                "nixStatus": "newest",
+                "notRefreshed": {"builds": {"since": since, "reason": "it's down"}},
+            },
+        ]
+        comment = self.comment_on(rows)
+        self.assertTrue(
+            comment.startswith("**1 newly outdated, 1 newly vulnerable, 1 not ref")
+        )
+        self.assertIn("- `rmg` 0.9.1 → 0.9.2 · PR `#7` open\n", comment)
+        self.assertIn("- `aspell` — vulnerable: `CVE-2026-1`\n", comment)
+        self.assertIn(
+            "- `bbedit` — Hydra builds not refreshed since 2026-09-27: it's down",
+            comment,
+        )
 
     def test_days_text(self):
         self.assertEqual(notify.days_text("2026-09-28T01:00:00+00:00", NOW), "today")
