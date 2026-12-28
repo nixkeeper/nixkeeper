@@ -110,6 +110,38 @@ def update_pr(row):
     return f" · {'draft PR' if pr['draft'] else 'PR'} {pr_number(pr)} open"
 
 
+def outdated_text(row, now, found_by=True):
+    """Say how a package is outdated, or return "".
+
+    That's its versions, for how long, and its update PR or master's version.
+
+    Args:
+        row: The package.
+        now: The run's time.
+        found_by: Whether to say when only nixkeeper's own update check
+            found the newer version.
+    """
+    if not is_outdated(row):
+        return ""
+    text = f" {versions(row)}"
+    upstream = row.get("upstream") or {}
+    if (
+        found_by
+        and upstream.get("newer")
+        and upstream["version"] == row.get("refVersion")
+    ):
+        text += " (found by nixkeeper's update check)"
+    if row.get("outdatedSince"):
+        text += f" · outdated {days_text(row['outdatedSince'], now)}"
+    if waiting_for_channel(row):
+        text += f" · on master ({on_master(row)}), waiting for nixos-unstable"
+        if pr := row.get("masterPR"):
+            text += f" ({pr_number(pr)})"
+    else:
+        text += update_pr(row)
+    return text
+
+
 def vulnerable_text(row):
     """Say what makes a package vulnerable, or return ""."""
     text = ""
@@ -152,20 +184,7 @@ def describe(row, now):
     failed builds and update attempt, where nixpkgs marks it broken, and
     which of its sources couldn't be refreshed.
     """
-    text = f"`{row['name']}`"
-    if is_outdated(row):
-        text += f" {versions(row)}"
-        upstream = row.get("upstream") or {}
-        if upstream.get("newer") and upstream["version"] == row.get("refVersion"):
-            text += " (found by nixkeeper's update check)"
-        if row.get("outdatedSince"):
-            text += f" · outdated {days_text(row['outdatedSince'], now)}"
-        if waiting_for_channel(row):
-            text += f" · on master ({on_master(row)}), waiting for nixos-unstable"
-            if pr := row.get("masterPR"):
-                text += f" ({pr_number(pr)})"
-        else:
-            text += update_pr(row)
+    text = f"`{row['name']}`" + outdated_text(row, now)
     if failures(row):
         text += " — " + ", ".join(failures(row))
     text += vulnerable_text(row)
@@ -218,26 +237,27 @@ def listed(lines):
     )
 
 
-def failure_groups(rows, new_failures):
-    """Group newly failed packages by what failed, the largest group first.
+def failure_groups(rows, reasons_of, text_of):
+    """Group failed packages by what failed, the largest group first.
 
     When a dependency breaks, dozens fail the same way at once: what failed
-    is said once, and each package's line is only its name and logs.
+    is said once, and each package's line needs only its name and logs.
 
     Args:
         rows: The packages.
-        new_failures: changes.diff's "newFailures". A package's earlier
-            failures aren't news, so they're left out.
+        reasons_of: Returns which of a row's failures (changes.failures) to
+            go by; the others are left out.
+        text_of: Returns what a row's line says before its logs. It's given
+            the row and those reasons.
 
     Returns:
         [(what failed, [a line per package])]
     """
     groups = {}
     for row in rows:
-        reasons = new_failures[row["name"]]
+        reasons = reasons_of(row)
         builds = [b for b in failed_builds(row) if build_failure(row, b) in reasons]
         what, logs = [], []
-        text = f"`{row['name']}`"
         if NOT_IN_NIXPKGS in reasons:
             what.append(NOT_IN_NIXPKGS)
         if builds:
@@ -251,16 +271,40 @@ def failure_groups(rows, new_failures):
                 logs.append(f"[{label}]({config.HYDRA_URL}/build/{b['build']}/log)")
         if UPDATE_FAILURE in reasons:
             what.append("update failed")
-            if is_outdated(row):
-                text += f" {versions(row)}"
             if row.get("update"):
                 label = "update log" if builds else "log"
                 logs.append(f"[{label}]({row['update']['log']})")
         said = " and ".join(what)
         groups.setdefault(said[:1].upper() + said[1:], []).append(
-            " · ".join([text, *logs])
+            " · ".join([text_of(row, reasons), *logs])
         )
     return sorted(groups.items(), key=lambda g: (-len(g[1]), g[0]))
+
+
+def failed_section(rows, now):
+    """Write the issue's Failed list, grouped by what failed (failure_groups)."""
+    groups = failure_groups(
+        rows,
+        failures,
+        lambda row, _: f"`{row['name']}`" + outdated_text(row, now, found_by=False),
+    )
+    return "\n\n".join(
+        [
+            f"### Failed ({len(rows)})",
+            *(
+                f"**{what}** ({len(lines):,})\n" + "\n".join(f"- {x}" for x in lines)
+                for what, lines in groups
+            ),
+        ]
+    )
+
+
+def new_failure_text(row, reasons):
+    """Write a newly failed package's name, with the update that failed."""
+    text = f"`{row['name']}`"
+    if UPDATE_FAILURE in reasons and is_outdated(row):
+        text += f" {versions(row)}"
+    return text
 
 
 def change_line(kind, row):
@@ -290,7 +334,13 @@ def change_sections(changes, level):
             continue
         parts.append(f"{level} {CHANGE_LABELS[kind]} ({len(rows):,})")
         if kind == "failed":
-            for what, lines in failure_groups(rows, changes["newFailures"]):
+            # A package's earlier failures aren't news, so they're left out.
+            groups = failure_groups(
+                rows,
+                lambda row: changes["newFailures"][row["name"]],
+                new_failure_text,
+            )
+            for what, lines in groups:
                 parts.append(f"**{what}** ({len(lines):,})\n{listed(lines)}")
         else:
             parts.append(listed([change_line(kind, row) for row in rows]))
@@ -322,7 +372,6 @@ def status_body(rows, changes, now, page_url=None):
         page_url: The page to link to, or None.
     """
     sections = [
-        ("Failed", [r for r in rows if failures(r)]),
         (
             "Outdated",
             sorted(
@@ -338,7 +387,10 @@ def status_body(rows, changes, now, page_url=None):
         f"Checked {now[:16].replace('T', ' ')} UTC · {len(rows)} packages tracked"
         + (f" · [open the page]({page_url})" if page_url else "")
     ]
-    if not any(items for _, items in sections):
+    failed = [r for r in rows if failures(r)]
+    if failed:
+        parts.append(failed_section(failed, now))
+    elif not any(items for _, items in sections):
         parts.append("Nothing needs attention.")
     for title, items in sections:
         if items:
