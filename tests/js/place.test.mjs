@@ -25,8 +25,12 @@ describe('the row held in the place of a hidden one', () => {
     assert.equal(heldName(before, 'b', before), 'b');
   });
 
+  test('the last one of the page before, after the last page with only it', () => {
+    assert.equal(heldName(['e'], 'e', before), 'd');
+  });
+
   test('none, when none is left or it was not in the list', () => {
-    assert.equal(heldName(before, 'b', ['x']), null);
+    assert.equal(heldName(before, 'b', []), null);
     assert.equal(heldName(before, 'x', before), null);
   });
 });

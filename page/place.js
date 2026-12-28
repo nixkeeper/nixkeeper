@@ -2,14 +2,16 @@
 
 // The package to hold in the place of `name` once the list is drawn again:
 // itself if it's still shown (the hidden ones are, with "show them"), else
-// the next one of those shown before that still is, else the one before it.
-// null when none of them is. before and after: the names shown, in order.
+// the next one of those shown before that still is, else the one before it,
+// else the last one shown now (the last page's only row went: the page
+// before it is drawn). null when nothing is shown, or `name` wasn't.
+// before and after: the names shown, in order.
 export function heldName(before, name, after) {
   const at = before.indexOf(name);
   if (at < 0) return null;
   const still = new Set(after);
   const nearest = [...before.slice(at), ...before.slice(0, at).reverse()];
-  return nearest.find((n) => still.has(n)) ?? null;
+  return nearest.find((n) => still.has(n)) ?? after.at(-1) ?? null;
 }
 
 // How far to scroll for a row now at `top` to be where the other was

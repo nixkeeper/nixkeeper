@@ -209,7 +209,13 @@ function setHidden(pkg, hide) {
   else hiddenPackages.show(pkg.name);
   announce(hide ? `${pkg.name} hidden until it changes` : `${pkg.name} shown again`);
   const hold = holdPlace(pkg.name);
-  update({ keepPage: true }).then(hold);
+  const drawing = update({ keepPage: true });
+  const run = updateRun;
+  // Not when a newer update (typing a search, say) took over: the list is
+  // that one's, and so is the keyboard.
+  drawing.then(() => {
+    if (run === updateRun) hold();
+  });
 }
 
 // Where the package's row is on the screen: the function returned puts the
@@ -233,7 +239,8 @@ function holdPlace(name) {
       top: scrollToHold(row.getBoundingClientRect().top, was, stuck),
       behavior: 'instant',
     });
-    row.focus({ preventScroll: true });
+    // Unless the keyboard is somewhere else by now (the search box).
+    if (document.activeElement === document.body) row.focus({ preventScroll: true });
   };
 }
 
