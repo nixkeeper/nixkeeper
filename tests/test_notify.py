@@ -36,7 +36,7 @@ class Text(unittest.TestCase):
             ROWS, diff(BEFORE, ROWS), NOW, "https://nixkeeper.github.io/nixkeeper/"
         )
         self.assertIn("3 packages tracked", body)
-        self.assertIn("### Failed (1)\n- `fzssh` — not in nixpkgs", body)
+        self.assertIn("### Failed (1)\n\n**Not in nixpkgs** (1)\n- `fzssh`", body)
         self.assertIn(
             "### Outdated (1)\n- `unciv` 4.22.1 → 4.22.4 · outdated 3 days", body
         )
@@ -300,6 +300,40 @@ class Text(unittest.TestCase):
             "**Update failed** (1)\n"
             f"- `gopher64` 1.2.6 → 1.2.8 · [log]({log})",
         )
+
+    def test_the_failed_list_is_grouped_too(self):
+        log = "https://log"
+        hydra = "https://hydra.nixos.org/build"
+        rows = [
+            {
+                "name": "arnis",
+                "nixStatus": "newest",
+                "nixVersion": "3.5.0",
+                "refVersion": "3.6.0",
+                "upstream": {"version": "3.6.0", "newer": True},
+                "outdatedSince": "2026-09-23T06:00:00+00:00",
+                "openPR": {"number": 7, "url": "https://x", "draft": False},
+                "updateFailure": True,
+                "update": {"log": log},
+            },
+            *(self.failing(f"p{i}", "aarch64-darwin") for i in range(150)),
+            {"name": "fine", "nixStatus": "newest"},
+        ]
+        body = notify.status_body(rows, diff({"packages": rows}, rows), NOW)
+        failed = body.split("### Outdated")[0]
+        self.assertIn(
+            "### Failed (151)\n\n**Build failed on aarch64-darwin** (150)\n"
+            f"- `p0` · [log]({hydra}/1/log)\n- `p1` · ",
+            failed,
+        )
+        self.assertIn("- `p149` · ", failed)  # all of them: only comments are cut
+        # What found the version is in the Outdated list only.
+        self.assertIn(
+            "\n\n**Update failed** (1)\n- `arnis` 3.5.0 → 3.6.0 · outdated 5 days"
+            f" · PR `#7` open · [log]({log})\n",
+            failed,
+        )
+        self.assertIn("(found by nixkeeper's update check)", body)
 
     def test_a_failure_it_had_before_isnt_news(self):
         update = {"updateFailure": True, "update": {"log": "https://log"}}
