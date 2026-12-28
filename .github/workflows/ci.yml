@@ -38,10 +38,10 @@ jobs:
         run: nix flake check
 
       # The same tests again, measuring their coverage for Codecov: the
-      # Python code's (coverage.py) and the page's (Node's own). It only
-      # informs (codecov.yml): what passes or fails is the step above.
+      # Python code's (coverage.py) and the page's (Node's own). How much
+      # is covered only informs (codecov.yml), but reports that can't be
+      # built fail the job: Codecov would silently get none.
       - name: Measure the tests' coverage
-        continue-on-error: true  # coverage never fails the job
         run: |
           nix build .#coverage --out-link coverage-python
           nix build .#page-coverage --out-link coverage-page
