@@ -25,6 +25,7 @@ import { highlightShown, overviewHtml, wireOverview } from './overview.js';
 import { fillBuilds, fillDetail, fillUpdate } from './package-view.js';
 import { themeFor } from './palette.js';
 import { maintainerMatches, NAME_DOTS, nameMatches } from './people.js';
+import { heldName, scrollToHold } from './place.js';
 import {
   HIDDEN_KEY,
   hiddenPackages,
@@ -131,6 +132,10 @@ let menuValues = null;
 // Of those, drawn first, with the counts and tiles: more than a screen's
 // worth; the rest follow a moment later (update).
 const FIRST_ROWS = 50;
+// The page of the list last drawn, and its size. Drawn again in place (a package hidden, a
+// fold opened), all its rows come at once: with only the first ones, the
+// page is too short for where the reader is, and the browser moves them up.
+let drawnPage = null;
 
 // Copies an update's title, and says so on the button for a moment. The
 // clipboard API needs a secure page (https, or localhost); elsewhere (a
@@ -203,7 +208,40 @@ function setHidden(pkg, hide) {
   if (hide) hidePackage(pkg);
   else hiddenPackages.show(pkg.name);
   announce(hide ? `${pkg.name} hidden until it changes` : `${pkg.name} shown again`);
-  update({ keepPage: true });
+  const hold = holdPlace(pkg.name);
+  const drawing = update({ keepPage: true });
+  const run = updateRun;
+  // Not when a newer update (typing a search, say) took over: the list is
+  // that one's, and so is the keyboard.
+  drawing.then(() => {
+    if (run === updateRun) hold();
+  });
+}
+
+// Where the package's row is on the screen: the function returned puts the
+// row that takes its place there, and the keyboard on it, once the list is
+// drawn again. Its panel closes, and any other open one: without this, the
+// rows below would move up by their height.
+function holdPlace(name) {
+  const rowOf = (n) => document.querySelector(`#rows tr.row[data-i="${n}"]`);
+  const before = shown.map((p) => p.name);
+  const was = rowOf(before.indexOf(name))?.getBoundingClientRect().top;
+  return () => {
+    const after = shown.map((p) => p.name);
+    const row = rowOf(after.indexOf(heldName(before, name, after)));
+    if (was === undefined || !row) return;
+    const stuck = Math.max(
+      ...[...document.querySelectorAll('#stickyTop, #filterbar, #content thead th')].map(
+        (el) => el.getBoundingClientRect().bottom,
+      ),
+    );
+    window.scrollBy({
+      top: scrollToHold(row.getBoundingClientRect().top, was, stuck),
+      behavior: 'instant',
+    });
+    // Unless the keyboard is somewhere else by now (the search box).
+    if (document.activeElement === document.body) row.focus({ preventScroll: true });
+  };
 }
 
 async function setPrHidden(number, hide) {
@@ -683,13 +721,16 @@ async function render(list, { keepPage = false, run = updateRun, took = timer('r
     );
     return;
   }
+  const drawing = `${state.pageNum}, of ${state.pageSize} rows`;
+  const atFirst = keepPage && drawing === drawnPage ? shown.length : FIRST_ROWS;
+  drawnPage = drawing;
   setHtml(
     content,
     html`<div class="wrap"><table>
     <thead><tr>
       <th style="padding-left:10px">Package</th><th>nixpkgs unstable</th><th>Open on GitHub</th><th>Build failures</th><th>Update failures</th><th><span class="sr-only">Details</span></th>
     </tr></thead>
-    <tbody id="rows">${shown.slice(0, FIRST_ROWS).map(rowHtml)}</tbody>
+    <tbody id="rows">${shown.slice(0, atFirst).map(rowHtml)}</tbody>
   </table></div>${pagerHtml(list.length, pages)}${moreMatchesHtml()}`,
   );
   took.lap('rows');
@@ -702,16 +743,13 @@ async function render(list, { keepPage = false, run = updateRun, took = timer('r
     if (tr) toggle(tr, 'info');
   }
   // The rest of the page's rows, below the screen, a moment later.
-  if (shown.length <= FIRST_ROWS) return;
+  if (shown.length <= atFirst) return;
   await yieldToBrowser();
   if (run !== updateRun) return;
   took.lap('browser');
   const rows = document.getElementById('rows');
   if (rows) {
-    appendHtml(
-      rows,
-      html`${shown.slice(FIRST_ROWS).map((pkg, i) => rowHtml(pkg, FIRST_ROWS + i))}`,
-    );
+    appendHtml(rows, html`${shown.slice(atFirst).map((pkg, i) => rowHtml(pkg, atFirst + i))}`);
   }
   took.lap('more rows');
   watchErrors();
