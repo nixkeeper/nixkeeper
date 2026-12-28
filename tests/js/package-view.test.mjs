@@ -92,6 +92,51 @@ describe('fillUpdate', () => {
     assert.equal(el.innerHTML.split('&lt;script&gt;alert(1)&lt;/script&gt;').length - 1, 3);
   });
 
+  test('the packages that failed to build with its update PR', () => {
+    const panel = (failedBuilds) => {
+      const el = {};
+      fillUpdate(
+        {
+          name: 'p',
+          openPR: {
+            number: 7,
+            url: 'https://github.com/NixOS/nixpkgs/pull/7',
+            facts: { failedBuilds },
+          },
+          update: {
+            outcome: 'prOpened',
+            pr: 7,
+            date: '2026-10-01',
+            log: 'https://nixpkgs-update-logs.nixos.org/p/2026-10-01.log',
+          },
+        },
+        el,
+        { pkgHref: (name) => `/?pkg=${name}` },
+      );
+      return el.innerHTML;
+    };
+    store.community = true;
+    const some = panel({
+      count: 23,
+      onMaster: 1,
+      packages: [
+        { name: 'kitty', row: true },
+        { name: 'tests.p' },
+        { name: 'old', onMaster: true },
+      ],
+    });
+    store.community = false;
+    assert.match(some, /href="\/\?pkg=kitty"/);
+    assert.doesNotMatch(some, /pkg=tests\.p/);
+    assert.match(text(some), /kitty, tests\.p, old \(fails on master too\) and 20 more\./);
+    assert.match(text(some), /Those that fail on master too may not be the update's fault/);
+    const anyway = panel({ count: 1, onMaster: 1, packages: [{ name: 'old', onMaster: true }] });
+    assert.match(text(anyway), /None builds on master either/);
+    assert.doesNotMatch(text(panel({ count: 1, packages: [{ name: 'kitty' }] })), /master/);
+    assert.match(some, /Failed to build with PR #7/);
+    assert.doesNotMatch(panel(undefined), /Failed to build with PR/);
+  });
+
   test("an ignored attempt's reason, from the rule, written escaped", () => {
     const bad = '<script>alert(1)</script>';
     const el = {};

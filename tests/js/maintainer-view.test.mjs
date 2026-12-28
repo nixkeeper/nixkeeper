@@ -65,6 +65,25 @@ describe('You can merge these', () => {
     assert.match(said, /your own PR/);
     assert.equal(maintainerView.mergeAll, false);
   });
+  test('the packages that failed to build with an update', () => {
+    const said = (failedBuilds) => {
+      store.mergeList = [{ ...pr(1, 'r-ryantm', ['alice']), failedBuilds }];
+      return String(mergeHtml('views/maintainer/alice.json', 'alice', () => {}));
+    };
+    const packages = [{ name: 'kitty' }, { name: 'shader-slang' }];
+    const two = said({ count: 2, packages });
+    assert.match(text(two), /2 packages failed to build with it: kitty, shader-slang/);
+    assert.match(two, /class="merge-warn"/);
+    const many = text(said({ count: 1028, onMaster: 5, packages }));
+    assert.match(
+      many,
+      /failed to build with it \(5 on master too\): .*shader-slang and 1,026 more/,
+    );
+    // Broken anyway: said, not warned of.
+    const anyway = said({ count: 1, onMaster: 1, packages: [{ name: 'kitty', onMaster: true }] });
+    assert.match(text(anyway), /1 package failed to build with it, on master too: kitty/);
+    assert.doesNotMatch(anyway, /class="merge-warn"/);
+  });
 });
 
 describe('Can be closed', () => {

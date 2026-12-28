@@ -1084,7 +1084,7 @@ async function toggle(tr, mode) {
       html`<div class="nix-line">Couldn't load this package's details. Open it again to retry.</div>`,
     );
   } else if (mode === 'build') fillBuilds(row, inner, panelPage);
-  else if (mode === 'update') fillUpdate(row, inner);
+  else if (mode === 'update') fillUpdate(row, inner, panelPage);
   else fillDetail(row, inner, entries, panelPage);
 }
 

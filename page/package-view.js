@@ -10,6 +10,7 @@ import { capitalized, html, raw, safeUrl, setHtml, withoutLeadingJoiner } from '
 import {
   backportNote,
   buildLine,
+  failedWithUpdate,
   githubSection,
   groupedBuilds,
   insecureNote,
@@ -300,7 +301,7 @@ export function queueHtml(pkg) {
   return html`<section class="pd-sec"><h4 class="other-label">Next attempt</h4><dl class="pd-facts">${facts.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl></section>`;
 }
 
-export function fillUpdate(pkg, el) {
+export function fillUpdate(pkg, el, page) {
   const u = pkg.update;
   const unread = pkg.unread?.includes('update')
     ? html`<div class="stale-note">Not read on the last sync: with every package, nixpkgs-update's attempts come from a digest of them, which hasn't read this package's yet.${u ? ' Showing the last attempt read.' : ''}</div>`
@@ -367,6 +368,7 @@ export function fillUpdate(pkg, el) {
         ? html`<section class="pd-sec"><h4 class="other-label">From the log</h4><pre class="log-excerpt mono">${u.excerpt.join('\n')}</pre></section>`
         : ''
     }
+    ${failedWithUpdate(pkg, blockerHref(page))}
     ${queueHtml(pkg)}
     <div class="pd-links">
       <a class="pd-link" href="${safeUrl(u.log)}" target="_blank" rel="noopener">${icon('file-text')}Log</a>
