@@ -266,10 +266,13 @@ export function blockedByHtml(blockers, pkgHref = () => null) {
     (blocker, i) => html`${i ? ', ' : ''}${packageName(blocker, pkgHref)}`,
   )} (its build failed)`;
 }
-const packageName = ({ name, row }, pkgHref) =>
-  row && pkgHref(name)
-    ? html`<a class="files-link mono" href="${pkgHref(name)}" data-scope-pkg="${name}">${name}</a>`
+// row: true when name is its row's, or the row's name (prs_digest.cross_check).
+const packageName = ({ name, row }, pkgHref) => {
+  const owner = row === true ? name : row;
+  return owner && pkgHref(owner)
+    ? html`<a class="files-link mono" href="${pkgHref(owner)}" data-scope-pkg="${owner}">${name}</a>`
     : html`<span class="mono">${name}</span>`;
+};
 
 // The packages that failed to build with the package's open update PR, when
 // the update bot built what it rebuilds (prs_digest.failed_builds). Those

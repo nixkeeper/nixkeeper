@@ -686,7 +686,7 @@ class FailedBuilds(unittest.TestCase):
             row["openPR"]["facts"]["failedBuilds"]["packages"],
             [
                 {"name": "b"},
-                {"name": "lutris", "row": True},
+                {"name": "lutris", "row": "lutris"},
                 {"name": "tests.wine"},
                 {"name": "a", "onMaster": True},
             ],
@@ -695,6 +695,27 @@ class FailedBuilds(unittest.TestCase):
         prs_digest.cross_check([row])
         self.assertEqual(
             row["openPR"]["facts"]["failedBuilds"]["packages"][1], {"name": "lutris"}
+        )
+
+    def test_linked_to_the_row_of_its_attribute(self):
+        pr = {**self.PR, "failedBuilds": ["heroic-unwrapped", "kitty"]}
+        del pr["failedOnMaster"]
+        facts = prs_digest.facts([pr], [], [])["prs"][1]
+        row = {"name": "wine", "openPR": {"number": 1, "to": "10.16", "facts": facts}}
+        heroic = {"name": "heroic", "attrs": ["heroic", "heroic-unwrapped", "kitty"]}
+        linked = [
+            {"name": "heroic-unwrapped", "row": "heroic"},
+            {"name": "kitty", "row": "kitty"},  # its own row, not heroic's
+        ]
+        kitty = {"name": "kitty", "attrs": ["kitty"]}
+        for everyone in ([row, heroic, kitty], [row, kitty, heroic]):
+            prs_digest.cross_check([row], everyone)
+            self.assertEqual(row["openPR"]["facts"]["failedBuilds"]["packages"], linked)
+        # Facts kept from the last sync: both rows are gone since.
+        prs_digest.cross_check([row])
+        self.assertEqual(
+            row["openPR"]["facts"]["failedBuilds"]["packages"],
+            [{"name": "heroic-unwrapped"}, {"name": "kitty"}],
         )
 
     def test_in_the_merge_list(self):

@@ -117,18 +117,24 @@ describe('fillUpdate', () => {
     };
     store.community = true;
     const some = panel({
-      count: 23,
+      count: 24,
       onMaster: 1,
       packages: [
-        { name: 'kitty', row: true },
+        { name: 'kitty', row: 'kitty' },
+        { name: 'heroic-unwrapped', row: 'heroic' },
         { name: 'tests.p' },
         { name: 'old', onMaster: true },
       ],
     });
     store.community = false;
     assert.match(some, /href="\/\?pkg=kitty"/);
+    // Its row's address, its own name.
+    assert.match(some, /href="\/\?pkg=heroic" data-scope-pkg="heroic">heroic-unwrapped<\/a>/);
     assert.doesNotMatch(some, /pkg=tests\.p/);
-    assert.match(text(some), /kitty, tests\.p, old \(fails on master too\) and 20 more\./);
+    assert.match(
+      text(some),
+      /kitty, heroic-unwrapped, tests\.p, old \(fails on master too\) and 20 more\./,
+    );
     assert.match(text(some), /Those that fail on master too may not be the update's fault/);
     const anyway = panel({ count: 1, onMaster: 1, packages: [{ name: 'old', onMaster: true }] });
     assert.match(text(anyway), /None builds on master either/);

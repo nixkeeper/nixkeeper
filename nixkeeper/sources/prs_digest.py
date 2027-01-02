@@ -259,8 +259,10 @@ def cross_check(rows, everyone=None):
       open update PRs on 2026-10-18, 152 of them ready for the merge bot).
     - "vulnerable": the package counts as vulnerable
       (changes.is_vulnerable), so the PR is worth reviewing first (98 PRs).
-    - "row": True on each of its "failedBuilds" packages that has a row, for
-      the page to link it.
+    - "row" on each of its "failedBuilds" packages that has a row: the
+      row's name, for the page to link it. A row can group several
+      attributes (heroic has heroic-unwrapped), so it can differ from the
+      package's. A row of that name comes before one with that attribute.
 
     They are worked out again each time (CROSS). Call it after the versions
     and vulnerabilities are in: the sync calls it last, and the hourly
@@ -270,7 +272,9 @@ def cross_check(rows, everyone=None):
         rows: The rows, changed in place.
         everyone: Every row there is, when rows are only some of them.
     """
-    names = {row["name"] for row in (rows if everyone is None else everyone)}
+    everyone = rows if everyone is None else everyone
+    owners = {a: row["name"] for row in everyone for a in row.get("attrs") or []}
+    owners |= {row["name"]: row["name"] for row in everyone}
     for row in rows:
         pr = row.get("openPR")
         if not pr:
@@ -287,7 +291,11 @@ def cross_check(rows, everyone=None):
                 "packages": [
                     {
                         **{k: v for k, v in package.items() if k != "row"},
-                        **({"row": True} if package["name"] in names else {}),
+                        **(
+                            {"row": owners[package["name"]]}
+                            if package["name"] in owners
+                            else {}
+                        ),
                     }
                     for package in failed["packages"]
                 ],

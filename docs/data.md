@@ -459,7 +459,8 @@ package and branch), `failedBuilds` (the packages that failed when the
 update bot built what the update rebuilds, on x86_64-linux, before opening
 the PR: `count`, `onMaster` (how many don't build on master either, by
 Hydra) and `packages`, the first 20, `[{ "name", "onMaster"?, "row"? }]`,
-`row` when it has one here; `prs_digest.failed_builds`); and what nixkeeper adds (`prs_digest.cross_check`):
+`row` the name of the row it's in here, when there's one: its own, or the
+row's that has it in `attrs`; `prs_digest.failed_builds`); and what nixkeeper adds (`prs_digest.cross_check`):
 `behind` (upstream's newer version, `refVersion`, when it's newer than the
 PR's `to`: merged, the package would still be outdated) and `vulnerable`
 (`true`: the package counts as vulnerable). `views/merge.json`'s PRs have
