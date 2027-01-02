@@ -9,7 +9,6 @@
   "gnutls"
   "libgcrypt"
   "libressl"
-  "libressl_4_3"
   "libssh"
   "libssh2"
   "mbedtls"
