@@ -285,7 +285,10 @@ def cross_check(rows, everyone=None):
             facts["failedBuilds"] = {
                 **failed,
                 "packages": [
-                    {**package, **({"row": True} if package["name"] in names else {})}
+                    {
+                        **{k: v for k, v in package.items() if k != "row"},
+                        **({"row": True} if package["name"] in names else {}),
+                    }
                     for package in failed["packages"]
                 ],
             }

@@ -691,6 +691,11 @@ class FailedBuilds(unittest.TestCase):
                 {"name": "a", "onMaster": True},
             ],
         )
+        # Facts kept from the last sync: lutris has left nixpkgs since.
+        prs_digest.cross_check([row])
+        self.assertEqual(
+            row["openPR"]["facts"]["failedBuilds"]["packages"][1], {"name": "lutris"}
+        )
 
     def test_in_the_merge_list(self):
         found = prs_digest.mergeable([self.PR], [{"name": "wine"}])[0]
