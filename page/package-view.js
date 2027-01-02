@@ -306,8 +306,9 @@ export function fillUpdate(pkg, el, page) {
   const unread = pkg.unread?.includes('update')
     ? html`<div class="stale-note">Not read on the last sync: with every package, nixpkgs-update's attempts come from a digest of them, which hasn't read this package's yet.${u ? ' Showing the last attempt read.' : ''}</div>`
     : '';
+  const failedBuilds = failedWithUpdate(pkg, blockerHref(page));
   if (unread && !u) {
-    setHtml(el, html`${unread}<div class="pd">${queueHtml(pkg)}</div>`);
+    setHtml(el, html`${unread}<div class="pd">${failedBuilds}${queueHtml(pkg)}</div>`);
     return;
   }
   const stale = html`${unread}${staleNote(
@@ -325,6 +326,7 @@ export function fillUpdate(pkg, el, page) {
           ? html`nixpkgs-update hasn't tried to update this package: ${bulkText(pkg.set).replace(/^K/, 'k')}.`
           : "nixpkgs-update hasn't tried to update this package (it may have no update source it understands)."
       }</p>
+      ${failedBuilds}
       ${queueHtml(pkg)}
     </div>`,
     );
@@ -368,7 +370,7 @@ export function fillUpdate(pkg, el, page) {
         ? html`<section class="pd-sec"><h4 class="other-label">From the log</h4><pre class="log-excerpt mono">${u.excerpt.join('\n')}</pre></section>`
         : ''
     }
-    ${failedWithUpdate(pkg, blockerHref(page))}
+    ${failedBuilds}
     ${queueHtml(pkg)}
     <div class="pd-links">
       <a class="pd-link" href="${safeUrl(u.log)}" target="_blank" rel="noopener">${icon('file-text')}Log</a>

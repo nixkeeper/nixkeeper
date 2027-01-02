@@ -137,6 +137,31 @@ describe('fillUpdate', () => {
     assert.doesNotMatch(panel(undefined), /Failed to build with PR/);
   });
 
+  test('the packages that failed to build, with no attempt read', () => {
+    const pkg = {
+      name: 'p',
+      openPR: {
+        number: 7,
+        url: 'https://github.com/NixOS/nixpkgs/pull/7',
+        facts: { failedBuilds: { count: 1, packages: [{ name: 'kitty' }] } },
+      },
+    };
+    store.sources = { queue: { used: true } };
+    for (const [extra, says] of [
+      [{}, /Not tried/],
+      [{ unread: ['update'] }, /Not read on the last sync/],
+    ]) {
+      const el = {};
+      fillUpdate({ ...pkg, ...extra }, el, { pkgHref: () => null });
+      assert.match(text(el.innerHTML), says);
+      assert.match(
+        text(el.innerHTML),
+        /Failed to build with PR #7 kitty\..*nixpkgs-update's queue/,
+      );
+    }
+    store.sources = null;
+  });
+
   test("an ignored attempt's reason, from the rule, written escaped", () => {
     const bad = '<script>alert(1)</script>';
     const el = {};
