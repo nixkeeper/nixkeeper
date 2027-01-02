@@ -336,7 +336,7 @@ a.pd-source {
   line-height: 1.55;
   color: var(--ink-soft);
 }
-.pd-text .mono {
+.pd-text .mono:not(.files-link) {
   color: var(--ink);
 }
 .pd-notes {

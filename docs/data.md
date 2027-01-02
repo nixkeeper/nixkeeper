@@ -262,7 +262,7 @@ lists, nixpkgs' own and those of the 8 newest other repositories). Instead:
   packages), oldest first: `{ "checkedAt", "prs": [ { "number", "title",
   "author", "created", "base", "packages": [row names], "who": [the
   maintainers of every package it touches, GitHub handles], "approvedBy"?,
-  "behind"?, "vulnerable"? },
+  "behind"?, "vulnerable"?, "failedBuilds"? },
   ... ] }`. With every package only. The maintainer and team views'
   "You can merge these" (`prs_digest.mergeable`);
 - `history.json`: `{ "points": [ { "day", "tracked", "outdated", "failed",
@@ -455,11 +455,17 @@ are sorted), `state` (`overtaken`, `downgrade`, `snapshotToRelease`,
 `preRelease`) with nixpkgs' version `now`, `blocksBot` (the day
 nixpkgs-update is expected to try the update it blocks, or `true`), and
 `duplicates` (open PRs with the same diff or change, or for the same
-package and branch); and what nixkeeper adds (`prs_digest.cross_check`):
+package and branch), `failedBuilds` (the packages that failed when the
+update bot built what the update rebuilds, on x86_64-linux, before opening
+the PR: `count`, `onMaster` (how many don't build on master either, by
+Hydra) and `packages`, the first 20, `[{ "name", "onMaster"?, "row"? }]`,
+`row` the name of the row it's in here, when there's one: its own, or the
+row's that has it in `attrs`; `prs_digest.failed_builds`); and what nixkeeper adds (`prs_digest.cross_check`):
 `behind` (upstream's newer version, `refVersion`, when it's newer than the
 PR's `to`: merged, the package would still be outdated) and `vulnerable`
 (`true`: the package counts as vulnerable). `views/merge.json`'s PRs have
-the same two, by the update's package.
+the same two, by the update's package, and `failedBuilds` with the first 3
+packages.
 
 `dropPR` (in the list too): an open PR removes the package from nixpkgs,
 its title naming the package itself: `{"number", "title"}`, with

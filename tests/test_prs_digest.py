@@ -649,6 +649,81 @@ class CrossCheck(unittest.TestCase):
         self.assertEqual((found["behind"], found["vulnerable"]), ("10.17", True))
 
 
+class FailedBuilds(unittest.TestCase):
+    """The packages an update breaks, by the update bot's builds."""
+
+    PR = {
+        "n": 1,
+        "title": "wine: 10.15 -> 10.16",
+        "created": "2026-10-01T00:00:00Z",
+        "packages": ["wine"],
+        "mergeBot": {"ready": True, "maintainers": ["a"]},
+        "failedBuilds": ["a", "b", "lutris", "tests.wine"],
+        "failedOnMaster": ["a"],
+    }
+
+    def test_those_that_fail_on_master_last(self):
+        self.assertEqual(
+            prs_digest.failed_builds(self.PR, most=2),
+            {
+                "count": 4,
+                "onMaster": 1,
+                "packages": [{"name": "b"}, {"name": "lutris"}],
+            },
+        )
+        everything = prs_digest.failed_builds(self.PR)["packages"]
+        self.assertEqual(everything[-1], {"name": "a", "onMaster": True})
+        self.assertIsNone(prs_digest.failed_builds({"n": 1}))
+        alone = prs_digest.failed_builds({"failedBuilds": ["b"]})
+        self.assertEqual(alone, {"count": 1, "packages": [{"name": "b"}]})
+
+    def test_on_the_row_linked_where_there_is_one(self):
+        facts = prs_digest.facts([self.PR], [], [])["prs"][1]
+        row = {"name": "wine", "openPR": {"number": 1, "to": "10.16", "facts": facts}}
+        # Only some rows are checked hourly: lutris isn't one of them.
+        prs_digest.cross_check([row], [row, {"name": "lutris"}])
+        self.assertEqual(
+            row["openPR"]["facts"]["failedBuilds"]["packages"],
+            [
+                {"name": "b"},
+                {"name": "lutris", "row": "lutris"},
+                {"name": "tests.wine"},
+                {"name": "a", "onMaster": True},
+            ],
+        )
+        # Facts kept from the last sync: lutris has left nixpkgs since.
+        prs_digest.cross_check([row])
+        self.assertEqual(
+            row["openPR"]["facts"]["failedBuilds"]["packages"][1], {"name": "lutris"}
+        )
+
+    def test_linked_to_the_row_of_its_attribute(self):
+        pr = {**self.PR, "failedBuilds": ["heroic-unwrapped", "kitty"]}
+        del pr["failedOnMaster"]
+        facts = prs_digest.facts([pr], [], [])["prs"][1]
+        row = {"name": "wine", "openPR": {"number": 1, "to": "10.16", "facts": facts}}
+        heroic = {"name": "heroic", "attrs": ["heroic", "heroic-unwrapped", "kitty"]}
+        linked = [
+            {"name": "heroic-unwrapped", "row": "heroic"},
+            {"name": "kitty", "row": "kitty"},  # its own row, not heroic's
+        ]
+        kitty = {"name": "kitty", "attrs": ["kitty"]}
+        for everyone in ([row, heroic, kitty], [row, kitty, heroic]):
+            prs_digest.cross_check([row], everyone)
+            self.assertEqual(row["openPR"]["facts"]["failedBuilds"]["packages"], linked)
+        # Facts kept from the last sync: both rows are gone since.
+        prs_digest.cross_check([row])
+        self.assertEqual(
+            row["openPR"]["facts"]["failedBuilds"]["packages"],
+            [{"name": "heroic-unwrapped"}, {"name": "kitty"}],
+        )
+
+    def test_in_the_merge_list(self):
+        found = prs_digest.mergeable([self.PR], [{"name": "wine"}])[0]
+        self.assertEqual(found["failedBuilds"]["count"], 4)
+        self.assertEqual(len(found["failedBuilds"]["packages"]), 3)
+
+
 class CveIssues(unittest.TestCase):
     """CVE issues nixkeeper finds fixed: candidates to close."""
 

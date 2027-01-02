@@ -73,6 +73,16 @@ export const MERGE_SHOWN = 5;
 
 export const MERGE_COMMAND = '@NixOS/nixpkgs-merge-bot merge';
 
+// The packages that failed to build with a PR's update, by the update bot
+// (prs_digest.failed_builds): a warning, unless none builds on master either.
+function failedFact({ count, onMaster = 0, packages }) {
+  const more = count - packages.length;
+  const names = `${packages.map((p) => p.name).join(', ')}${more > 0 ? ` and ${fmt(more)} more` : ''}`;
+  const all = onMaster === count;
+  const also = all ? ', on master too' : onMaster ? ` (${fmt(onMaster)} on master too)` : '';
+  return html`<span${all ? '' : raw(' class="merge-warn"')} title="When the update bot built what this update rebuilds, on x86_64-linux, before opening the PR">${fmt(count)} package${count === 1 ? '' : 's'} failed to build with it${also}: ${names}</span>`;
+}
+
 // "You can merge these": in @handle's view, the PRs they can merge (their
 // own first); in a team's, those touching the packages nixpkgs lists under
 // the team (meta.teams: its members are their maintainers, so the merge bot
@@ -124,6 +134,7 @@ export function mergeHtml(path, handle, loadMerge) {
         html`<span class="merge-warn" title="The package counts as vulnerable: worth reviewing this first">for a vulnerable package</span>`,
       p.behind &&
         html`<span class="merge-warn" title="Merged as it is, the package would still be outdated: worth updating the PR first">behind: upstream has ${p.behind}</span>`,
+      p.failedBuilds && failedFact(p.failedBuilds),
       team && `${people(p.who)} can merge it`,
     ].filter(Boolean);
     const hidden = isPrHidden(p);

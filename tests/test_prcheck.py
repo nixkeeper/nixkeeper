@@ -321,6 +321,29 @@ class PRCheck(unittest.TestCase):
         self.assertEqual(xonotic["openPR"]["number"], 9)
         self.assertEqual(xonotic["masterPR"]["number"], 10)
 
+    def test_a_failed_package_linked_to_an_up_to_date_row(self):
+        """Only the outdated rows are checked, but every row can be linked."""
+        self.publish(
+            row("heroic", "newest", attrs=["heroic", "heroic-unwrapped"]),
+            row("wesnoth-devel"),
+            row("unciv", lists=["maintained"]),
+        )
+        digest_pr = {
+            "n": 8,
+            "title": "wesnoth-devel: 1.19.24 -> 1.19.28",
+            "failedBuilds": ["heroic-unwrapped"],
+        }
+        digest = {
+            "open": ([pr(8, digest_pr["title"])], []),
+            "merged": [],
+            "facts": prs_digest.facts([digest_pr], [], []),
+        }
+        index, _, _ = self.run_with(digest, {"unciv": []})
+        self.assertEqual(
+            index["packages"][1]["openPR"]["facts"]["failedBuilds"]["packages"],
+            [{"name": "heroic-unwrapped", "row": "heroic"}],
+        )
+
     def test_a_stale_digest_searches_as_before(self):
         self.publish(row("wesnoth-devel", lists=["gaming"]))
         index, _, searched = self.run_with(

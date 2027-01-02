@@ -263,13 +263,38 @@ export const BUILD_STATUS = {
 // address, or null), or the name Hydra gave it.
 export function blockedByHtml(blockers, pkgHref = () => null) {
   return html`blocked by ${blockers.map(
-    ({ name, row }, i) =>
-      html`${i ? ', ' : ''}${
-        row && pkgHref(name)
-          ? html`<a class="files-link mono" href="${pkgHref(name)}" data-scope-pkg="${name}">${name}</a>`
-          : html`<span class="mono">${name}</span>`
-      }`,
+    (blocker, i) => html`${i ? ', ' : ''}${packageName(blocker, pkgHref)}`,
   )} (its build failed)`;
+}
+// row: true when name is its row's, or the row's name (prs_digest.cross_check).
+const packageName = ({ name, row }, pkgHref) => {
+  const owner = row === true ? name : row;
+  return owner && pkgHref(owner)
+    ? html`<a class="files-link mono" href="${pkgHref(owner)}" data-scope-pkg="${owner}">${name}</a>`
+    : html`<span class="mono">${name}</span>`;
+};
+
+// The packages that failed to build with the package's open update PR, when
+// the update bot built what it rebuilds (prs_digest.failed_builds). Those
+// that don't build on master either may not be the update's fault.
+export function failedWithUpdate(pkg, pkgHref = () => null) {
+  const pr = pkg.openPR;
+  const failed = pr?.facts?.failedBuilds;
+  if (!failed) return '';
+  const more = failed.count - failed.packages.length;
+  return html`<section class="pd-sec"><h4 class="other-label">Failed to build with PR #${pr.number}</h4>
+    <p class="pd-text">${failed.packages.map(
+      (p, i) =>
+        html`${i ? ', ' : ''}${packageName(p, pkgHref)}${p.onMaster ? ' (fails on master too)' : ''}`,
+    )}${more > 0 ? ` and ${fmt(more)} more` : ''}.</p>
+    <p class="pd-text">Built by the update bot on x86_64-linux before it opened <a class="files-link" href="${safeUrl(pr.url)}" target="_blank" rel="noopener">the PR ↗</a>.${
+      failed.onMaster
+        ? failed.onMaster === failed.count
+          ? ' None builds on master either, so the update may not be the cause.'
+          : " Those that fail on master too may not be the update's fault."
+        : ''
+    }</p>
+  </section>`;
 }
 
 // One system's build in the builds panel: where, its status, when it last

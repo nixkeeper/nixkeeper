@@ -17,6 +17,11 @@ The version lives in `pyproject.toml`; `flake.nix` reads it from there.
   crash, configure, Cargo's dependencies and a missing tool. More than a
   third of the failures were "other"; on the same logs, 6% are now. The
   first three are also named among the overview's common causes.
+- **The packages an update breaks**, before you merge it. The update bot
+  builds what an update rebuilds before opening its PR, and says in the
+  PR's text what failed. "You can merge these" now warns of them, and the
+  package's update panel lists them, with those that don't build on master
+  either, which may not be the update's fault.
 
 ### Changed
 

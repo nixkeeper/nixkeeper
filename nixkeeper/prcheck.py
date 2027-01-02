@@ -116,7 +116,7 @@ def main():
         prs_digest.add_facts(outdated, digest)
         # add_facts replaces the PR facts and issue checks: behind,
         # vulnerable and the CVE issues again.
-        prs_digest.cross_check(outdated)
+        prs_digest.cross_check(outdated, packages)
         if digest.get("open"):
             prs_digest.add_cve_issues(outdated, digest["open"][1])
     else:

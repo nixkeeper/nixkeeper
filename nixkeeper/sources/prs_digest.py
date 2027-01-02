@@ -37,6 +37,10 @@ ISSUE_URL = "https://github.com/NixOS/nixpkgs/issues/"
 # The most PRs and issues of each kind a package's panel shows; the rest are
 # a GitHub search away.
 SHOWN = 5
+# At most this many packages an update breaks are kept, and this many of them
+# for the merge list; how many there are is said besides.
+FAILED_SHOWN = 20
+FAILED_NAMED = 3
 # The issue checks' verdicts worth showing: those that ask for something
 # (closing the issue, or a build still failing).
 BUILD_SHOWN = {"builds", "failing"}
@@ -75,6 +79,37 @@ def package_key(name):
     return key
 
 
+def failed_builds(pr, most=FAILED_SHOWN):
+    """Return the packages an update PR fails to build, or None.
+
+    The update bot builds what an update rebuilds, on x86_64-linux, before
+    it opens the PR (the digest's "failedBuilds"). Those Hydra can't build
+    on master either ("failedOnMaster") come last: they may not be the
+    update's fault.
+
+    Args:
+        pr: The digest's PR.
+        most: How many packages to name.
+
+    Returns:
+        {"count", "onMaster"? (how many fail on master too), "packages":
+        [{"name", "onMaster"?: True}]}, or None when there's none.
+    """
+    names = pr.get("failedBuilds")
+    if not names:
+        return None
+    on_master = set(pr.get("failedOnMaster") or [])
+    ordered = sorted(names, key=lambda name: (name in on_master, name))
+    return {
+        "count": len(names),
+        **({"onMaster": len(on_master)} if on_master else {}),
+        "packages": [
+            {"name": name, **({"onMaster": True} if name in on_master else {})}
+            for name in ordered[:most]
+        ],
+    }
+
+
 def pr_facts(pr, duplicates):
     """Return what the digest found about a PR, as a row's update PR keeps it.
 
@@ -87,7 +122,7 @@ def pr_facts(pr, duplicates):
         conflict, else "eligible"); "state" (superseded, overtaken,
         downgrade...), with nixpkgs' version as "now"; "blocksBot" (the day
         the update bot is expected to try, or True); "duplicates" (at most
-        SHOWN). {} when there's none.
+        SHOWN); "failedBuilds" (failed_builds). {} when there's none.
     """
     found = {}
     if mb := pr.get("mergeBot"):
@@ -101,6 +136,8 @@ def pr_facts(pr, duplicates):
         found["blocksBot"] = blocking.get("by") or True
     if others := duplicates.get(pr["n"]):
         found["duplicates"] = others[:SHOWN]
+    if failed := failed_builds(pr):
+        found["failedBuilds"] = failed
     return found
 
 
@@ -212,7 +249,7 @@ def facts(prs, groups, issues, now=None):
     return {"prs": by_number, "fixes": fixes, "issues": checked, "open": open_prs}
 
 
-def cross_check(rows):
+def cross_check(rows, everyone=None):
     """Add what nixkeeper knows about a row to its update PR's facts.
 
     The digest doesn't know these, so they're added to "openPR"'s "facts":
@@ -222,14 +259,22 @@ def cross_check(rows):
       open update PRs on 2026-10-18, 152 of them ready for the merge bot).
     - "vulnerable": the package counts as vulnerable
       (changes.is_vulnerable), so the PR is worth reviewing first (98 PRs).
+    - "row" on each of its "failedBuilds" packages that has a row: the
+      row's name, for the page to link it. A row can group several
+      attributes (heroic has heroic-unwrapped), so it can differ from the
+      package's. A row of that name comes before one with that attribute.
 
-    Both are worked out again each time (CROSS). Call it after the versions
+    They are worked out again each time (CROSS). Call it after the versions
     and vulnerabilities are in: the sync calls it last, and the hourly
     check after add_facts.
 
     Args:
         rows: The rows, changed in place.
+        everyone: Every row there is, when rows are only some of them.
     """
+    everyone = rows if everyone is None else everyone
+    owners = {a: row["name"] for row in everyone for a in row.get("attrs") or []}
+    owners |= {row["name"]: row["name"] for row in everyone}
     for row in rows:
         pr = row.get("openPR")
         if not pr:
@@ -240,6 +285,21 @@ def cross_check(rows):
             facts["behind"] = ref
         if is_vulnerable(row):
             facts["vulnerable"] = True
+        if failed := facts.get("failedBuilds"):
+            facts["failedBuilds"] = {
+                **failed,
+                "packages": [
+                    {
+                        **{k: v for k, v in package.items() if k != "row"},
+                        **(
+                            {"row": owners[package["name"]]}
+                            if package["name"] in owners
+                            else {}
+                        ),
+                    }
+                    for package in failed["packages"]
+                ],
+            }
         if facts:
             pr["facts"] = facts
         else:
@@ -380,7 +440,8 @@ def mergeable(prs, rows):
         The PRs, oldest (longest waiting) first, each {"number", "title",
         "author", "created", "base", "packages": the rows' names, "who":
         the maintainers of every package it touches (the digest's
-        merge_bot), "approvedBy"?}. An update also has "behind" (upstream's
+        merge_bot), "approvedBy"?, "failedBuilds"? (failed_builds, the first
+        FAILED_NAMED named)}. An update also has "behind" (upstream's
         newer version) and "vulnerable", as cross_check works them out.
     """
     by_key = {package_key(r["name"]): r for r in rows}
@@ -413,6 +474,8 @@ def mergeable(prs, rows):
         }
         if pr.get("approvedBy"):
             item["approvedBy"] = pr["approvedBy"]
+        if failed := failed_builds(pr, FAILED_NAMED):
+            item["failedBuilds"] = failed
         update = pr.get("update") or {}
         if row := by_key.get(package_key(update.get("attr") or "")):
             ref, to = row.get("refVersion"), update.get("to")
